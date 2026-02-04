@@ -1,0 +1,115 @@
+"use client";
+
+import * as React from "react";
+import { Plus, Minus } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { cn } from "@/lib/utils";
+
+const faqs = [
+  {
+    question: "What is Cortex?",
+    answer:
+      "Cortex is a managed knowledge graph cloud service that transforms your documents into a searchable, AI-powered knowledge base. It combines GraphRAG for entity extraction, hybrid search for retrieval, and RAG for question answering. Think of it as long-term memory infrastructure for your AI agents and applications.",
+  },
+  {
+    question: "How is Cortex different from a vector database?",
+    answer:
+      "While vector databases only store embeddings for similarity search, Cortex builds a full knowledge graph with entities, relationships, and semantic structure. This enables multi-hop reasoning, relationship discovery, and more accurate answers. We combine vector search, keyword search, and graph traversal for superior retrieval.",
+  },
+  {
+    question: "What file formats do you support?",
+    answer:
+      "Cortex supports PDF, DOCX (Word), TXT, and Markdown files. Documents are automatically processed, chunked, and embedded. We're constantly adding support for more formats including spreadsheets, presentations, and web pages.",
+  },
+  {
+    question: "Can I use Cortex with my existing LLM?",
+    answer:
+      "Yes. Cortex works with OpenAI, Anthropic Claude, and any LLM via LiteLLM. You can also use our Turbo Mode with GPU-accelerated open-source models. Bring your own API key or use our hosted inference.",
+  },
+  {
+    question: "Is my data secure?",
+    answer:
+      "Absolutely. Your data is encrypted at rest and in transit. We include built-in prompt injection protection, granular API key permissions, and audit logging. Enterprise plans include SOC 2 compliance, SSO, and dedicated infrastructure options.",
+  },
+  {
+    question: "Do you offer self-hosted options?",
+    answer:
+      "Yes. Cortex is built on open-source MOCA Library, which you can deploy on your own infrastructure. The cloud offering provides managed infrastructure, automatic updates, and premium support. Enterprise customers can also get dedicated single-tenant deployments.",
+  },
+];
+
+export function FAQ() {
+  const [openIndex, setOpenIndex] = React.useState<number | null>(0);
+
+  return (
+    <section className="border-t border-border">
+      <div className="section-container py-20 md:py-28">
+        <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+          {/* Section Header */}
+          <div className="lg:col-span-2">
+            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+              <span className="w-8 h-px bg-accent" />
+              FAQ
+            </span>
+            <h2 className="text-display-sm text-foreground mb-4">
+              Common
+              <br />
+              questions
+            </h2>
+            <p className="text-muted-foreground">
+              Can't find what you're looking for? Reach out to our team.
+            </p>
+          </div>
+
+          {/* FAQ List */}
+          <div className="lg:col-span-3">
+            <div className="divide-y divide-border">
+              {faqs.map((faq, index) => (
+                <div key={index} className="py-6">
+                  <button
+                    onClick={() =>
+                      setOpenIndex(openIndex === index ? null : index)
+                    }
+                    className="flex items-start justify-between w-full text-left gap-4"
+                  >
+                    <span className="text-lg font-semibold text-foreground pr-4">
+                      {faq.question}
+                    </span>
+                    <span className="shrink-0 mt-1">
+                      {openIndex === index ? (
+                        <Minus
+                          className="h-[18px] w-[18px] text-accent"
+                          strokeWidth={1.5}
+                        />
+                      ) : (
+                        <Plus
+                          className="h-[18px] w-[18px] text-muted-foreground"
+                          strokeWidth={1.5}
+                        />
+                      )}
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {openIndex === index && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pt-4 text-muted-foreground leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

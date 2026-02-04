@@ -1,0 +1,358 @@
+"use client";
+
+import * as React from "react";
+import { Check, ArrowRight, Plus, Minus } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { pricingTiers, pricingFaqs } from "@/data/pricing";
+import { Card, CardBadge } from "@/components/ui/card";
+import { ButtonLink } from "@/components/ui/button";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 },
+  },
+};
+
+export default function PricingPage() {
+  const [openFaq, setOpenFaq] = React.useState<number | null>(0);
+
+  return (
+    <>
+      {/* Hero Section */}
+      <section className="border-b border-border">
+        <div className="section-container py-20 md:py-28">
+          <div className="max-w-3xl">
+            <motion.span
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <span className="w-8 h-px bg-accent" />
+              Pricing
+            </motion.span>
+            <motion.h1
+              className="text-display-sm md:text-display lg:text-display-lg text-foreground mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              Simple pricing
+              <br />
+              <span className="text-muted-foreground">that scales with you</span>
+            </motion.h1>
+            <motion.p
+              className="text-lg md:text-xl text-muted-foreground max-w-xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              Start free, scale as you grow. No hidden fees, no surprises. 
+              All plans include core features.
+            </motion.p>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Cards */}
+      <section className="border-b border-border">
+        <div className="section-container py-20 md:py-28">
+          <motion.div
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {pricingTiers.map((tier) => (
+              <motion.div key={tier.name} variants={itemVariants}>
+                <Card
+                  bordered
+                  highlighted={tier.highlighted}
+                  className="h-full flex flex-col"
+                >
+                  {tier.badge && <CardBadge>{tier.badge}</CardBadge>}
+
+                  {/* Tier Name */}
+                  <div className="mb-4">
+                    <h2 className="text-xl font-semibold tracking-tight text-foreground">
+                      {tier.name}
+                    </h2>
+                  </div>
+
+                  {/* Price */}
+                  <div className="mb-4">
+                    <span className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+                      {tier.price}
+                    </span>
+                    {tier.priceNote && (
+                      <span className="text-muted-foreground text-sm">
+                        {tier.priceNote}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-muted-foreground text-sm mb-6">
+                    {tier.description}
+                  </p>
+
+                  {/* Limits */}
+                  <div className="grid grid-cols-2 gap-3 mb-6 p-4 bg-muted border border-border">
+                    <div>
+                      <div className="text-sm font-mono text-foreground">
+                        {tier.limits.storage}
+                      </div>
+                      <div className="text-xs text-muted-foreground">Storage</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-mono text-foreground">
+                        {tier.limits.queries}
+                      </div>
+                      <div className="text-xs text-muted-foreground">Queries</div>
+                    </div>
+                    <div className="col-span-2">
+                      <div className="text-sm font-mono text-foreground">
+                        {tier.limits.collections}
+                      </div>
+                      <div className="text-xs text-muted-foreground">Collections</div>
+                    </div>
+                  </div>
+
+                  {/* Features */}
+                  <ul className="space-y-3 mb-8 flex-1">
+                    {tier.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-3 text-sm">
+                        <Check
+                          className="h-4 w-4 text-accent shrink-0 mt-0.5"
+                          strokeWidth={1.5}
+                        />
+                        <span className="text-muted-foreground">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA */}
+                  <ButtonLink
+                    href={tier.name === "Enterprise" ? "/contact" : "#waitlist"}
+                    variant={tier.highlighted ? "secondary" : "outline"}
+                    className="w-full justify-center"
+                  >
+                    {tier.cta}
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  </ButtonLink>
+                </Card>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Feature Comparison Table */}
+      <section className="border-b border-border bg-muted">
+        <div className="section-container py-20 md:py-28">
+          <div className="mb-12">
+            <h2 className="text-display-sm text-foreground mb-4">
+              Compare plans
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              See what's included in each tier.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] border-collapse">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left py-4 pr-4 text-sm font-semibold text-foreground">
+                    Feature
+                  </th>
+                  {pricingTiers.map((tier) => (
+                    <th
+                      key={tier.name}
+                      className="text-center py-4 px-4 text-sm font-semibold text-foreground"
+                    >
+                      {tier.name}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {/* Limits Section */}
+                <tr className="border-b border-border bg-muted/50">
+                  <td className="py-4 pr-4 text-sm font-semibold text-foreground">
+                    Storage
+                  </td>
+                  {pricingTiers.map((tier) => (
+                    <td key={tier.name} className="text-center py-4 px-4 text-sm font-mono text-foreground">
+                      {tier.limits.storage}
+                    </td>
+                  ))}
+                </tr>
+                <tr className="border-b border-border bg-muted/50">
+                  <td className="py-4 pr-4 text-sm font-semibold text-foreground">
+                    Queries
+                  </td>
+                  {pricingTiers.map((tier) => (
+                    <td key={tier.name} className="text-center py-4 px-4 text-sm font-mono text-foreground">
+                      {tier.limits.queries}
+                    </td>
+                  ))}
+                </tr>
+                <tr className="border-b border-border bg-muted/50">
+                  <td className="py-4 pr-4 text-sm font-semibold text-foreground">
+                    Collections
+                  </td>
+                  {pricingTiers.map((tier) => (
+                    <td key={tier.name} className="text-center py-4 px-4 text-sm font-mono text-foreground">
+                      {tier.limits.collections}
+                    </td>
+                  ))}
+                </tr>
+                {/* Features Section */}
+                {[
+                  { feature: "GraphRAG Entity Extraction", all: true },
+                  { feature: "Hybrid Search", all: true },
+                  { feature: "RAG Q&A with Citations", all: true },
+                  { feature: "API Access", all: true },
+                  { feature: "Team Collaboration", starter: false, team: true, business: true, enterprise: true },
+                  { feature: "Multiple Collections", starter: false, team: true, business: true, enterprise: true },
+                  { feature: "Turbo Mode (GPU)", starter: false, team: false, business: true, enterprise: true },
+                  { feature: "Priority Support", starter: false, team: true, business: true, enterprise: true },
+                  { feature: "Dedicated Support", starter: false, team: false, business: true, enterprise: true },
+                  { feature: "SSO/SAML", starter: false, team: false, business: false, enterprise: true },
+                  { feature: "Custom Integrations", starter: false, team: false, business: false, enterprise: true },
+                  { feature: "SLA Guarantee", starter: false, team: false, business: false, enterprise: true },
+                  { feature: "On-Premise Option", starter: false, team: false, business: false, enterprise: true },
+                ].map((row, index) => (
+                  <tr key={index} className="border-b border-border">
+                    <td className="py-4 pr-4 text-sm text-foreground">
+                      {row.feature}
+                    </td>
+                    {pricingTiers.map((tier) => {
+                      const tierKey = tier.name.toLowerCase() as keyof typeof row;
+                      const hasFeature = row.all || row[tierKey];
+                      return (
+                        <td key={tier.name} className="text-center py-4 px-4">
+                          {hasFeature ? (
+                            <Check
+                              className="h-4 w-4 text-accent mx-auto"
+                              strokeWidth={1.5}
+                            />
+                          ) : (
+                            <span className="text-muted-foreground">—</span>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="border-b border-border">
+        <div className="section-container py-20 md:py-28">
+          <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
+            {/* Section Header */}
+            <div className="lg:col-span-2">
+              <h2 className="text-display-sm text-foreground mb-4">
+                Pricing
+                <br />
+                FAQ
+              </h2>
+              <p className="text-muted-foreground">
+                Everything you need to know about our pricing and billing.
+              </p>
+            </div>
+
+            {/* FAQ List */}
+            <div className="lg:col-span-3">
+              <div className="divide-y divide-border">
+                {pricingFaqs.map((faq, index) => (
+                  <div key={index} className="py-6">
+                    <button
+                      onClick={() =>
+                        setOpenFaq(openFaq === index ? null : index)
+                      }
+                      className="flex items-start justify-between w-full text-left gap-4"
+                    >
+                      <span className="text-lg font-semibold text-foreground pr-4">
+                        {faq.question}
+                      </span>
+                      <span className="shrink-0 mt-1">
+                        {openFaq === index ? (
+                          <Minus
+                            className="h-[18px] w-[18px] text-accent"
+                            strokeWidth={1.5}
+                          />
+                        ) : (
+                          <Plus
+                            className="h-[18px] w-[18px] text-muted-foreground"
+                            strokeWidth={1.5}
+                          />
+                        )}
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {openFaq === index && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2, ease: "easeOut" }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pt-4 text-muted-foreground leading-relaxed">
+                            {faq.answer}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section id="waitlist" className="bg-foreground text-background">
+        <div className="section-container py-20 md:py-28 text-center">
+          <h2 className="text-display-sm text-background mb-6">
+            Ready to get started?
+          </h2>
+          <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
+            Join the waitlist for early access and special beta pricing.
+          </p>
+          <ButtonLink
+            href="/#waitlist"
+            variant="secondary"
+            size="lg"
+            className="border-background text-background hover:bg-background hover:text-foreground"
+          >
+            Join Waitlist
+            <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+          </ButtonLink>
+        </div>
+      </section>
+    </>
+  );
+}

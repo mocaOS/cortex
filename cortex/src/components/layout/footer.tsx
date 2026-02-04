@@ -1,0 +1,147 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { Twitter, Linkedin, Github } from "lucide-react";
+
+const footerLinks = {
+  product: [
+    { href: "/features", label: "Features" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/use-cases", label: "Use Cases" },
+    { href: "https://docs-library.moca.qwellco.de/", label: "Documentation", external: true },
+  ],
+  company: [
+    { href: "/about", label: "About" },
+    { href: "/blog", label: "Blog" },
+    { href: "/contact", label: "Contact" },
+  ],
+  legal: [
+    { href: "/privacy", label: "Privacy Policy" },
+    { href: "/terms", label: "Terms of Service" },
+  ],
+};
+
+const socialLinks = [
+  { href: "https://twitter.com", label: "Twitter", icon: Twitter },
+  { href: "https://linkedin.com", label: "LinkedIn", icon: Linkedin },
+  { href: "https://github.com/mocaOS/library", label: "GitHub", icon: Github },
+];
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border bg-background">
+      <div className="section-container py-16 md:py-20">
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
+          {/* Brand Column */}
+          <div className="col-span-2 md:col-span-1 lg:col-span-2">
+            <Link
+              href="/"
+              className="flex items-center gap-2 font-semibold text-xl tracking-tight"
+            >
+              <span className="text-accent">C</span>
+              <span>ortex</span>
+            </Link>
+            <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
+              The memory layer for AI. Build knowledge graphs that power your
+              agents, support systems, and enterprise knowledge bases.
+            </p>
+            {/* Social Links */}
+            <div className="mt-6 flex gap-4">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground transition-colors duration-150"
+                  aria-label={social.label}
+                >
+                  <social.icon className="h-[18px] w-[18px]" strokeWidth={1.5} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Product Column */}
+          <div>
+            <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-4">
+              Product
+            </h3>
+            <ul className="space-y-3">
+              {footerLinks.product.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
+                    className="text-sm text-foreground hover:text-accent transition-colors duration-150"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company Column */}
+          <div>
+            <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-4">
+              Company
+            </h3>
+            <ul className="space-y-3">
+              {footerLinks.company.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-foreground hover:text-accent transition-colors duration-150"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal Column */}
+          <div>
+            <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-4">
+              Legal
+            </h3>
+            <ul className="space-y-3">
+              {footerLinks.legal.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-foreground hover:text-accent transition-colors duration-150"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-muted-foreground">
+            &copy; {new Date().getFullYear()} Cortex. All rights reserved.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Powered by{" "}
+            <a
+              href="https://github.com/mocaOS/library"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:text-accent transition-colors duration-150"
+            >
+              MOCA
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
