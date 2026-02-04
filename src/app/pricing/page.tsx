@@ -29,6 +29,10 @@ const itemVariants = {
 
 export default function PricingPage() {
   const [openFaq, setOpenFaq] = React.useState<number | null>(0);
+  // First 4 tiers (Free, Starter, Team, Business) for the cards
+  const pricedTiers = pricingTiers.slice(0, 4);
+  // Enterprise tier for footer
+  const enterpriseTier = pricingTiers[4];
 
   return (
     <>
@@ -77,7 +81,7 @@ export default function PricingPage() {
             initial="hidden"
             animate="visible"
           >
-            {pricingTiers.map((tier) => (
+            {pricedTiers.map((tier) => (
               <motion.div key={tier.name} variants={itemVariants}>
                 <Card
                   bordered
@@ -120,9 +124,9 @@ export default function PricingPage() {
                     </div>
                     <div>
                       <div className="text-sm font-mono text-foreground">
-                        {tier.limits.queries}
+                        {tier.limits.bandwidth}
                       </div>
-                      <div className="text-xs text-muted-foreground">Queries</div>
+                      <div className="text-xs text-muted-foreground">Bandwidth</div>
                     </div>
                     <div className="col-span-2">
                       <div className="text-sm font-mono text-foreground">
@@ -147,7 +151,7 @@ export default function PricingPage() {
 
                   {/* CTA */}
                   <ButtonLink
-                    href={tier.name === "Enterprise" ? "/contact" : tier.name === "Free" ? "/signup" : "#waitlist"}
+                    href={tier.name === "Free" ? "/signup" : "#waitlist"}
                     variant={tier.highlighted ? "secondary" : "outline"}
                     className="w-full justify-center"
                   >
@@ -157,6 +161,66 @@ export default function PricingPage() {
                 </Card>
               </motion.div>
             ))}
+          </motion.div>
+
+          {/* Enterprise Footer */}
+          <motion.div 
+            className="mt-12 p-6 md:p-8 border border-border bg-muted/50"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+              <div>
+                <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
+                  {enterpriseTier.name}
+                </h3>
+                <p className="text-muted-foreground text-sm max-w-xl">
+                  {enterpriseTier.description}
+                </p>
+              </div>
+              <ButtonLink
+                href="/contact"
+                variant="outline"
+                className="shrink-0"
+              >
+                {enterpriseTier.cta}
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </ButtonLink>
+            </div>
+          </motion.div>
+
+          {/* Membership Notice */}
+          <motion.div 
+            className="mt-6 p-6 border border-accent/30 bg-accent/5"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
+          >
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h4 className="text-lg font-semibold tracking-tight text-foreground mb-1">
+                  MOCA Flatrate
+                </h4>
+                <p className="text-muted-foreground text-sm">
+                  Get free <span className="text-accent font-semibold">Premium Individual</span> access — 256 GB storage, 8x query bandwidth, and 50 collections.
+                </p>
+              </div>
+              <div className="flex gap-4 text-sm font-mono text-foreground shrink-0">
+                <div className="text-center">
+                  <div className="text-accent">256 GB</div>
+                  <div className="text-xs text-muted-foreground">Storage</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-accent">8x</div>
+                  <div className="text-xs text-muted-foreground">Bandwidth</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-accent">50</div>
+                  <div className="text-xs text-muted-foreground">Collections</div>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
@@ -204,11 +268,11 @@ export default function PricingPage() {
                 </tr>
                 <tr className="border-b border-border bg-muted/50">
                   <td className="py-4 pr-4 text-sm font-semibold text-foreground">
-                    Queries
+                    Bandwidth
                   </td>
                   {pricingTiers.map((tier) => (
                     <td key={tier.name} className="text-center py-4 px-4 text-sm font-mono text-foreground">
-                      {tier.limits.queries}
+                      {tier.limits.bandwidth}
                     </td>
                   ))}
                 </tr>
@@ -228,15 +292,15 @@ export default function PricingPage() {
                   { feature: "Hybrid Search", all: true },
                   { feature: "RAG Q&A with Citations", all: true },
                   { feature: "API Access", all: true },
-                  { feature: "Team Collaboration", free: false, starter: false, team: true, business: true, enterprise: true },
-                  { feature: "Multiple Collections", free: false, starter: false, team: true, business: true, enterprise: true },
-                  { feature: "Turbo Mode (GPU)", free: false, starter: false, team: false, business: true, enterprise: true },
-                  { feature: "Priority Support", free: false, starter: false, team: true, business: true, enterprise: true },
-                  { feature: "Dedicated Support", free: false, starter: false, team: false, business: true, enterprise: true },
-                  { feature: "SSO/SAML", free: false, starter: false, team: false, business: false, enterprise: true },
-                  { feature: "Custom Integrations", free: false, starter: false, team: false, business: false, enterprise: true },
-                  { feature: "SLA Guarantee", free: false, starter: false, team: false, business: false, enterprise: true },
-                  { feature: "On-Premise Option", free: false, starter: false, team: false, business: false, enterprise: true },
+                  { feature: "Team Collaboration", free: false, individual: false, team: true, business: true, enterprise: true },
+                  { feature: "Multiple Collections", free: false, individual: false, team: true, business: true, enterprise: true },
+                  { feature: "Turbo Mode (GPU)", free: false, individual: false, team: false, business: true, enterprise: true },
+                  { feature: "Priority Support", free: false, individual: false, team: true, business: true, enterprise: true },
+                  { feature: "Dedicated Support", free: false, individual: false, team: false, business: true, enterprise: true },
+                  { feature: "SSO/SAML", free: false, individual: false, team: false, business: false, enterprise: true },
+                  { feature: "Custom Integrations", free: false, individual: false, team: false, business: false, enterprise: true },
+                  { feature: "SLA Guarantee", free: false, individual: false, team: false, business: false, enterprise: true },
+                  { feature: "On-Premise Option", free: false, individual: false, team: false, business: false, enterprise: true },
                 ].map((row, index) => (
                   <tr key={index} className="border-b border-border">
                     <td className="py-4 pr-4 text-sm text-foreground">

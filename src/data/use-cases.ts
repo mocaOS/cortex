@@ -57,7 +57,7 @@ export const useCases: UseCase[] = [
   {
     id: "customer-support",
     icon: Headphones,
-    title: "Customer Support AI",
+    title: "Customer Support",
     subtitle: "Scale support without headcount",
     description:
       "Build support chatbots that answer accurately by grounding responses in your actual documentation, knowledge base, and past tickets. Reduce ticket volume while improving customer satisfaction with 24/7 instant answers.",

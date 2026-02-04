@@ -29,8 +29,10 @@ const itemVariants = {
 };
 
 export function PricingPreview() {
-  // Show Starter, Team, Business (skip Free tier at index 0)
-  const previewTiers = pricingTiers.slice(1, 4);
+  // Show Free, Starter, Team, Business (first 4 tiers)
+  const previewTiers = pricingTiers.slice(0, 4);
+  // Enterprise tier for footer
+  const enterpriseTier = pricingTiers[4];
 
   return (
     <section className="border-t border-border bg-muted">
@@ -51,7 +53,7 @@ export function PricingPreview() {
 
         {/* Pricing Cards */}
         <motion.div
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -100,9 +102,9 @@ export function PricingPreview() {
                   </div>
                   <div>
                     <div className="text-sm font-mono text-foreground">
-                      {tier.limits.queries}
+                      {tier.limits.bandwidth}
                     </div>
-                    <div className="text-xs text-muted-foreground">Queries</div>
+                    <div className="text-xs text-muted-foreground">Bandwidth</div>
                   </div>
                   <div className="col-span-2">
                     <div className="text-sm font-mono text-foreground">
@@ -138,16 +140,67 @@ export function PricingPreview() {
           ))}
         </motion.div>
 
-        {/* Free Tier Callout */}
-        <div className="mt-12 p-6 border border-border bg-background/50 text-center">
-          <p className="text-muted-foreground">
-            <span className="text-foreground font-semibold">Start free</span> — Get 500 MB storage and 1K queries/mo at no cost.{" "}
-            <Link href="/signup" className="text-accent hover:underline">
-              Sign up for free
-            </Link>{" "}
-            and only pay when you need more.
-          </p>
-        </div>
+        {/* Enterprise Footer */}
+        <motion.div 
+          className="mt-12 p-6 md:p-8 border border-border bg-background/50"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
+                {enterpriseTier.name}
+              </h3>
+              <p className="text-muted-foreground text-sm max-w-xl">
+                {enterpriseTier.description}
+              </p>
+            </div>
+            <ButtonLink
+              href="/contact"
+              variant="outline"
+              className="shrink-0"
+            >
+              {enterpriseTier.cta}
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </ButtonLink>
+          </div>
+        </motion.div>
+
+        {/* Membership Notice */}
+        <motion.div 
+          className="mt-6 p-6 border border-accent/30 bg-accent/5"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h4 className="text-lg font-semibold tracking-tight text-foreground mb-1">
+                MOCA Flatrate
+              </h4>
+              <p className="text-muted-foreground text-sm">
+                Get free <span className="text-accent font-semibold">Premium Individual</span> access — 256 GB storage, 8x query bandwidth, and 50 collections.
+              </p>
+            </div>
+            <div className="flex gap-4 text-sm font-mono text-foreground shrink-0">
+              <div className="text-center">
+                <div className="text-accent">256 GB</div>
+                <div className="text-xs text-muted-foreground">Storage</div>
+              </div>
+              <div className="text-center">
+                <div className="text-accent">8x</div>
+                <div className="text-xs text-muted-foreground">Bandwidth</div>
+              </div>
+              <div className="text-center">
+                <div className="text-accent">50</div>
+                <div className="text-xs text-muted-foreground">Collections</div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Full Pricing Link */}
         <div className="mt-8 flex justify-center">

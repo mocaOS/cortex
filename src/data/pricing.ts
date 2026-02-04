@@ -6,7 +6,7 @@ export interface PricingTier {
   features: string[];
   limits: {
     storage: string;
-    queries: string;
+    bandwidth: string;
     collections: string;
   };
   cta: string;
@@ -28,17 +28,17 @@ export const pricingTiers: PricingTier[] = [
       "Community support",
     ],
     limits: {
-      storage: "500 MB",
-      queries: "1K/mo",
+      storage: "1 GB",
+      bandwidth: "1x",
       collections: "1",
     },
     cta: "Get Started Free",
   },
   {
-    name: "Starter",
+    name: "Individual",
     price: "$19",
     priceNote: "/month",
-    description: "Free up to 500 MB storage and 1K queries/mo. Pay only when you need more.",
+    description: "For individuals building AI agents and knowledge systems with generous limits.",
     features: [
       "GraphRAG entity extraction",
       "Hybrid search",
@@ -47,9 +47,9 @@ export const pricingTiers: PricingTier[] = [
       "Email support",
     ],
     limits: {
-      storage: "1 GB",
-      queries: "10K/mo",
-      collections: "1",
+      storage: "128 GB",
+      bandwidth: "4x",
+      collections: "10",
     },
     cta: "Join Waitlist",
   },
@@ -66,9 +66,9 @@ export const pricingTiers: PricingTier[] = [
       "Usage analytics",
     ],
     limits: {
-      storage: "10 GB",
-      queries: "100K/mo",
-      collections: "10",
+      storage: "256 GB",
+      bandwidth: "8x",
+      collections: "100",
     },
     cta: "Join Waitlist",
     highlighted: true,
@@ -87,8 +87,8 @@ export const pricingTiers: PricingTier[] = [
       "Dedicated support",
     ],
     limits: {
-      storage: "50 GB",
-      queries: "500K/mo",
+      storage: "1 TB",
+      bandwidth: "32x",
       collections: "Unlimited",
     },
     cta: "Join Waitlist",
@@ -107,7 +107,7 @@ export const pricingTiers: PricingTier[] = [
     ],
     limits: {
       storage: "Custom",
-      queries: "Custom",
+      bandwidth: "Custom",
       collections: "Unlimited",
     },
     cta: "Contact Sales",
@@ -116,9 +116,9 @@ export const pricingTiers: PricingTier[] = [
 
 export const pricingFaqs = [
   {
-    question: "What counts as a query?",
+    question: "What is Bandwidth?",
     answer:
-      "A query is any API call to search, ask, or retrieve information from your knowledge base. Document uploads, management operations, and health checks don't count toward your query limit.",
+      "Query Bandwidth represents your throughput capacity for API calls. Higher bandwidth (2x, 10x, 50x) means faster processing and more concurrent requests. The base 1x tier is suitable for development and light usage.",
   },
   {
     question: "How is storage calculated?",
