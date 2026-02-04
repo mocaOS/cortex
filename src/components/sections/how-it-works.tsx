@@ -49,7 +49,7 @@ export function HowItWorks() {
     <section className="border-t border-border bg-muted">
       <div className="section-container py-20 md:py-28">
         {/* Section Header */}
-        <div className="max-w-2xl mb-16">
+        <div className="max-w-4xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
             How It Works

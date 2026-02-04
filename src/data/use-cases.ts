@@ -1,4 +1,4 @@
-import { Bot, Building2, Headphones, Users, BookOpen, Scale } from "lucide-react";
+import { Bot, Building2, Headphones, Users, BookOpen, Scale, Sparkles } from "lucide-react";
 
 export interface UseCase {
   id: string;
@@ -17,121 +17,141 @@ export const useCases: UseCase[] = [
   {
     id: "agent-memory",
     icon: Bot,
-    title: "Agent Long-Term Memory",
-    subtitle: "AI assistants that remember everything",
+    title: "AI Agent Memory",
+    subtitle: "Build AI that never forgets",
     description:
-      "Give your AI agents persistent memory that survives sessions. Cortex stores context, learns from interactions, and retrieves relevant information automatically. Build agents that truly understand your domain.",
+      "Give your AI agents persistent memory that survives sessions, learns from every interaction, and retrieves context automatically. Whether you're building chatbots, copilots, or autonomous agents, Cortex provides the memory infrastructure so you can focus on your product.",
     benefits: [
-      "Persistent context across sessions",
-      "Automatic memory consolidation",
-      "Semantic recall of past interactions",
-      "Integration with any LLM framework",
-      "OpenClaw-compatible architecture",
+      "Persistent context across all sessions",
+      "Automatic memory consolidation and retrieval",
+      "Works with LangChain, CrewAI, and any framework",
+      "Per-user memory isolation for multi-tenant apps",
+      "MCP server compatible for Claude and other assistants",
     ],
     example: {
-      query: "What did the customer mention about their budget last week?",
+      query: "What did Sarah from Acme Corp mention about their budget?",
       response:
-        "Based on the conversation from March 15th, the customer mentioned a budget range of $50-75K for the implementation phase, with potential for expansion to $150K in Q3 if the pilot succeeds.",
+        "In your March 15th call, Sarah mentioned a Q2 budget of $50-75K for Phase 1, with potential expansion to $150K if the pilot succeeds. She noted that approval requires VP sign-off above $100K. [Source: Call transcript, March 15, 2026]",
     },
   },
   {
-    id: "internal-kb",
+    id: "knowledge-base",
     icon: Building2,
     title: "Internal Knowledge Base",
-    subtitle: "Company wikis that actually work",
+    subtitle: "Turn scattered docs into instant answers",
     description:
-      "Transform scattered documents, SOPs, and tribal knowledge into a searchable, queryable knowledge graph. Employees find answers instantly instead of hunting through folders.",
+      "Transform scattered documents, SOPs, wikis, and tribal knowledge into a searchable, AI-powered knowledge graph. Employees find answers in seconds instead of hunting through folders or waiting for email replies.",
     benefits: [
-      "Centralized document repository",
-      "Automatic relationship discovery",
-      "Natural language search",
-      "Version history and updates",
-      "Team-specific collections",
+      "Centralized repository for all company knowledge",
+      "Natural language search that understands intent",
+      "Automatic relationship discovery between concepts",
+      "Team-specific collections with access control",
+      "50% faster new hire onboarding",
     ],
     example: {
       query: "What's our policy on remote work for international employees?",
       response:
-        "According to the HR Policy Manual (updated Jan 2024), international remote work requires: 1) Manager approval, 2) Tax compliance review, 3) Maximum 90 days per calendar year. Exceptions require VP-level approval.",
+        "Per HR Policy Manual (Jan 2024 update): International remote work requires 1) Manager approval, 2) Legal/tax compliance review, 3) Maximum 90 days per calendar year. Exceptions require VP-level approval. Contact: compliance@company.com [Source: HR Policy Manual v3.2]",
     },
   },
   {
     id: "customer-support",
     icon: Headphones,
-    title: "Customer Support",
-    subtitle: "AI-powered help that scales",
+    title: "Customer Support AI",
+    subtitle: "Scale support without headcount",
     description:
-      "Build support chatbots that answer accurately by grounding responses in your actual documentation. Reduce ticket volume while improving customer satisfaction.",
+      "Build support chatbots that answer accurately by grounding responses in your actual documentation, knowledge base, and past tickets. Reduce ticket volume while improving customer satisfaction with 24/7 instant answers.",
     benefits: [
-      "Accurate, cited responses",
-      "24/7 instant answers",
-      "Seamless human handoff",
-      "Continuous learning from tickets",
-      "Multi-language support",
+      "40%+ ticket deflection rate",
+      "Accurate, cited responses from your docs",
+      "24/7 instant answers in any language",
+      "Seamless handoff to human agents when needed",
+      "Continuous learning from resolved tickets",
     ],
     example: {
-      query: "How do I reset my API key?",
+      query: "How do I reset my API key without losing my data?",
       response:
-        "To reset your API key: 1) Go to Settings > API Keys, 2) Click 'Revoke' on the current key, 3) Click 'Generate New Key', 4) Copy and store the new key securely. Note: The old key stops working immediately. [Source: API Documentation, Section 4.2]",
+        "To reset your API key safely: 1) Go to Settings > API Keys, 2) Click 'Rotate' (not 'Revoke') on the current key, 3) You'll receive both old and new keys with a 24-hour overlap period, 4) Update your integrations, then confirm the rotation. Your data remains untouched. [Source: API Documentation, Section 4.2]",
     },
   },
   {
     id: "sales-enablement",
     icon: Users,
     title: "Sales Enablement",
-    subtitle: "Product knowledge at their fingertips",
+    subtitle: "Your reps' unfair advantage",
     description:
-      "Arm your sales team with instant access to product specs, competitive intel, pricing, and case studies. Win more deals by always having the right information.",
+      "Arm your sales team with instant access to product specs, competitive intelligence, pricing, case studies, and objection handling guides. Win more deals by always having the right information at the right moment.",
     benefits: [
-      "Instant product spec lookup",
-      "Competitive battlecards",
-      "Case study retrieval",
-      "Pricing and discount policies",
-      "Objection handling guides",
+      "Instant product spec lookup mid-call",
+      "Competitive battlecards always current",
+      "Case study retrieval by industry/use case",
+      "Pricing and discount policy search",
+      "Deal intelligence from conversation history",
     ],
     example: {
       query: "What's our advantage over Competitor X for enterprise deals?",
       response:
-        "Key differentiators vs Competitor X: 1) 40% faster deployment (avg 6 weeks vs 10), 2) Native SSO/SAML (they charge extra), 3) Unlimited API calls on Enterprise (they cap at 1M/mo), 4) On-premise option (they're cloud-only). Reference case: Acme Corp chose us for these exact reasons.",
+        "Key differentiators vs Competitor X: 1) 40% faster deployment (avg 6 weeks vs 10), 2) Native SSO/SAML included (they charge $50K extra), 3) Unlimited API calls on Enterprise (they cap at 1M/mo), 4) GraphRAG for multi-hop reasoning (they only have vector search). Reference: Acme Corp chose us for these exact reasons - see case study. [Source: Competitive Intel, Updated Feb 2026]",
     },
   },
   {
-    id: "research",
-    icon: BookOpen,
-    title: "Research & Analysis",
-    subtitle: "Make sense of large document sets",
-    description:
-      "Upload research papers, reports, or case files and query across them all. Discover connections, summarize findings, and accelerate insight generation.",
-    benefits: [
-      "Cross-document analysis",
-      "Entity relationship mapping",
-      "Trend identification",
-      "Citation tracking",
-      "Collaborative annotations",
-    ],
-    example: {
-      query: "What studies mention the correlation between X and Y?",
-      response:
-        "Found 7 papers discussing X-Y correlation: Smith et al. (2023) found r=0.72, Jones (2022) reported moderate correlation with p<0.05, while Chen (2024) suggests the relationship is mediated by factor Z. [Full citations available]",
-    },
-  },
-  {
-    id: "legal-compliance",
+    id: "research-compliance",
     icon: Scale,
-    title: "Legal & Compliance",
-    subtitle: "Navigate complex regulations",
+    title: "Research & Compliance",
+    subtitle: "Navigate thousands of pages in seconds",
     description:
-      "Index contracts, policies, and regulatory documents. Query across thousands of pages to find relevant clauses, track obligations, and ensure compliance.",
+      "Index research papers, contracts, regulations, and case files. Query across massive document sets to find relevant clauses, track obligations, discover patterns, and ensure compliance. The knowledge graph reveals connections humans would miss.",
     benefits: [
-      "Contract clause search",
-      "Regulatory mapping",
-      "Obligation tracking",
-      "Audit trail generation",
-      "Change impact analysis",
+      "Cross-document pattern discovery",
+      "Contract clause search across 1000s of docs",
+      "Regulatory obligation tracking and alerts",
+      "Citation tracking and audit trails",
+      "Due diligence in hours, not weeks",
     ],
     example: {
-      query: "Which contracts have auto-renewal clauses expiring in Q2?",
+      query: "Which vendor contracts have auto-renewal clauses expiring in Q2?",
       response:
-        "3 contracts have auto-renewal clauses with Q2 deadlines: 1) Vendor A - renews Apr 15, 30-day notice required, 2) Service B - renews May 1, 60-day notice, 3) Partner C - renews Jun 30, 90-day notice. Action needed by: Mar 16, Mar 2, Apr 1 respectively.",
+        "Found 3 contracts with Q2 auto-renewal deadlines: 1) Vendor A - renews Apr 15, 30-day notice required (action by Mar 16), 2) Service B - renews May 1, 60-day notice (action by Mar 2), 3) Partner C - renews Jun 30, 90-day notice (action by Apr 1). Total exposure: $1.2M ARR. [Source: Contract Repository, Clause Analysis]",
+    },
+  },
+  {
+    id: "multi-agent",
+    icon: BookOpen,
+    title: "Multi-Agent Orchestration",
+    subtitle: "Shared memory for your agent swarm",
+    description:
+      "When your AI system involves multiple specialized agents working together, they need shared context. Cortex provides the central memory layer where your research agent, writing agent, and review agent can all read and write knowledge without stepping on each other.",
+    benefits: [
+      "Shared context between specialized agents",
+      "Collection-based isolation for multi-tenant",
+      "Real-time knowledge updates across agents",
+      "Graph traversal for relationship discovery",
+      "Works with CrewAI, AutoGen, LangGraph",
+    ],
+    example: {
+      query: "What has the research agent learned about the client's industry?",
+      response:
+        "Research Agent (last updated 2 hours ago): Identified 3 key trends in client's industry: 1) 73% of competitors have adopted AI assistants, 2) Average deal cycle shortened from 45 to 28 days with AI, 3) Main pain point is data fragmentation across 12+ tools. Recommended positioning: unified knowledge layer. [Source: Research Collection, Industry Analysis Thread]",
+    },
+  },
+  {
+    id: "virtual-curators",
+    icon: Sparkles,
+    title: "Virtual Curators & Creative AI",
+    subtitle: "AI personas with depth and personality",
+    description:
+      "Create AI agents with rich, consistent personalities backed by extensive knowledge bases. Perfect for virtual docents, brand ambassadors, creative collaborators, or any use case where your AI needs a distinct voice and deep domain expertise.",
+    benefits: [
+      "Rich personality data integration",
+      "Consistent voice across all interactions",
+      "Deep domain expertise from curated knowledge",
+      "Multi-channel deployment (chat, voice, 3D)",
+      "ElizaOS and custom framework support",
+    ],
+    example: {
+      query: "Tell me about this artwork and why it matters to crypto art history.",
+      response:
+        "This piece by XCOPY represents a pivotal moment in crypto art - created in 2018, before most understood what NFTs could become. Notice the glitch aesthetic and themes of digital anxiety. It sold for 0.5 ETH originally, then resold for 1,000 ETH in 2021, capturing the arc of the entire movement. XCOPY's work bridges traditional art critique with native internet culture. [Source: MOCA Collection Database, Art History Graph]",
     },
   },
 ];

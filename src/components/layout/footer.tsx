@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Twitter, Linkedin, Github } from "lucide-react";
+import { Twitter, Github } from "lucide-react";
 
 const footerLinks = {
   product: [
@@ -22,10 +22,16 @@ const footerLinks = {
   ],
 };
 
+const mocaEcosystem = [
+  { href: "https://v2.museumofcryptoart.com", label: "The Museum" },
+  { href: "https://codex.decc0s.com", label: "Art DeCC0s" },
+  { href: "https://vibe.museumofcryptoart.com", label: "Vibe Studio" },
+  { href: "https://www.coingecko.com/en/coins/museum-of-crypto-art", label: "$MOCA Token" },
+];
+
 const socialLinks = [
-  { href: "https://twitter.com", label: "Twitter", icon: Twitter },
-  { href: "https://linkedin.com", label: "LinkedIn", icon: Linkedin },
-  { href: "https://github.com/mocaOS/library", label: "GitHub", icon: Github },
+  { href: "https://twitter.com/museumofcrypto", label: "Twitter", icon: Twitter },
+  { href: "https://github.com/mocaOS", label: "GitHub", icon: Github },
 ];
 
 export function Footer() {
@@ -124,20 +130,57 @@ export function Footer() {
           </div>
         </div>
 
+        {/* About MOCA Section */}
+        <div className="mt-16 pt-8 border-t border-border">
+          <div className="flex flex-col md:flex-row justify-between items-start gap-8">
+            <div className="max-w-md">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3">
+                Part of the MOCA Ecosystem
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Cortex is built by the{" "}
+                <a
+                  href="https://museumofcryptoart.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground hover:text-accent transition-colors duration-150"
+                >
+                  Museum of Crypto Art
+                </a>
+                , pioneering AI infrastructure for cultural institutions and creative communities.
+                Art DeCC0 holders get free access for building virtual curators.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2">
+              {mocaEcosystem.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-muted-foreground hover:text-accent transition-colors duration-150"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-8 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} Cortex. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground">
             Powered by{" "}
             <a
-              href="https://github.com/mocaOS/library"
+              href="https://github.com/mocaOS"
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground hover:text-accent transition-colors duration-150"
             >
-              MOCA
+              MOCA Library
             </a>
           </p>
         </div>

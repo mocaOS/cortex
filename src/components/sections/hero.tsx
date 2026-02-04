@@ -6,13 +6,6 @@ import { motion } from "framer-motion";
 import { ButtonLink } from "@/components/ui/button";
 import { WaitlistForm } from "@/components/forms/waitlist-form";
 
-const stats = [
-  { value: "60+", label: "API Endpoints" },
-  { value: "3", label: "Search Methods" },
-  { value: "<500ms", label: "Query Latency" },
-  { value: "99.9%", label: "Uptime SLA" },
-];
-
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
@@ -46,18 +39,18 @@ export function Hero() {
           >
             The memory layer
             <br />
-            <span className="text-accent">for AI</span>
+            <span className="text-accent">Agents and Applications</span>
           </motion.h1>
 
           {/* Subheadline */}
           <motion.p
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mb-10 leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Build AI agents that never forget. Cortex transforms your documents into
-            a searchable knowledge graph with GraphRAG, hybrid search, and RAG Q&A.
+            Build AI agents that remember. Cortex transforms your documents into
+            an API first Knowledge Graph System fueled by GraphRAG, Hybrid search and enterprises.
             Starting at $19/month.
           </motion.p>
 
@@ -83,24 +76,6 @@ export function Hero() {
             </ButtonLink>
           </motion.div>
 
-          {/* Stats */}
-          <motion.div
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-10 border-t border-border"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            {stats.map((stat, index) => (
-              <div key={index}>
-                <div className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-1">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-muted-foreground font-mono uppercase tracking-wider">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </motion.div>
         </div>
       </div>
     </section>

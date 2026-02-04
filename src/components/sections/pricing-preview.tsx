@@ -36,15 +36,13 @@ export function PricingPreview() {
     <section className="border-t border-border bg-muted">
       <div className="section-container py-20 md:py-28">
         {/* Section Header */}
-        <div className="max-w-2xl mb-16">
+        <div className="max-w-3xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
             Pricing
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Simple, transparent
-            <br />
-            <span className="text-muted-foreground">pricing</span>
+            Simple, transparent pricing
           </h2>
           <p className="text-muted-foreground text-lg">
             Start small and scale as you grow. No hidden fees, no surprises.
