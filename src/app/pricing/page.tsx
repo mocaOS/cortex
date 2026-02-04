@@ -147,7 +147,7 @@ export default function PricingPage() {
 
                   {/* CTA */}
                   <ButtonLink
-                    href={tier.name === "Enterprise" ? "/contact" : "#waitlist"}
+                    href={tier.name === "Enterprise" ? "/contact" : tier.name === "Free" ? "/signup" : "#waitlist"}
                     variant={tier.highlighted ? "secondary" : "outline"}
                     className="w-full justify-center"
                   >
@@ -228,15 +228,15 @@ export default function PricingPage() {
                   { feature: "Hybrid Search", all: true },
                   { feature: "RAG Q&A with Citations", all: true },
                   { feature: "API Access", all: true },
-                  { feature: "Team Collaboration", starter: false, team: true, business: true, enterprise: true },
-                  { feature: "Multiple Collections", starter: false, team: true, business: true, enterprise: true },
-                  { feature: "Turbo Mode (GPU)", starter: false, team: false, business: true, enterprise: true },
-                  { feature: "Priority Support", starter: false, team: true, business: true, enterprise: true },
-                  { feature: "Dedicated Support", starter: false, team: false, business: true, enterprise: true },
-                  { feature: "SSO/SAML", starter: false, team: false, business: false, enterprise: true },
-                  { feature: "Custom Integrations", starter: false, team: false, business: false, enterprise: true },
-                  { feature: "SLA Guarantee", starter: false, team: false, business: false, enterprise: true },
-                  { feature: "On-Premise Option", starter: false, team: false, business: false, enterprise: true },
+                  { feature: "Team Collaboration", free: false, starter: false, team: true, business: true, enterprise: true },
+                  { feature: "Multiple Collections", free: false, starter: false, team: true, business: true, enterprise: true },
+                  { feature: "Turbo Mode (GPU)", free: false, starter: false, team: false, business: true, enterprise: true },
+                  { feature: "Priority Support", free: false, starter: false, team: true, business: true, enterprise: true },
+                  { feature: "Dedicated Support", free: false, starter: false, team: false, business: true, enterprise: true },
+                  { feature: "SSO/SAML", free: false, starter: false, team: false, business: false, enterprise: true },
+                  { feature: "Custom Integrations", free: false, starter: false, team: false, business: false, enterprise: true },
+                  { feature: "SLA Guarantee", free: false, starter: false, team: false, business: false, enterprise: true },
+                  { feature: "On-Premise Option", free: false, starter: false, team: false, business: false, enterprise: true },
                 ].map((row, index) => (
                   <tr key={index} className="border-b border-border">
                     <td className="py-4 pr-4 text-sm text-foreground">

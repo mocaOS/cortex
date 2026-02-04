@@ -29,8 +29,8 @@ const itemVariants = {
 };
 
 export function PricingPreview() {
-  // Show first 3 tiers (Starter, Team, Business)
-  const previewTiers = pricingTiers.slice(0, 3);
+  // Show Starter, Team, Business (skip Free tier at index 0)
+  const previewTiers = pricingTiers.slice(1, 4);
 
   return (
     <section className="border-t border-border bg-muted">
@@ -140,8 +140,19 @@ export function PricingPreview() {
           ))}
         </motion.div>
 
+        {/* Free Tier Callout */}
+        <div className="mt-12 p-6 border border-border bg-background/50 text-center">
+          <p className="text-muted-foreground">
+            <span className="text-foreground font-semibold">Start free</span> — Get 500 MB storage and 1K queries/mo at no cost.{" "}
+            <Link href="/signup" className="text-accent hover:underline">
+              Sign up for free
+            </Link>{" "}
+            and only pay when you need more.
+          </p>
+        </div>
+
         {/* Full Pricing Link */}
-        <div className="mt-12 flex justify-center">
+        <div className="mt-8 flex justify-center">
           <Link
             href="/pricing"
             className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent group"

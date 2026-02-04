@@ -16,10 +16,29 @@ export interface PricingTier {
 
 export const pricingTiers: PricingTier[] = [
   {
+    name: "Free",
+    price: "$0",
+    priceNote: "/forever",
+    description: "For individuals exploring knowledge graphs with limited usage.",
+    features: [
+      "GraphRAG entity extraction",
+      "Hybrid search",
+      "RAG Q&A with citations",
+      "API access",
+      "Community support",
+    ],
+    limits: {
+      storage: "500 MB",
+      queries: "1K/mo",
+      collections: "1",
+    },
+    cta: "Get Started Free",
+  },
+  {
     name: "Starter",
     price: "$19",
     priceNote: "/month",
-    description: "For individuals and small projects getting started with knowledge graphs.",
+    description: "Free up to 500 MB storage and 1K queries/mo. Pay only when you need more.",
     features: [
       "GraphRAG entity extraction",
       "Hybrid search",
@@ -122,8 +141,8 @@ export const pricingFaqs = [
       "Yes. We offer 50% off for the first year for qualifying startups and nonprofits. Contact us with details about your organization to apply.",
   },
   {
-    question: "Is there a free trial?",
+    question: "Is there a free tier?",
     answer:
-      "We're currently in private beta. Join the waitlist to get early access with extended trial periods for beta users.",
+      "Yes! Our Free tier includes 500 MB of storage, 1K queries per month, and 1 collection—perfect for exploring and personal projects. No credit card required to get started.",
   },
 ];
