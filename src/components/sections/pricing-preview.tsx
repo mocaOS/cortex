@@ -182,20 +182,20 @@ export function PricingPreview() {
                 MOCA Flatrate
               </h4>
               <p className="text-muted-foreground text-sm">
-                Get free <span className="text-accent font-semibold">Premium Individual</span> access — 256 GB storage, 8x query bandwidth, and 50 collections.
+                Free <span className="text-accent font-semibold">Individual Plus</span> for Community Members. Hold DeCC0 or stake $MOCA to upgrade bandwidth and storage.
               </p>
             </div>
             <div className="flex gap-4 text-sm font-mono text-foreground shrink-0">
               <div className="text-center">
-                <div className="text-accent">256 GB</div>
+                <div className="text-foreground">256 GB</div>
                 <div className="text-xs text-muted-foreground">Storage</div>
               </div>
               <div className="text-center">
-                <div className="text-accent">8x</div>
+                <div className="text-foreground">8x</div>
                 <div className="text-xs text-muted-foreground">Bandwidth</div>
               </div>
               <div className="text-center">
-                <div className="text-accent">50</div>
+                <div className="text-foreground">50</div>
                 <div className="text-xs text-muted-foreground">Collections</div>
               </div>
             </div>
