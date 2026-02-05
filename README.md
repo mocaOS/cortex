@@ -46,7 +46,7 @@ Search with hybrid retrieval or ask questions in natural language. Get accurate 
 |------|-------|-------|---------|-------------|
 | Free | $0 | 50 | 1K | 1 |
 | Individual | $19/mo | 500 | 10K | 10 |
-| Enthusiast | $79/mo | 2,500 | 100K | 100 |
+| Enthusiast | $79/mo | 3,000 | 100K | 100 |
 | Business | $249/mo | 25,000 | Unlimited | Unlimited |
 
 Enterprise plans available for custom requirements, compliance needs, and high volume.
@@ -55,7 +55,7 @@ Enterprise plans available for custom requirements, compliance needs, and high v
 
 Free **Enthusiast** for Community Members. Hold DeCC0 or stake $MOCA.
 
-- **Files**: 2,500
+- **Files**: 3,000
 - **Queries**: 100K
 - **Collections**: 100
 

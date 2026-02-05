@@ -208,7 +208,7 @@ export default function PricingPage() {
               </div>
               <div className="flex gap-4 text-sm font-mono text-foreground shrink-0">
                 <div className="text-center">
-                  <div className="text-foreground">2,500</div>
+                  <div className="text-foreground">3,000</div>
                   <div className="text-xs text-muted-foreground">Files</div>
                 </div>
                 <div className="text-center">

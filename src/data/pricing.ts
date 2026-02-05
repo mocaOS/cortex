@@ -18,7 +18,6 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Free",
     price: "$0",
-    priceNote: "/forever",
     description: "For individuals exploring knowledge graphs with limited usage.",
     features: [
       "GraphRAG entity extraction",
@@ -66,7 +65,7 @@ export const pricingTiers: PricingTier[] = [
       "Turbo Mode",
     ],
     limits: {
-      files: "2,500",
+      files: "3,000",
       queries: "100K",
       collections: "100",
     },
