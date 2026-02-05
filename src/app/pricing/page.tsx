@@ -118,15 +118,15 @@ export default function PricingPage() {
                   <div className="grid grid-cols-2 gap-3 mb-6 p-4 bg-muted border border-border">
                     <div>
                       <div className="text-sm font-mono text-foreground">
-                        {tier.limits.storage}
+                        {tier.limits.files}
                       </div>
-                      <div className="text-xs text-muted-foreground">Storage</div>
+                      <div className="text-xs text-muted-foreground">Files</div>
                     </div>
                     <div>
                       <div className="text-sm font-mono text-foreground">
-                        {tier.limits.bandwidth}
+                        {tier.limits.queries}
                       </div>
-                      <div className="text-xs text-muted-foreground">Bandwidth</div>
+                      <div className="text-xs text-muted-foreground">Queries</div>
                     </div>
                     <div className="col-span-2">
                       <div className="text-sm font-mono text-foreground">
@@ -203,20 +203,20 @@ export default function PricingPage() {
                   MOCA Flatrate
                 </h4>
                 <p className="text-muted-foreground text-sm">
-                  Free <span className="text-accent font-semibold">Individual Plus</span> for Community Members. Hold DeCC0 or stake $MOCA to upgrade bandwidth and storage.
+                  Free <span className="text-accent font-semibold">Enthusiast</span> for Community Members. Hold DeCC0 or stake $MOCA.
                 </p>
               </div>
               <div className="flex gap-4 text-sm font-mono text-foreground shrink-0">
                 <div className="text-center">
-                  <div className="text-foreground">256 GB</div>
-                  <div className="text-xs text-muted-foreground">Storage</div>
+                  <div className="text-foreground">2,500</div>
+                  <div className="text-xs text-muted-foreground">Files</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-foreground">8x</div>
-                  <div className="text-xs text-muted-foreground">Bandwidth</div>
+                  <div className="text-foreground">100K</div>
+                  <div className="text-xs text-muted-foreground">Queries</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-foreground">50</div>
+                  <div className="text-foreground">100</div>
                   <div className="text-xs text-muted-foreground">Collections</div>
                 </div>
               </div>
@@ -258,21 +258,21 @@ export default function PricingPage() {
                 {/* Limits Section */}
                 <tr className="border-b border-border bg-muted/50">
                   <td className="py-4 pr-4 text-sm font-semibold text-foreground">
-                    Storage
+                    Files
                   </td>
                   {pricingTiers.map((tier) => (
                     <td key={tier.name} className="text-center py-4 px-4 text-sm font-mono text-foreground">
-                      {tier.limits.storage}
+                      {tier.limits.files}
                     </td>
                   ))}
                 </tr>
                 <tr className="border-b border-border bg-muted/50">
                   <td className="py-4 pr-4 text-sm font-semibold text-foreground">
-                    Bandwidth
+                    Queries
                   </td>
                   {pricingTiers.map((tier) => (
                     <td key={tier.name} className="text-center py-4 px-4 text-sm font-mono text-foreground">
-                      {tier.limits.bandwidth}
+                      {tier.limits.queries}
                     </td>
                   ))}
                 </tr>

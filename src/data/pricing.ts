@@ -5,8 +5,8 @@ export interface PricingTier {
   description: string;
   features: string[];
   limits: {
-    storage: string;
-    bandwidth: string;
+    files: string;
+    queries: string;
     collections: string;
   };
   cta: string;
@@ -28,8 +28,8 @@ export const pricingTiers: PricingTier[] = [
       "Community support",
     ],
     limits: {
-      storage: "1 GB",
-      bandwidth: "1x",
+      files: "50",
+      queries: "1K",
       collections: "1",
     },
     cta: "Get Started Free",
@@ -47,8 +47,8 @@ export const pricingTiers: PricingTier[] = [
       "Email support",
     ],
     limits: {
-      storage: "128 GB",
-      bandwidth: "4x",
+      files: "500",
+      queries: "10K",
       collections: "10",
     },
     cta: "Join Waitlist",
@@ -66,8 +66,8 @@ export const pricingTiers: PricingTier[] = [
       "Turbo Mode",
     ],
     limits: {
-      storage: "256 GB",
-      bandwidth: "8x",
+      files: "2,500",
+      queries: "100K",
       collections: "100",
     },
     cta: "Join Waitlist",
@@ -87,8 +87,8 @@ export const pricingTiers: PricingTier[] = [
       "Dedicated support",
     ],
     limits: {
-      storage: "1 TB",
-      bandwidth: "32x",
+      files: "25,000",
+      queries: "Unlimited",
       collections: "Unlimited",
     },
     cta: "Join Waitlist",
@@ -106,8 +106,8 @@ export const pricingTiers: PricingTier[] = [
       "On-premise option",
     ],
     limits: {
-      storage: "Custom",
-      bandwidth: "Custom",
+      files: "Custom",
+      queries: "Custom",
       collections: "Unlimited",
     },
     cta: "Contact Sales",
@@ -116,14 +116,14 @@ export const pricingTiers: PricingTier[] = [
 
 export const pricingFaqs = [
   {
-    question: "What is Bandwidth?",
+    question: "What are Queries?",
     answer:
-      "Query Bandwidth represents your throughput capacity for API calls. Higher bandwidth (2x, 10x, 50x) means faster processing and more concurrent requests. The base 1x tier is suitable for development and light usage.",
+      "Queries represent API calls to search, ask questions, or retrieve information from your knowledge base. Each search request, RAG question, or API call counts as one query. Higher tiers provide more queries per month.",
   },
   {
-    question: "How is storage calculated?",
+    question: "How are Files counted?",
     answer:
-      "Storage includes your uploaded documents, extracted text, embeddings, and knowledge graph data. We optimize storage automatically, so you typically get 5-10x more document pages than raw storage would suggest.",
+      "Files represent the number of documents you can upload to your knowledge base. Each uploaded document (PDF, Word doc, markdown, text file) counts as one file regardless of its size.",
   },
   {
     question: "Can I upgrade or downgrade anytime?",
@@ -133,7 +133,7 @@ export const pricingFaqs = [
   {
     question: "What happens if I exceed my limits?",
     answer:
-      "We'll notify you as you approach limits. If you exceed your query limit, additional queries are billed at overage rates. Storage overages require an upgrade. We never delete your data.",
+      "We'll notify you as you approach limits. If you exceed your query limit, additional queries are billed at overage rates. File limit overages require an upgrade. We never delete your data.",
   },
   {
     question: "Do you offer discounts for startups or nonprofits?",
@@ -143,6 +143,6 @@ export const pricingFaqs = [
   {
     question: "Is there a free tier?",
     answer:
-      "Yes! Our Free tier includes 1 GB of storage and 1 collection—perfect for exploring and personal projects. No credit card required to get started.",
+      "Yes! Our Free tier includes 50 files, 1K queries, and 1 collection—perfect for exploring and personal projects. No credit card required to get started.",
   },
 ];

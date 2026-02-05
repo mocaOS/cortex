@@ -42,22 +42,22 @@ Search with hybrid retrieval or ask questions in natural language. Get accurate 
 
 ## Pricing
 
-| Plan | Price | Storage | Bandwidth | Collections |
-|------|-------|---------|-----------|-------------|
-| Free | $0 | 1 GB | 1x | 1 |
-| Individual | $19/mo | 128 GB | 4x | 10 |
-| Team | $79/mo | 256 GB | 8x | 100 |
-| Business | $249/mo | 1 TB | 32x | Unlimited |
+| Plan | Price | Files | Queries | Collections |
+|------|-------|-------|---------|-------------|
+| Free | $0 | 50 | 1K | 1 |
+| Individual | $19/mo | 500 | 10K | 10 |
+| Enthusiast | $79/mo | 2,500 | 100K | 100 |
+| Business | $249/mo | 25,000 | Unlimited | Unlimited |
 
 Enterprise plans available for custom requirements, compliance needs, and high volume.
 
 ### MOCA Flatrate
 
-Free **Individual Plus** for Community Members. Hold DeCC0 or stake $MOCA to upgrade bandwidth and storage.
+Free **Enthusiast** for Community Members. Hold DeCC0 or stake $MOCA.
 
-- **Storage**: 256 GB
-- **Bandwidth**: 8x
-- **Collections**: 50
+- **Files**: 2,500
+- **Queries**: 100K
+- **Collections**: 100
 
 ---
 
