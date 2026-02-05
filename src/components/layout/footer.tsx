@@ -6,9 +6,9 @@ import { Twitter, Github } from "lucide-react";
 
 const footerLinks = {
   product: [
-    { href: "/features", label: "Features" },
-    { href: "/pricing", label: "Pricing" },
     { href: "/use-cases", label: "Use Cases" },
+    { href: "/pricing", label: "Pricing" },
+    { href: "/features", label: "Features" },
     { href: "https://docs-library.moca.qwellco.de/", label: "Documentation", external: true },
   ],
   company: [

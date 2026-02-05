@@ -29,7 +29,7 @@ const itemVariants = {
 };
 
 export function PricingPreview() {
-  // Show Free, Starter, Team, Business (first 4 tiers)
+  // Show Free, Individual, Enthusiast, Business (first 4 tiers)
   const previewTiers = pricingTiers.slice(0, 4);
   // Enterprise tier for footer
   const enterpriseTier = pricingTiers[4];

@@ -29,7 +29,7 @@ const itemVariants = {
 
 export default function PricingPage() {
   const [openFaq, setOpenFaq] = React.useState<number | null>(0);
-  // First 4 tiers (Free, Starter, Team, Business) for the cards
+  // First 4 tiers (Free, Individual, Enthusiast, Business) for the cards
   const pricedTiers = pricingTiers.slice(0, 4);
   // Enterprise tier for footer
   const enterpriseTier = pricingTiers[4];
@@ -292,15 +292,16 @@ export default function PricingPage() {
                   { feature: "Hybrid Search", all: true },
                   { feature: "RAG Q&A with Citations", all: true },
                   { feature: "API Access", all: true },
-                  { feature: "Team Collaboration", free: false, individual: false, team: true, business: true, enterprise: true },
-                  { feature: "Multiple Collections", free: false, individual: false, team: true, business: true, enterprise: true },
-                  { feature: "Turbo Mode (GPU)", free: false, individual: false, team: false, business: true, enterprise: true },
-                  { feature: "Priority Support", free: false, individual: false, team: true, business: true, enterprise: true },
-                  { feature: "Dedicated Support", free: false, individual: false, team: false, business: true, enterprise: true },
-                  { feature: "SSO/SAML", free: false, individual: false, team: false, business: false, enterprise: true },
-                  { feature: "Custom Integrations", free: false, individual: false, team: false, business: false, enterprise: true },
-                  { feature: "SLA Guarantee", free: false, individual: false, team: false, business: false, enterprise: true },
-                  { feature: "On-Premise Option", free: false, individual: false, team: false, business: false, enterprise: true },
+                  { feature: "Multiple Collections", free: false, individual: true, enthusiast: true, business: true, enterprise: true },
+                  { feature: "Usage Analytics", free: false, individual: false, enthusiast: true, business: true, enterprise: true },
+                  { feature: "Turbo Mode", free: false, individual: false, enthusiast: true, business: true, enterprise: true },
+                  { feature: "Priority Support", free: false, individual: false, enthusiast: true, business: true, enterprise: true },
+                  { feature: "Advanced Security", free: false, individual: false, enthusiast: false, business: true, enterprise: true },
+                  { feature: "Dedicated Support", free: false, individual: false, enthusiast: false, business: true, enterprise: true },
+                  { feature: "Custom Integrations", free: false, individual: false, enthusiast: false, business: false, enterprise: true },
+                  { feature: "SSO/SAML", free: false, individual: false, enthusiast: false, business: false, enterprise: true },
+                  { feature: "SLA Guarantee", free: false, individual: false, enthusiast: false, business: false, enterprise: true },
+                  { feature: "On-Premise Option", free: false, individual: false, enthusiast: false, business: false, enterprise: true },
                 ].map((row, index) => (
                   <tr key={index} className="border-b border-border">
                     <td className="py-4 pr-4 text-sm text-foreground">

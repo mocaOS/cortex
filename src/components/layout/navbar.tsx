@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button";
 
 const navLinks = [
-  { href: "/features", label: "Features" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/use-cases", label: "Use Cases" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/features", label: "Features" },
   { href: "https://docs-library.moca.qwellco.de/", label: "Docs", external: true },
 ];
 

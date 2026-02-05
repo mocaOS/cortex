@@ -6,7 +6,7 @@ import {
   FolderTree,
   Code,
   Zap,
-  Users,
+  BarChart3,
 } from "lucide-react";
 
 export const features = [
@@ -83,7 +83,7 @@ export const detailedFeatures = [
     description:
       "Cortex combines vector similarity, keyword matching, and graph traversal using Reciprocal Rank Fusion. A cross-encoder re-ranks results for maximum precision.",
     capabilities: [
-      "Vector search with OpenAI embeddings (1536 dimensions)",
+      "Vector search using your embeddings of choice",
       "Full-text keyword search with phrase matching",
       "Graph traversal finds related entities",
       "RRF fusion combines all methods",
@@ -143,16 +143,15 @@ export const detailedFeatures = [
     description:
       "Organize documents into collections for different teams, projects, or use cases. Each collection has its own scoped knowledge graph and search index.",
     capabilities: [
-      "Create unlimited collections",
       "Assign documents to collections",
       "Scoped search within collections",
       "Collection-specific knowledge graphs",
       "Bulk document operations",
     ],
     metrics: [
-      { label: "Collections", value: "Unlimited" },
-      { label: "Docs/collection", value: "Unlimited" },
-      { label: "Bulk ops", value: "Yes" },
+      { label: "Individual", value: "10" },
+      { label: "Enthusiast", value: "100" },
+      { label: "Business", value: "Unlimited" },
     ],
   },
   {
@@ -179,40 +178,40 @@ export const detailedFeatures = [
     id: "turbo",
     icon: Zap,
     title: "Turbo Mode",
-    subtitle: "GPU-accelerated inference",
+    subtitle: "Powered by comput3.ai",
     description:
-      "Enable Turbo Mode for GPU-accelerated LLM inference. Process documents faster and reduce latency for production workloads.",
+      "Launch dedicated GPUs with per-second billing through our partners at comput3.ai. Perfect for initial knowledge graph generation when uploading massive document sets—pay only for the compute you use.",
     capabilities: [
-      "GPU-accelerated inference",
-      "Up to 4x faster processing",
-      "Lower latency responses",
-      "On-demand GPU allocation",
+      "Per-second GPU billing via comput3.ai",
+      "Dedicated B200 GPUs on demand",
+      "Accelerate initial knowledge graph generation",
+      "Process large document uploads faster",
       "Automatic fallback to standard mode",
     ],
     metrics: [
-      { label: "Speedup", value: "4x" },
-      { label: "GPU types", value: "H100/A100" },
-      { label: "Latency", value: "~300ms" },
+      { label: "Billing", value: "Per-second" },
+      { label: "GPU types", value: "B200s" },
+      { label: "Partner", value: "C3" },
     ],
   },
   {
-    id: "teams",
-    icon: Users,
-    title: "Team Collaboration",
-    subtitle: "Built for teams",
+    id: "analytics",
+    icon: BarChart3,
+    title: "Usage Analytics",
+    subtitle: "Insights into your knowledge base",
     description:
-      "Invite team members, manage permissions, and collaborate on knowledge bases. Cortex scales from individuals to enterprise teams.",
+      "Track how your knowledge base is being used. Monitor query patterns, document access, and system performance to optimize your setup.",
     capabilities: [
-      "Invite team members",
-      "Role-based access control",
-      "Activity audit logging",
-      "Per-seat billing options",
-      "SSO integration (Enterprise)",
+      "Query volume and patterns",
+      "Document access statistics",
+      "Performance monitoring",
+      "Usage reports and exports",
+      "API call tracking",
     ],
     metrics: [
-      { label: "Roles", value: "4" },
-      { label: "Audit logs", value: "Yes" },
-      { label: "SSO", value: "Enterprise" },
+      { label: "Available from", value: "Enthusiast" },
+      { label: "Data retention", value: "90 days" },
+      { label: "Export formats", value: "CSV/JSON" },
     ],
   },
 ];

@@ -54,16 +54,16 @@ export const pricingTiers: PricingTier[] = [
     cta: "Join Waitlist",
   },
   {
-    name: "Team",
+    name: "Enthusiast",
     price: "$79",
     priceNote: "/month",
-    description: "For growing teams that need shared knowledge bases and collaboration.",
+    description: "For power users who need more storage, collections, and priority support.",
     features: [
-      "Everything in Starter",
-      "Team collaboration",
-      "Multiple collections",
+      "Everything in Individual",
+      "10x more Collections",
       "Priority support",
       "Usage analytics",
+      "Turbo Mode",
     ],
     limits: {
       storage: "256 GB",
@@ -80,9 +80,9 @@ export const pricingTiers: PricingTier[] = [
     priceNote: "/month",
     description: "For production workloads that demand performance and scale.",
     features: [
-      "Everything in Team",
+      "Everything in Enthusiast",
       "Unlimited collections",
-      "Turbo Mode (GPU)",
+      "Turbo Mode",
       "Advanced security",
       "Dedicated support",
     ],
@@ -143,6 +143,6 @@ export const pricingFaqs = [
   {
     question: "Is there a free tier?",
     answer:
-      "Yes! Our Free tier includes 500 MB of storage, 1K queries per month, and 1 collection—perfect for exploring and personal projects. No credit card required to get started.",
+      "Yes! Our Free tier includes 1 GB of storage and 1 collection—perfect for exploring and personal projects. No credit card required to get started.",
   },
 ];
