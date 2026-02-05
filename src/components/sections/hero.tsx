@@ -39,7 +39,7 @@ export function Hero() {
           >
             The memory layer
             <br />
-            <span className="text-accent">Agents and Applications</span>
+            <span className="text-accent">for Agents and Apps</span>
           </motion.h1>
 
           {/* Subheadline */}

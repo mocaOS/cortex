@@ -13,7 +13,7 @@ const footerLinks = {
   ],
   company: [
     { href: "/about", label: "About" },
-    { href: "/blog", label: "Blog" },
+    { href: "https://museumofcrypto.substack.com/", label: "Blog", external: true },
     { href: "/contact", label: "Contact" },
   ],
   legal: [
@@ -26,7 +26,6 @@ const mocaEcosystem = [
   { href: "https://v2.museumofcryptoart.com", label: "The Museum" },
   { href: "https://codex.decc0s.com", label: "Art DeCC0s" },
   { href: "https://vibe.museumofcryptoart.com", label: "Vibe Studio" },
-  { href: "https://www.coingecko.com/en/coins/museum-of-crypto-art", label: "$MOCA Token" },
 ];
 
 const socialLinks = [
@@ -148,7 +147,6 @@ export function Footer() {
                   Museum of Crypto Art
                 </a>
                 , pioneering AI infrastructure for cultural institutions and creative communities.
-                Art DeCC0 holders get free access for building virtual curators.
               </p>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2">

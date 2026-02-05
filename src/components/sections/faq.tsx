@@ -52,12 +52,10 @@ export function FAQ() {
               FAQ
             </span>
             <h2 className="text-display-sm text-foreground mb-4">
-              Common
-              <br />
-              questions
+              Questions
             </h2>
             <p className="text-muted-foreground">
-              Can't find what you're looking for? Reach out to our team.
+              Can't find what you're looking for? Reach out.
             </p>
           </div>
 

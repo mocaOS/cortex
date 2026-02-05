@@ -57,7 +57,7 @@ export function HowItWorks() {
           <h2 className="text-display-sm md:text-display text-foreground">
             From documents to answers
             <br />
-            <span className="text-muted-foreground">in three steps</span>
+            <span className="text-muted-foreground">in three simple steps</span>
           </h2>
         </div>
 

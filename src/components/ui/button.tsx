@@ -92,10 +92,6 @@ const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(
         {...props}
       >
         {children}
-        {/* Animated underline for primary variant */}
-        {variant === "primary" && (
-          <span className="absolute bottom-0 left-0 h-0.5 w-full bg-accent transform origin-left transition-transform duration-150 group-hover:scale-x-110" />
-        )}
         {/* Animated underline for ghost variant */}
         {variant === "ghost" && (
           <span className="absolute bottom-0 left-0 h-px w-full bg-foreground transform origin-left scale-x-0 transition-transform duration-150 group-hover:scale-x-100" />
