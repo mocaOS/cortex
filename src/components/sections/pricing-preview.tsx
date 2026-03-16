@@ -47,7 +47,8 @@ export function PricingPreview() {
             Simple, transparent pricing
           </h2>
           <p className="text-muted-foreground text-lg">
-            Start small and scale as you grow. No hidden fees, no surprises.
+            Start small and scale as you grow. Free apps included on every plan.
+            Premium apps available as one-time purchases. No hidden fees.
           </p>
         </div>
 
@@ -154,7 +155,9 @@ export function PricingPreview() {
                 {enterpriseTier.name}
               </h3>
               <p className="text-muted-foreground text-sm max-w-xl">
-                {enterpriseTier.description}
+                Need something tailored? Request a custom app for your
+                organization. Submit your requirements, receive a quote, and pay
+                seamlessly — we build it, you launch it.
               </p>
             </div>
             <ButtonLink

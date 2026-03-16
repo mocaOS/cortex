@@ -37,11 +37,11 @@ export function Features() {
             Features
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Everything you need to build <br /><span className="text-muted-foreground">intelligent knowledge systems</span>
+            Everything you need to build <br /><span className="text-muted-foreground">an intelligence ecosystem</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            From document ingestion to AI-powered answers, Cortex handles the entire
-            knowledge pipeline.
+            From document ingestion to app-powered workflows, Cortex handles the
+            entire intelligence pipeline.
           </p>
         </div>
 

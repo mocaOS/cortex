@@ -1,6 +1,7 @@
 import {
   Network,
   Search,
+  Blocks,
   MessageSquare,
   Shield,
   FolderTree,
@@ -18,17 +19,17 @@ export const features = [
     badge: null,
   },
   {
-    icon: Search,
-    title: "Hybrid Search",
+    icon: MessageSquare,
+    title: "Ask AI",
     description:
-      "Vector similarity, keyword matching, and graph traversal unified. Find anything in milliseconds with cross-encoder re-ranking.",
+      "Ask questions in natural language. Get accurate answers with source citations. Streaming responses with agentic reasoning.",
     badge: null,
   },
   {
-    icon: MessageSquare,
-    title: "RAG Q&A",
+    icon: Blocks,
+    title: "App Ecosystem",
     description:
-      "Ask questions in natural language. Get accurate answers with source citations. Streaming responses with agentic reasoning.",
+      "Browse and launch apps that extend your knowledge graph. Ingest from YouTube, Slack, Notion, and more. Free and premium apps available, with custom builds for enterprise.",
     badge: null,
   },
   {
@@ -98,7 +99,7 @@ export const detailedFeatures = [
   {
     id: "rag",
     icon: MessageSquare,
-    title: "RAG Q&A with Streaming",
+    title: "Ask AI",
     subtitle: "Natural language, instant answers",
     description:
       "Ask questions about your knowledge base and get accurate, cited answers. Cortex supports streaming responses, agentic multi-step reasoning, and conversation history.",
@@ -212,6 +213,26 @@ export const detailedFeatures = [
       { label: "Available from", value: "Enthusiast" },
       { label: "Data retention", value: "90 days" },
       { label: "Export formats", value: "CSV/JSON" },
+    ],
+  },
+  {
+    id: "apps",
+    icon: Blocks,
+    title: "App Ecosystem",
+    subtitle: "Extend your graph with one click",
+    description:
+      "Browse a growing library of apps that plug into your knowledge graph. Source apps ingest knowledge from platforms like YouTube, Slack, and Notion. Workflow apps unlock better UX and seamless integrations. Free and premium apps available, with custom builds for enterprise teams.",
+    capabilities: [
+      "Source apps for YouTube, Slack, Notion, web crawling, and more",
+      "Workflow apps for dashboards, exports, and integrations",
+      "One-time payment to unlock premium apps via Stripe",
+      "Request custom apps built for your team",
+      "New apps added continuously",
+    ],
+    metrics: [
+      { label: "Free apps", value: "Included" },
+      { label: "Premium apps", value: "One-time" },
+      { label: "Custom apps", value: "On request" },
     ],
   },
 ];

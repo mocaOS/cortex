@@ -18,12 +18,12 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Free",
     price: "$0",
-    description: "For individuals exploring knowledge graphs with limited usage.",
+    description: "For individuals exploring the intelligence ecosystem with limited usage.",
     features: [
       "GraphRAG entity extraction",
-      "Hybrid search",
-      "RAG Q&A with citations",
+      "Ask AI with citations",
       "API access",
+      "Free apps included",
       "Community support",
     ],
     limits: {
@@ -37,12 +37,12 @@ export const pricingTiers: PricingTier[] = [
     name: "Individual",
     price: "$19",
     priceNote: "/month",
-    description: "For individuals building AI agents and knowledge systems with generous limits.",
+    description: "For individuals building AI agents and knowledge systems. Unlock premium apps as you grow.",
     features: [
       "GraphRAG entity extraction",
-      "Hybrid search",
-      "RAG Q&A with citations",
+      "Ask AI with citations",
       "API access",
+      "Free apps included",
       "Email support",
     ],
     limits: {
@@ -56,10 +56,10 @@ export const pricingTiers: PricingTier[] = [
     name: "Enthusiast",
     price: "$79",
     priceNote: "/month",
-    description: "For power users who need more storage, collections, and priority support.",
+    description: "For power users who need more storage, premium apps, and priority support.",
     features: [
       "Everything in Individual",
-      "10x more Collections",
+      "Free + select premium apps",
       "Priority support",
       "Usage analytics",
       "Turbo Mode",
@@ -77,10 +77,10 @@ export const pricingTiers: PricingTier[] = [
     name: "Business",
     price: "$249",
     priceNote: "/month",
-    description: "For production workloads that demand performance and scale.",
+    description: "For production workloads that demand performance, scale, and the full app library.",
     features: [
       "Everything in Enthusiast",
-      "Unlimited collections",
+      "All premium apps included",
       "Turbo Mode",
       "Advanced security",
       "Dedicated support",
@@ -95,10 +95,10 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Enterprise",
     price: "Custom",
-    description: "For organizations with custom requirements, compliance needs, or high volume.",
+    description: "For organizations with custom requirements, bespoke app development, and dedicated infrastructure.",
     features: [
       "Everything in Business",
-      "Custom integrations",
+      "Custom app development",
       "SLA guarantee",
       "SSO/SAML",
       "Dedicated infrastructure",

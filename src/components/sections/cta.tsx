@@ -17,9 +17,9 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            Ready to build AI
+            Ready to build your
             <br />
-            that remembers?
+            intelligence ecosystem?
           </motion.h2>
 
           {/* Subheadline */}
@@ -31,7 +31,7 @@ export function CTA() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             Join the waitlist for early access. Be among the first to build
-            knowledge graphs that power the next generation of AI applications.
+            knowledge graphs powered by a growing library of apps.
           </motion.p>
 
           {/* Waitlist Form */}

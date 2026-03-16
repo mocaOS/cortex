@@ -37,9 +37,9 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            The memory layer
+            Your knowledge, amplified
             <br />
-            <span className="text-accent">for Agents and Apps</span>
+            <span className="text-accent">by an ecosystem of apps</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -49,9 +49,10 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Build AI agents that remember. Cortex transforms your documents into
-            an API first Knowledge Graph System fueled by GraphRAG, Hybrid search and enterprises.
-            Starting at $19/month.
+            A knowledge graph at the core. A growing library of apps around it.
+            Cortex helps you ingest, connect, and act on everything your team
+            knows — powered by GraphRAG and an expanding ecosystem of
+            integrations.
           </motion.p>
 
           {/* CTA */}

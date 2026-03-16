@@ -22,6 +22,12 @@ const steps = [
     description:
       "Search with hybrid retrieval or ask questions in natural language. Get accurate answers with source citations in milliseconds.",
   },
+  {
+    number: "04",
+    title: "Launch Apps",
+    description:
+      "Browse the app library and launch integrations that extend your knowledge graph. Ingest from YouTube, Slack, Notion, and more — or request a custom app built for your team.",
+  },
 ];
 
 const containerVariants = {
@@ -55,15 +61,15 @@ export function HowItWorks() {
             How It Works
           </span>
           <h2 className="text-display-sm md:text-display text-foreground">
-            From documents to answers
+            From documents to intelligence
             <br />
-            <span className="text-muted-foreground">in three simple steps</span>
+            <span className="text-muted-foreground">in four simple steps</span>
           </h2>
         </div>
 
         {/* Steps - Mobile: Stacked, Desktop: Grid */}
         <motion.div
-          className="space-y-12 lg:space-y-0 lg:grid lg:grid-cols-3 lg:gap-12"
+          className="space-y-12 lg:space-y-0 lg:grid lg:grid-cols-4 lg:gap-12"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"

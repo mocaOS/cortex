@@ -7,6 +7,7 @@ import { Twitter, Github } from "lucide-react";
 const footerLinks = {
   product: [
     { href: "/use-cases", label: "Use Cases" },
+    { href: "/apps", label: "Apps" },
     { href: "/pricing", label: "Pricing" },
     { href: "/features", label: "Features" },
     { href: "https://docs-library.moca.qwellco.de/", label: "Documentation", external: true },
@@ -49,8 +50,9 @@ export function Footer() {
               <span>ortex</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
-              The memory layer for AI. Build knowledge graphs that power your
-              agents, support systems, and enterprise knowledge bases.
+              The intelligence ecosystem for knowledge and memory. Build
+              knowledge graphs powered by apps that ingest, connect, and act on
+              everything your team knows.
             </p>
             {/* Social Links */}
             <div className="mt-6 flex gap-4">

@@ -67,6 +67,7 @@ export const useCases: UseCase[] = [
       "24/7 instant answers in any language",
       "Seamless handoff to human agents when needed",
       "Continuous learning from resolved tickets",
+      "Pre-built apps for Slack, Notion, and more",
     ],
     example: {
       query: "How do I reset my API key without losing my data?",
@@ -87,6 +88,7 @@ export const useCases: UseCase[] = [
       "Case study retrieval by industry/use case",
       "Pricing and discount policy search",
       "Deal intelligence from conversation history",
+      "CRM and communication apps for seamless integration",
     ],
     example: {
       query: "What's our advantage over Competitor X for enterprise deals?",
@@ -107,6 +109,7 @@ export const useCases: UseCase[] = [
       "Regulatory obligation tracking and alerts",
       "Citation tracking and audit trails",
       "Due diligence in hours, not weeks",
+      "Web crawler and PDF ingestion apps for rapid onboarding",
     ],
     example: {
       query: "Which vendor contracts have auto-renewal clauses expiring in Q2?",

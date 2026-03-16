@@ -46,7 +46,7 @@ export function UseCasesPreview() {
           </h2>
           <p className="text-muted-foreground text-lg">
             From AI agent memory to enterprise knowledge bases, Cortex adapts to
-            your needs.
+            any industry — with apps to accelerate every workflow.
           </p>
         </div>
 

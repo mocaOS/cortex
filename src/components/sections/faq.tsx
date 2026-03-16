@@ -9,7 +9,7 @@ const faqs = [
   {
     question: "What is Cortex?",
     answer:
-      "Cortex is a managed knowledge graph cloud service that transforms your documents into a searchable, AI-powered knowledge base. It combines GraphRAG for entity extraction, hybrid search for retrieval, and RAG for question answering. Think of it as long-term memory infrastructure for your AI agents and applications.",
+      "Cortex is an intelligence ecosystem for knowledge and memory. At its core is a managed knowledge graph that transforms your documents into searchable, connected knowledge using GraphRAG. Around it is a growing library of apps that let you ingest knowledge from more sources, unlock better workflows, and integrate Cortex into your existing processes. Think of it as the operating system for everything your team knows.",
   },
   {
     question: "How is Cortex different from a vector database?",
@@ -35,6 +35,16 @@ const faqs = [
     question: "Do you offer self-hosted options?",
     answer:
       "Yes. Cortex is built on open-source MOCA Library, which you can deploy on your own infrastructure. The cloud offering provides managed infrastructure, automatic updates, and premium support. Enterprise customers can also get dedicated single-tenant deployments.",
+  },
+  {
+    question: "What apps are available?",
+    answer:
+      "Cortex offers a growing library of apps in two categories. Source apps ingest knowledge from platforms like YouTube, Slack, Notion, and the web into your knowledge graph. Workflow apps provide better interfaces, dashboards, and integrations. Some apps are free with any plan, while premium apps can be unlocked with a one-time payment. New apps are added continuously.",
+  },
+  {
+    question: "Can I request a custom app?",
+    answer:
+      "Yes. If you need an app tailored to your organization — whether it's a proprietary data source integration, a custom dashboard, or a bespoke workflow — you can submit a request describing what you need. Our team will provide a quote, and once accepted, payment is handled seamlessly through the same Stripe pipeline used for premium apps. Enterprise clients can also include custom app development as part of their plan.",
   },
 ];
 

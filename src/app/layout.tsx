@@ -17,32 +17,34 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cortex - The Memory Layer for AI",
+  title: "Cortex - The Intelligence Ecosystem for Knowledge & Memory",
   description:
-    "Build AI agents that never forget. Cortex provides knowledge graph infrastructure with GraphRAG, hybrid search, and RAG Q&A. Starting at $19/month.",
+    "The intelligence ecosystem for AI. A knowledge graph at the core, with a growing library of apps to ingest, connect, and act on your knowledge. Starting at $19/month.",
   keywords: [
     "knowledge graph",
     "AI memory",
     "RAG",
     "GraphRAG",
-    "vector database",
+    "intelligence ecosystem",
+    "AI apps",
+    "knowledge ecosystem",
     "knowledge base",
     "AI agents",
     "long-term memory",
   ],
   authors: [{ name: "Cortex" }],
   openGraph: {
-    title: "Cortex - The Memory Layer for AI",
+    title: "Cortex - The Intelligence Ecosystem for Knowledge & Memory",
     description:
-      "Build AI agents that never forget. Knowledge graph infrastructure with GraphRAG, hybrid search, and RAG Q&A.",
+      "A knowledge graph at the core. A growing library of apps around it. Ingest, connect, and act on everything your team knows.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cortex - The Memory Layer for AI",
+    title: "Cortex - The Intelligence Ecosystem for Knowledge & Memory",
     description:
-      "Build AI agents that never forget. Knowledge graph infrastructure with GraphRAG, hybrid search, and RAG Q&A.",
+      "A knowledge graph at the core. A growing library of apps around it. Ingest, connect, and act on everything your team knows.",
   },
 };
 
