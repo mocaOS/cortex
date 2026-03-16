@@ -1,0 +1,279 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { apps } from "@/data/apps";
+import { ButtonLink } from "@/components/ui/button";
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 },
+  },
+};
+
+export default function AppsPage() {
+  const sourceApps = apps.filter((app) => app.category === "source");
+  const workflowApps = apps.filter((app) => app.category === "workflow");
+
+  return (
+    <>
+      {/* Hero Section */}
+      <section className="border-b border-border">
+        <div className="section-container py-20 md:py-28">
+          <div className="max-w-3xl">
+            <motion.span
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <span className="w-8 h-px bg-accent" />
+              App Library
+            </motion.span>
+            <motion.h1
+              className="text-display-sm md:text-display lg:text-display-lg text-foreground mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              Apps that multiply
+              <br />
+              <span className="text-muted-foreground">
+                your knowledge graph
+              </span>
+            </motion.h1>
+            <motion.p
+              className="text-lg md:text-xl text-muted-foreground max-w-xl"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              Ingest knowledge from more sources. Unlock better workflows.
+              Browse free and premium apps, or request a custom build for your
+              team.
+            </motion.p>
+          </div>
+        </div>
+      </section>
+
+      {/* Source Apps */}
+      <section className="border-b border-border">
+        <div className="section-container py-20 md:py-28">
+          <div className="max-w-3xl mb-16">
+            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+              <span className="w-8 h-px bg-accent" />
+              Source Integrations
+            </span>
+            <h2 className="text-display-sm md:text-display text-foreground mb-4">
+              Harness knowledge
+              <br />
+              <span className="text-muted-foreground">from any platform</span>
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              Source apps pull knowledge from external platforms into your
+              knowledge graph. Connect the tools your team already uses.
+            </p>
+          </div>
+
+          <motion.div
+            className="grid sm:grid-cols-2 gap-6"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {sourceApps.map((app) => (
+              <motion.div key={app.id} variants={itemVariants}>
+                <div className="border border-border p-6 md:p-8 hover:border-border-hover transition-colors duration-150 h-full">
+                  {/* Header */}
+                  <div className="flex items-start justify-between mb-6">
+                    <app.icon
+                      className="h-8 w-8 md:h-10 md:w-10 text-accent"
+                      strokeWidth={1.5}
+                    />
+                    <span
+                      className={`text-xs font-mono uppercase tracking-wider px-2 py-1 ${
+                        app.badge === "Premium"
+                          ? "bg-accent/10 text-accent"
+                          : "bg-foreground/5 text-muted-foreground"
+                      }`}
+                    >
+                      {app.badge}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
+                    {app.name}
+                  </h3>
+                  <p className="text-sm text-accent mb-4">{app.tagline}</p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {app.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Workflow Apps */}
+      <section className="border-b border-border bg-muted">
+        <div className="section-container py-20 md:py-28">
+          <div className="max-w-3xl mb-16">
+            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+              <span className="w-8 h-px bg-accent" />
+              Workflow Tools
+            </span>
+            <h2 className="text-display-sm md:text-display text-foreground mb-4">
+              Better interfaces.
+              <br />
+              <span className="text-muted-foreground">
+                Seamless integrations.
+              </span>
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              Workflow apps give you better ways to interact with your knowledge
+              graph and integrate Cortex into your existing processes.
+            </p>
+          </div>
+
+          <motion.div
+            className="grid sm:grid-cols-2 gap-6"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {workflowApps.map((app) => (
+              <motion.div key={app.id} variants={itemVariants}>
+                <div className="border border-border bg-background p-6 md:p-8 hover:border-border-hover transition-colors duration-150 h-full">
+                  {/* Header */}
+                  <div className="flex items-start justify-between mb-6">
+                    <app.icon
+                      className="h-8 w-8 md:h-10 md:w-10 text-accent"
+                      strokeWidth={1.5}
+                    />
+                    <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-foreground/5 text-muted-foreground">
+                      {app.badge}
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
+                    {app.name}
+                  </h3>
+                  <p className="text-sm text-accent mb-4">{app.tagline}</p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {app.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Custom Apps CTA */}
+      <section className="border-b border-border">
+        <div className="section-container py-20 md:py-28">
+          <div className="max-w-3xl mx-auto text-center">
+            <motion.span
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4 justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <span className="w-8 h-px bg-accent" />
+              Custom Apps
+            </motion.span>
+            <motion.h2
+              className="text-display-sm md:text-display text-foreground mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              Don&apos;t see what you need?
+            </motion.h2>
+            <motion.p
+              className="text-lg text-muted-foreground mb-10 max-w-xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              Describe the app you need, receive a quote, and we build it for
+              your team. Whether it&apos;s a proprietary data source, a custom
+              dashboard, or a bespoke workflow — same seamless payment flow as
+              premium apps.
+            </motion.p>
+            <motion.div
+              className="flex flex-col sm:flex-row gap-4 justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <ButtonLink href="/contact" variant="secondary" size="lg">
+                Request a Custom App
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </ButtonLink>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="bg-foreground text-background">
+        <div className="section-container py-20 md:py-28 text-center">
+          <h2 className="text-display-sm text-background mb-6">
+            Ready to extend your knowledge graph?
+          </h2>
+          <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
+            Join the waitlist to get early access to the full app library and
+            start building your intelligence ecosystem.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <ButtonLink
+              href="/#waitlist"
+              variant="secondary"
+              size="lg"
+              className="border-background text-background hover:bg-background hover:text-foreground"
+            >
+              Join Waitlist
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </ButtonLink>
+            <ButtonLink
+              href="https://library.moca.qwellco.de/"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="ghost"
+              size="lg"
+              className="text-background/70 hover:text-background"
+            >
+              Try Demo
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
