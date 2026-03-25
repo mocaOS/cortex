@@ -124,11 +124,17 @@ export default function PricingPage() {
                     </div>
                     <div>
                       <div className="text-sm font-mono text-foreground">
+                        {tier.limits.entities}
+                      </div>
+                      <div className="text-xs text-muted-foreground">Entities</div>
+                    </div>
+                    <div>
+                      <div className="text-sm font-mono text-foreground">
                         {tier.limits.queries}
                       </div>
                       <div className="text-xs text-muted-foreground">Queries</div>
                     </div>
-                    <div className="col-span-2">
+                    <div>
                       <div className="text-sm font-mono text-foreground">
                         {tier.limits.collections}
                       </div>
@@ -213,6 +219,10 @@ export default function PricingPage() {
                 </div>
                 <div className="text-center">
                   <div className="text-foreground">100K</div>
+                  <div className="text-xs text-muted-foreground">Entities</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-foreground">100K</div>
                   <div className="text-xs text-muted-foreground">Queries</div>
                 </div>
                 <div className="text-center">
@@ -263,6 +273,16 @@ export default function PricingPage() {
                   {pricingTiers.map((tier) => (
                     <td key={tier.name} className="text-center py-4 px-4 text-sm font-mono text-foreground">
                       {tier.limits.files}
+                    </td>
+                  ))}
+                </tr>
+                <tr className="border-b border-border bg-muted/50">
+                  <td className="py-4 pr-4 text-sm font-semibold text-foreground">
+                    Entities
+                  </td>
+                  {pricingTiers.map((tier) => (
+                    <td key={tier.name} className="text-center py-4 px-4 text-sm font-mono text-foreground">
+                      {tier.limits.entities}
                     </td>
                   ))}
                 </tr>

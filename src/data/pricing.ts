@@ -6,6 +6,7 @@ export interface PricingTier {
   features: string[];
   limits: {
     files: string;
+    entities: string;
     queries: string;
     collections: string;
   };
@@ -27,7 +28,8 @@ export const pricingTiers: PricingTier[] = [
       "Community support",
     ],
     limits: {
-      files: "50",
+      files: "20",
+      entities: "500",
       queries: "1K",
       collections: "1",
     },
@@ -37,7 +39,7 @@ export const pricingTiers: PricingTier[] = [
     name: "Individual",
     price: "$19",
     priceNote: "/month",
-    description: "For individuals building AI agents and knowledge systems. Unlock premium apps as you grow.",
+    description: "For individuals building AI agents and knowledge systems.",
     features: [
       "GraphRAG entity extraction",
       "Ask AI with citations",
@@ -47,6 +49,7 @@ export const pricingTiers: PricingTier[] = [
     ],
     limits: {
       files: "500",
+      entities: "10K",
       queries: "10K",
       collections: "10",
     },
@@ -66,6 +69,7 @@ export const pricingTiers: PricingTier[] = [
     ],
     limits: {
       files: "3,000",
+      entities: "100K",
       queries: "100K",
       collections: "100",
     },
@@ -87,6 +91,7 @@ export const pricingTiers: PricingTier[] = [
     ],
     limits: {
       files: "25,000",
+      entities: "1M",
       queries: "Unlimited",
       collections: "Unlimited",
     },
@@ -106,6 +111,7 @@ export const pricingTiers: PricingTier[] = [
     ],
     limits: {
       files: "Custom",
+      entities: "Custom",
       queries: "Custom",
       collections: "Unlimited",
     },
@@ -125,6 +131,11 @@ export const pricingFaqs = [
       "Files represent the number of documents you can upload to your knowledge base. Each uploaded document (PDF, Word doc, markdown, text file) counts as one file regardless of its size.",
   },
   {
+    question: "What are Entities?",
+    answer:
+      "Entities are the people, places, organizations, concepts, and other key items extracted from your documents by GraphRAG. Each unique entity discovered across your knowledge base counts toward your entity limit. Higher tiers support larger, more connected knowledge graphs.",
+  },
+  {
     question: "Can I upgrade or downgrade anytime?",
     answer:
       "Yes. You can change plans at any time. Upgrades take effect immediately with prorated billing. Downgrades take effect at the start of your next billing cycle.",
@@ -142,6 +153,6 @@ export const pricingFaqs = [
   {
     question: "Is there a free tier?",
     answer:
-      "Yes! Our Free tier includes 50 files, 1K queries, and 1 collection—perfect for exploring and personal projects. No credit card required to get started.",
+      "Yes! Our Free tier includes 20 files, 500 entities, 1K queries, and 1 collection—perfect for exploring and personal projects. No credit card required to get started.",
   },
 ];

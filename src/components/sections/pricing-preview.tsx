@@ -103,11 +103,17 @@ export function PricingPreview() {
                   </div>
                   <div>
                     <div className="text-sm font-mono text-foreground">
+                      {tier.limits.entities}
+                    </div>
+                    <div className="text-xs text-muted-foreground">Entities</div>
+                  </div>
+                  <div>
+                    <div className="text-sm font-mono text-foreground">
                       {tier.limits.queries}
                     </div>
                     <div className="text-xs text-muted-foreground">Queries</div>
                   </div>
-                  <div className="col-span-2">
+                  <div>
                     <div className="text-sm font-mono text-foreground">
                       {tier.limits.collections}
                     </div>
@@ -192,6 +198,10 @@ export function PricingPreview() {
               <div className="text-center">
                 <div className="text-foreground">3,000</div>
                 <div className="text-xs text-muted-foreground">Files</div>
+              </div>
+              <div className="text-center">
+                <div className="text-foreground">100K</div>
+                <div className="text-xs text-muted-foreground">Entities</div>
               </div>
               <div className="text-center">
                 <div className="text-foreground">100K</div>
