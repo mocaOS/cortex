@@ -1,8 +1,11 @@
 import { Hero } from "@/components/sections/hero";
+import { Problem } from "@/components/sections/problem";
 import { Features } from "@/components/sections/features";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { UseCasesPreview } from "@/components/sections/use-cases-preview";
 import { AppsPreview } from "@/components/sections/apps-preview";
+import { Audience } from "@/components/sections/audience";
+import { Flywheel } from "@/components/sections/flywheel";
 import { PricingPreview } from "@/components/sections/pricing-preview";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
@@ -11,9 +14,12 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Problem />
       <UseCasesPreview />
       <AppsPreview />
+      <Flywheel />
       <HowItWorks />
+      <Audience />
       <Features />
       <PricingPreview />
       <FAQ />

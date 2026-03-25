@@ -26,7 +26,7 @@ const steps = [
     number: "04",
     title: "Launch Apps",
     description:
-      "Browse the app library and launch integrations that extend your knowledge graph. Ingest from YouTube, Slack, Notion, and more — or request a custom app built for your team.",
+      "Browse the app library and launch integrations that extend your knowledge graph. Ingest from YouTube, the web, and more — or request a custom app built for your team.",
   },
 ];
 

@@ -9,12 +9,12 @@ const faqs = [
   {
     question: "What is Cortex?",
     answer:
-      "Cortex is an intelligence ecosystem for knowledge and memory. At its core is a managed knowledge graph that transforms your documents into searchable, connected knowledge using GraphRAG. Around it is a growing library of apps that let you ingest knowledge from more sources, unlock better workflows, and integrate Cortex into your existing processes. Think of it as the operating system for everything your team knows.",
+      "Cortex gives every AI agent in your organization a living, traversable knowledge graph built from your documents, continuously updated, and accessible from any framework, any model, any pipeline. It's the memory backend that closes the gap between what the internet knows and what your organization knows. Around the core graph is a growing library of apps that ingest knowledge from more sources and unlock better workflows.",
   },
   {
     question: "How is Cortex different from a vector database?",
     answer:
-      "While vector databases only store embeddings for similarity search, Cortex builds a full knowledge graph with entities, relationships, and semantic structure. This enables multi-hop reasoning, relationship discovery, and more accurate answers. We combine vector search, keyword search, and graph traversal for superior retrieval.",
+      "Vector databases store embeddings for similarity search — but they can't traverse relationships, discover communities, or reason across multiple documents. Cortex builds a full knowledge graph with entities, relationships, and semantic structure. Our hybrid search combines vector, keyword, and graph traversal in a single call, with cross-encoder re-ranking. The graph accumulates value over time — entity relationships, community clusters, cross-document connections — that cannot be replicated by a raw vector store.",
   },
   {
     question: "What file formats do you support?",
@@ -39,7 +39,7 @@ const faqs = [
   {
     question: "What apps are available?",
     answer:
-      "Cortex offers a growing library of apps in two categories. Source apps ingest knowledge from platforms like YouTube, Slack, Notion, and the web into your knowledge graph. Workflow apps provide better interfaces, dashboards, and integrations. Some apps are free with any plan, while premium apps can be unlocked with a one-time payment. New apps are added continuously.",
+      "Cortex offers a growing library of apps in two categories. Source apps ingest knowledge from platforms like YouTube and the web into your knowledge graph. Workflow apps — like the Chat Interface and Research Dashboard — provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with a one-time payment. New apps are added continuously.",
   },
   {
     question: "Can I request a custom app?",

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Apps - Cortex",
   description:
-    "Browse the Cortex app library. Source apps ingest knowledge from YouTube, Slack, Notion, and more. Workflow apps unlock better UX and integrations. Free and premium.",
+    "Browse the Cortex app library. Source apps ingest knowledge from YouTube, the web, and more. Workflow apps unlock better UX and integrations. Free and premium.",
   openGraph: {
     title: "Apps - Cortex",
     description:

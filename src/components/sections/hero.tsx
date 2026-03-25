@@ -37,9 +37,9 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Your knowledge, amplified
+            Give every agent
             <br />
-            <span className="text-accent">by an ecosystem of apps</span>
+            <span className="text-accent">your organization&apos;s memory</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -49,10 +49,10 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            A knowledge graph at the core. A growing library of apps around it.
-            Cortex helps you ingest, connect, and act on everything your team
-            knows — powered by GraphRAG and an expanding ecosystem of
-            integrations.
+            Every organization is already sitting on the knowledge it needs to
+            build genuinely intelligent AI. It&apos;s in your product docs, engineering
+            postmortems, sales calls, and compliance policies. Cortex turns it all
+            into a living knowledge graph — so every agent knows what you know.
           </motion.p>
 
           {/* CTA */}

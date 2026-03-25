@@ -48,9 +48,9 @@ export default function UseCasesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              Built for any
+              What unlocks when Cortex
               <br />
-              <span className="text-muted-foreground">knowledge challenge</span>
+              <span className="text-muted-foreground">knows your organization</span>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl text-muted-foreground max-w-xl"
@@ -58,8 +58,9 @@ export default function UseCasesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              From AI agent memory to enterprise knowledge bases, see how teams
-              are using Cortex to transform their knowledge infrastructure.
+              Every department has knowledge that should compound but doesn&apos;t.
+              See how teams are turning scattered expertise into a shared
+              intelligence layer.
             </motion.p>
           </div>
         </div>

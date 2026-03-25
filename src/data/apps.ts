@@ -1,8 +1,7 @@
 import {
   Youtube,
   Globe,
-  FileText,
-  MessageSquare,
+  MessageCircle,
   BarChart3,
   Code,
 } from "lucide-react";
@@ -39,24 +38,14 @@ export const apps: App[] = [
     badge: "Free",
   },
   {
-    id: "notion-sync",
-    icon: FileText,
-    name: "Notion Sync",
-    tagline: "Bridge your workspace and your graph",
+    id: "chat-interface",
+    icon: MessageCircle,
+    name: "Chat Interface",
+    tagline: "Talk to your knowledge graph",
     description:
-      "Two-way sync between your Notion workspace and your Cortex knowledge graph. Pages, databases, and documents flow seamlessly between both systems.",
-    category: "source",
-    badge: "Premium",
-  },
-  {
-    id: "slack-archive",
-    icon: MessageSquare,
-    name: "Slack Archive Importer",
-    tagline: "Unlock the knowledge buried in Slack",
-    description:
-      "Import entire Slack channel histories into your knowledge graph. Conversations, decisions, and institutional knowledge become searchable and connected.",
-    category: "source",
-    badge: "Premium",
+      "A lightweight, responsive chat UI that connects to your Cortex instance via a read-only API key. Supports deep research mode, local storage for conversation history, and works on any device.",
+    category: "workflow",
+    badge: "Free",
   },
   {
     id: "research-dashboard",

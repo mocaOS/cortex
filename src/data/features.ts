@@ -29,7 +29,7 @@ export const features = [
     icon: Blocks,
     title: "App Ecosystem",
     description:
-      "Browse and launch apps that extend your knowledge graph. Ingest from YouTube, Slack, Notion, and more. Free and premium apps available, with custom builds for enterprise.",
+      "Browse and launch apps that extend your knowledge graph. Ingest from YouTube, the web, and more. Free and premium apps available, with custom builds for enterprise.",
     badge: null,
   },
   {
@@ -221,9 +221,9 @@ export const detailedFeatures = [
     title: "App Ecosystem",
     subtitle: "Extend your graph with one click",
     description:
-      "Browse a growing library of apps that plug into your knowledge graph. Source apps ingest knowledge from platforms like YouTube, Slack, and Notion. Workflow apps unlock better UX and seamless integrations. Free and premium apps available, with custom builds for enterprise teams.",
+      "Browse a growing library of apps that plug into your knowledge graph. Source apps ingest knowledge from YouTube and the web. Workflow apps like the Chat Interface and Research Dashboard unlock better UX. Free and premium apps available, with custom builds for enterprise teams.",
     capabilities: [
-      "Source apps for YouTube, Slack, Notion, web crawling, and more",
+      "Source apps for YouTube, web crawling, and more",
       "Workflow apps for dashboards, exports, and integrations",
       "One-time payment to unlock premium apps via Stripe",
       "Request custom apps built for your team",

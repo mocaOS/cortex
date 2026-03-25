@@ -40,15 +40,18 @@ export function AppsPreview() {
             App Library
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Apps that multiply
+            Every app deepens
             <br />
             <span className="text-muted-foreground">
-              your knowledge graph
+              the knowledge graph
             </span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            Ingest knowledge from more sources. Unlock better workflows. Browse
-            free and premium apps, or request a custom build for your team.
+            The knowledge that matters to your organization doesn&apos;t only live in
+            uploaded documents — it lives in every channel where your team thinks,
+            talks, and creates. Each app is a new ingest vector: another channel
+            through which your organization&apos;s knowledge flows automatically into
+            the graph.
           </p>
         </div>
 

@@ -40,13 +40,14 @@ export function UseCasesPreview() {
             Use Cases
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Built for any
+            What unlocks when Cortex
             <br />
-            <span className="text-muted-foreground">knowledge challenge</span>
+            <span className="text-muted-foreground">knows your organization</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            From AI agent memory to enterprise knowledge bases, Cortex adapts to
-            any industry — with apps to accelerate every workflow.
+            Every department has knowledge that should compound but doesn&apos;t.
+            Cortex turns scattered expertise into a shared intelligence layer
+            that every agent in your organization can draw from.
           </p>
         </div>
 

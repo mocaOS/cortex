@@ -17,9 +17,9 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            Ready to build your
+            Give every agent
             <br />
-            intelligence ecosystem?
+            your organization&apos;s memory
           </motion.h2>
 
           {/* Subheadline */}
@@ -30,8 +30,8 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Join the waitlist for early access. Be among the first to build
-            knowledge graphs powered by a growing library of apps.
+            Join the waitlist for early access. Close the gap between what the
+            internet knows and what your organization knows.
           </motion.p>
 
           {/* Waitlist Form */}
