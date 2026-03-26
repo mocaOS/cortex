@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { useCases } from "@/data/use-cases";
+import { builderUseCases, teamUseCases } from "@/data/use-cases";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -27,8 +27,8 @@ const itemVariants = {
 };
 
 export function UseCasesPreview() {
-  // Show first 3 use cases
-  const previewCases = useCases.slice(0, 3);
+  // Show one builder + two team use cases as preview
+  const previewCases = [builderUseCases[0], teamUseCases[0], teamUseCases[1]];
 
   return (
     <section className="border-t border-border">

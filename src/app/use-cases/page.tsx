@@ -3,7 +3,7 @@
 import * as React from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { useCases } from "@/data/use-cases";
+import { builderUseCases, teamUseCases, type UseCase } from "@/data/use-cases";
 import { ButtonLink } from "@/components/ui/button";
 
 const containerVariants = {
@@ -26,7 +26,109 @@ const itemVariants = {
   },
 };
 
+const tabs = [
+  { id: "builders", label: "For Builders" },
+  { id: "teams", label: "For Teams" },
+] as const;
+
+function UseCaseCard({ useCase, index }: { useCase: UseCase; index: number }) {
+  return (
+    <section
+      id={useCase.id}
+      className={index % 2 === 1 ? "bg-muted" : ""}
+    >
+      <div className="section-container py-20 md:py-28">
+        <motion.div
+          className="grid lg:grid-cols-2 gap-12 lg:gap-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={containerVariants}
+        >
+          {/* Content */}
+          <motion.div variants={itemVariants}>
+            {/* Icon */}
+            <div className="mb-6">
+              <useCase.icon
+                className="h-8 w-8 md:h-10 md:w-10 text-accent"
+                strokeWidth={1.5}
+              />
+            </div>
+
+            {/* Title */}
+            <h3 className="text-display-sm text-foreground mb-2">
+              {useCase.title}
+            </h3>
+            <p className="text-lg text-accent mb-6">{useCase.subtitle}</p>
+
+            {/* Scenario Hook */}
+            <div className="border-l-2 border-accent pl-4 mb-6">
+              <p className="italic text-muted-foreground">
+                {useCase.scenarioHook}
+              </p>
+            </div>
+
+            {/* Description */}
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              {useCase.description}
+            </p>
+
+            {/* Benefits */}
+            <h4 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-4">
+              Key Benefits
+            </h4>
+            <ul className="space-y-3">
+              {useCase.benefits.map((benefit, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-foreground"
+                >
+                  <span className="w-1.5 h-1.5 bg-accent rounded-full mt-2 shrink-0" />
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Example Query/Response */}
+          <motion.div variants={itemVariants}>
+            <div className="border border-border bg-background">
+              <div className="p-6 border-b border-border">
+                <h4 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-4">
+                  Example Query
+                </h4>
+                <p className="text-foreground font-medium">
+                  &ldquo;{useCase.example.query}&rdquo;
+                </p>
+              </div>
+              <div className="p-6 bg-muted">
+                <h4 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-4">
+                  Cortex Response
+                </h4>
+                <p className="text-muted-foreground leading-relaxed text-sm">
+                  {useCase.example.response}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 export default function UseCasesPage() {
+  const handleTabClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: string
+  ) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       {/* Hero Section */}
@@ -48,9 +150,9 @@ export default function UseCasesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              What unlocks when Cortex
+              Where your organization&apos;s knowledge
               <br />
-              <span className="text-muted-foreground">knows your organization</span>
+              <span className="text-muted-foreground">goes to work</span>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl text-muted-foreground max-w-xl"
@@ -58,103 +160,93 @@ export default function UseCasesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Every department has knowledge that should compound but doesn&apos;t.
-              See how teams are turning scattered expertise into a shared
-              intelligence layer.
+              Two entry points. Same outcome: agents that actually know your
+              world.
             </motion.p>
           </div>
         </div>
       </section>
 
-      {/* Use Case Deep Dives */}
-      {useCases.map((useCase, index) => (
-        <section
-          key={useCase.id}
-          id={useCase.id}
-          className={`border-b border-border ${
-            index % 2 === 1 ? "bg-muted" : ""
-          }`}
-        >
-          <div className="section-container py-20 md:py-28">
-            <motion.div
-              className="grid lg:grid-cols-2 gap-12 lg:gap-16"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={containerVariants}
-            >
-              {/* Content */}
-              <motion.div variants={itemVariants}>
-                {/* Icon */}
-                <div className="mb-6">
-                  <useCase.icon
-                    className="h-8 w-8 md:h-10 md:w-10 text-accent"
-                    strokeWidth={1.5}
-                  />
-                </div>
-
-                {/* Title */}
-                <h2 className="text-display-sm text-foreground mb-2">
-                  {useCase.title}
-                </h2>
-                <p className="text-lg text-accent mb-6">{useCase.subtitle}</p>
-
-                {/* Description */}
-                <p className="text-muted-foreground leading-relaxed mb-8">
-                  {useCase.description}
-                </p>
-
-                {/* Benefits */}
-                <h3 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-4">
-                  Key Benefits
-                </h3>
-                <ul className="space-y-3">
-                  {useCase.benefits.map((benefit, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-3 text-foreground"
-                    >
-                      <span className="w-1.5 h-1.5 bg-accent rounded-full mt-2 shrink-0" />
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-
-              {/* Example Query/Response */}
-              <motion.div variants={itemVariants}>
-                <div className="border border-border bg-background">
-                  <div className="p-6 border-b border-border">
-                    <h3 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-4">
-                      Example Query
-                    </h3>
-                    <p className="text-foreground font-medium">
-                      "{useCase.example.query}"
-                    </p>
-                  </div>
-                  <div className="p-6 bg-muted">
-                    <h3 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-4">
-                      Cortex Response
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed text-sm">
-                      {useCase.example.response}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
+      {/* Sticky Anchor Tabs */}
+      <nav className="sticky top-0 z-40 bg-background border-b border-border">
+        <div className="section-container">
+          <div className="flex gap-8">
+            {tabs.map((tab) => (
+              <a
+                key={tab.id}
+                href={`#${tab.id}`}
+                onClick={(e) => handleTabClick(e, tab.id)}
+                className="py-4 text-sm font-semibold tracking-wide text-muted-foreground hover:text-foreground transition-colors border-b-2 border-transparent hover:border-accent"
+              >
+                {tab.label}
+              </a>
+            ))}
           </div>
-        </section>
+        </div>
+      </nav>
+
+      {/* Section 1: For AI-Native Builders */}
+      <section id="builders" className="border-b border-border">
+        <div className="section-container pt-20 md:pt-28 pb-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+              <span className="w-8 h-px bg-accent" />
+              For AI-Native Builders
+            </span>
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              You&apos;re building on top of agent frameworks. Your retrieval
+              layer is fragile. Your memory evaporates between framework
+              migrations. Here&apos;s what changes.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+      {builderUseCases.map((useCase, index) => (
+        <div key={useCase.id} className="border-b border-border">
+          <UseCaseCard useCase={useCase} index={index} />
+        </div>
+      ))}
+
+      {/* Section 2: For Enterprise Teams */}
+      <section id="teams" className="border-b border-border bg-muted">
+        <div className="section-container pt-20 md:pt-28 pb-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+              <span className="w-8 h-px bg-accent" />
+              For Enterprise Teams
+            </span>
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              You&apos;re not building agent infrastructure. You&apos;re trying
+              to make your teams faster, your customers better served, and your
+              institutional knowledge survive beyond the people who carry it.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+      {teamUseCases.map((useCase, index) => (
+        <div key={useCase.id} className="border-b border-border">
+          <UseCaseCard useCase={useCase} index={index} />
+        </div>
       ))}
 
       {/* CTA */}
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
           <h2 className="text-display-sm text-background mb-6">
-            What will you build?
+            Your agents are only as good as what they know
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Join the waitlist to get early access and build your own knowledge
+            Join the waitlist for early access to institutional memory
             infrastructure.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
