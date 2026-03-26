@@ -24,7 +24,7 @@ const faqs = [
   {
     question: "Can I use Cortex with my existing LLM?",
     answer:
-      "Yes. Cortex works with OpenAI, Anthropic Claude, and any LLM via LiteLLM. You can also use our Turbo Mode with GPU-accelerated open-source models. Bring your own API key or use our hosted inference.",
+      "Yes. Cortex works with OpenAI, Anthropic Claude, and any LLM via LiteLLM. Bring your own API key or use our hosted inference.",
   },
   {
     question: "Is my data secure?",

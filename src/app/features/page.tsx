@@ -48,9 +48,9 @@ export default function FeaturesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              Built for
+              The infrastructure behind
               <br />
-              <span className="text-muted-foreground">knowledge at scale</span>
+              <span className="text-muted-foreground">agents that actually know</span>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl text-muted-foreground max-w-xl"
@@ -58,8 +58,9 @@ export default function FeaturesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              From document ingestion to AI-powered answers, Cortex provides
-              everything you need to build intelligent knowledge systems.
+              Knowledge graphs, hybrid search, and a growing app ecosystem
+              &mdash; everything your agents need to reason over what your
+              organization actually knows.
             </motion.p>
           </div>
         </div>
@@ -146,11 +147,11 @@ export default function FeaturesPage() {
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
           <h2 className="text-display-sm text-background mb-6">
-            Ready to explore?
+            Give your agents real memory
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            See Cortex in action with our live demo or join the waitlist for
-            early access.
+            See Cortex in action with our live demo, or join the waitlist for
+            early access to the private beta.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink

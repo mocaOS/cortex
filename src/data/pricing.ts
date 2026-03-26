@@ -65,7 +65,6 @@ export const pricingTiers: PricingTier[] = [
       "Free + select premium apps",
       "Priority support",
       "Usage analytics",
-      "Turbo Mode",
     ],
     limits: {
       files: "3,000",
@@ -85,7 +84,6 @@ export const pricingTiers: PricingTier[] = [
     features: [
       "Everything in Enthusiast",
       "All premium apps included",
-      "Turbo Mode",
       "Advanced security",
       "Dedicated support",
     ],

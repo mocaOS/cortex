@@ -314,7 +314,6 @@ export default function PricingPage() {
                   { feature: "API Access", all: true },
                   { feature: "Multiple Collections", free: false, individual: true, enthusiast: true, business: true, enterprise: true },
                   { feature: "Usage Analytics", free: false, individual: false, enthusiast: true, business: true, enterprise: true },
-                  { feature: "Turbo Mode", free: false, individual: false, enthusiast: true, business: true, enterprise: true },
                   { feature: "Priority Support", free: false, individual: false, enthusiast: true, business: true, enterprise: true },
                   { feature: "Advanced Security", free: false, individual: false, enthusiast: false, business: true, enterprise: true },
                   { feature: "Dedicated Support", free: false, individual: false, enthusiast: false, business: true, enterprise: true },

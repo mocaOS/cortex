@@ -6,7 +6,6 @@ import {
   Shield,
   FolderTree,
   Code,
-  Zap,
   BarChart3,
 } from "lucide-react";
 
@@ -15,42 +14,42 @@ export const features = [
     icon: Network,
     title: "GraphRAG",
     description:
-      "Automatically extract entities and relationships from your documents. Build a queryable knowledge graph without any manual work.",
+      "Automatically extract entities and relationships from your documents. Build a traversable knowledge graph your agents can reason over — no manual work required.",
     badge: null,
   },
   {
     icon: MessageSquare,
     title: "Ask AI",
     description:
-      "Ask questions in natural language. Get accurate answers with source citations. Streaming responses with agentic reasoning.",
+      "Natural-language Q&A with source citations, streaming responses, and multi-step agentic reasoning across your entire knowledge base.",
     badge: null,
   },
   {
     icon: Blocks,
     title: "App Ecosystem",
     description:
-      "Browse and launch apps that extend your knowledge graph. Ingest from YouTube, the web, and more. Free and premium apps available, with custom builds for enterprise.",
+      "A growing marketplace of apps that deepen your graph. Ingest from YouTube, the web, and more. Free and premium apps available, with custom builds for enterprise.",
     badge: null,
   },
   {
     icon: Shield,
     title: "Enterprise Security",
     description:
-      "Built-in prompt injection protection. API key authentication with granular permissions. Your data stays yours.",
+      "Built-in prompt injection protection, granular API key permissions, and audit logging. Deploy agent infrastructure with confidence.",
     badge: null,
   },
   {
     icon: FolderTree,
     title: "Collections",
     description:
-      "Organize knowledge by team, project, or use case. Scope queries to specific collections. Manage access at any level.",
+      "Organize knowledge by team, project, or use case. Scope agent queries to specific collections. Control access at any level.",
     badge: null,
   },
   {
     icon: Code,
     title: "API-First",
     description:
-      "60+ REST endpoints. Full OpenAPI documentation. Build anything on top of Cortex with our comprehensive API.",
+      "60+ REST endpoints with full OpenAPI documentation. Connect any agent, any framework, any model.",
     badge: null,
   },
 ];
@@ -60,14 +59,14 @@ export const detailedFeatures = [
     id: "graphrag",
     icon: Network,
     title: "Knowledge Graph & GraphRAG",
-    subtitle: "Turn documents into connected knowledge",
+    subtitle: "Your organization's memory, structured for agents",
     description:
-      "Cortex uses GraphRAG to automatically extract entities, relationships, and concepts from your documents. The result is a traversable knowledge graph that captures not just content, but meaning.",
+      "Cortex extracts entities, relationships, and concepts from your documents automatically. The result is a living knowledge graph that agents can traverse to reason across your entire organization — not just retrieve similar text.",
     capabilities: [
       "Automatic entity extraction (people, orgs, concepts, locations)",
       "Relationship discovery between entities",
       "Semantic entity resolution (merge duplicates)",
-      "Multi-hop graph traversal for context retrieval",
+      "Multi-hop graph traversal for deep context retrieval",
       "Community detection and summarization",
     ],
     metrics: [
@@ -80,9 +79,9 @@ export const detailedFeatures = [
     id: "search",
     icon: Search,
     title: "Hybrid Search",
-    subtitle: "Three search methods, unified",
+    subtitle: "Three retrieval methods, one API call",
     description:
-      "Cortex combines vector similarity, keyword matching, and graph traversal using Reciprocal Rank Fusion. A cross-encoder re-ranks results for maximum precision.",
+      "Vector similarity, keyword matching, and graph traversal fused via Reciprocal Rank Fusion. A cross-encoder re-ranks results so agents get the most relevant context every time.",
     capabilities: [
       "Vector search using your embeddings of choice",
       "Full-text keyword search with phrase matching",
@@ -100,9 +99,9 @@ export const detailedFeatures = [
     id: "rag",
     icon: MessageSquare,
     title: "Ask AI",
-    subtitle: "Natural language, instant answers",
+    subtitle: "Natural language Q&A for humans and agents alike",
     description:
-      "Ask questions about your knowledge base and get accurate, cited answers. Cortex supports streaming responses, agentic multi-step reasoning, and conversation history.",
+      "Ask questions about your knowledge base and get accurate, cited answers. Streaming responses, multi-step agentic reasoning, and conversation history — ready for both human users and agent pipelines.",
     capabilities: [
       "Natural language question answering",
       "Source citations with every answer",
@@ -120,9 +119,9 @@ export const detailedFeatures = [
     id: "security",
     icon: Shield,
     title: "Enterprise Security",
-    subtitle: "Built for production",
+    subtitle: "Agent infrastructure you can trust in production",
     description:
-      "Cortex includes built-in protection against prompt injection attacks, granular API key permissions, and secure session management. Deploy with confidence.",
+      "Built-in prompt injection protection, granular API key permissions, audit logging, and secure session management. Deploy agent memory infrastructure with confidence.",
     capabilities: [
       "Prompt injection protection built-in",
       "API key authentication with roles",
@@ -140,9 +139,9 @@ export const detailedFeatures = [
     id: "collections",
     icon: FolderTree,
     title: "Collections & Organization",
-    subtitle: "Structure at scale",
+    subtitle: "Scope knowledge by team, project, or domain",
     description:
-      "Organize documents into collections for different teams, projects, or use cases. Each collection has its own scoped knowledge graph and search index.",
+      "Organize documents into collections so agents query the right context for the job. Each collection has its own scoped knowledge graph and search index.",
     capabilities: [
       "Assign documents to collections",
       "Scoped search within collections",
@@ -159,9 +158,9 @@ export const detailedFeatures = [
     id: "api",
     icon: Code,
     title: "API-First Architecture",
-    subtitle: "Build anything on Cortex",
+    subtitle: "Connect any agent, any framework, any model",
     description:
-      "Cortex exposes 60+ REST API endpoints with full OpenAPI documentation. Integrate with your existing tools, build custom interfaces, or power AI agents.",
+      "60+ REST endpoints with full OpenAPI documentation. Integrate Cortex into any agent framework, build custom interfaces, or wire it into existing pipelines. When you switch stacks, the knowledge graph comes with you.",
     capabilities: [
       "60+ REST API endpoints",
       "Full OpenAPI/Swagger documentation",
@@ -176,32 +175,12 @@ export const detailedFeatures = [
     ],
   },
   {
-    id: "turbo",
-    icon: Zap,
-    title: "Turbo Mode",
-    subtitle: "Powered by comput3.ai",
-    description:
-      "Launch dedicated GPUs with per-second billing through our partners at comput3.ai. Perfect for initial knowledge graph generation when uploading massive document sets—pay only for the compute you use.",
-    capabilities: [
-      "Per-second GPU billing via comput3.ai",
-      "Dedicated B200 GPUs on demand",
-      "Accelerate initial knowledge graph generation",
-      "Process large document uploads faster",
-      "Automatic fallback to standard mode",
-    ],
-    metrics: [
-      { label: "Billing", value: "Per-second" },
-      { label: "GPU types", value: "B200s" },
-      { label: "Partner", value: "C3" },
-    ],
-  },
-  {
     id: "analytics",
     icon: BarChart3,
     title: "Usage Analytics",
-    subtitle: "Insights into your knowledge base",
+    subtitle: "See how agents use your knowledge",
     description:
-      "Track how your knowledge base is being used. Monitor query patterns, document access, and system performance to optimize your setup.",
+      "Track query patterns, document access, and system performance. Understand which parts of your knowledge base agents rely on most and where gaps exist.",
     capabilities: [
       "Query volume and patterns",
       "Document access statistics",
@@ -219,9 +198,9 @@ export const detailedFeatures = [
     id: "apps",
     icon: Blocks,
     title: "App Ecosystem",
-    subtitle: "Extend your graph with one click",
+    subtitle: "A marketplace that deepens your graph",
     description:
-      "Browse a growing library of apps that plug into your knowledge graph. Source apps ingest knowledge from YouTube and the web. Workflow apps like the Chat Interface and Research Dashboard unlock better UX. Free and premium apps available, with custom builds for enterprise teams.",
+      "Browse a growing library of apps that plug into your knowledge graph. Source apps ingest knowledge from YouTube, the web, and more. Workflow apps unlock better interfaces and integrations. Every app you launch feeds the graph, and the graph gets smarter with every document.",
     capabilities: [
       "Source apps for YouTube, web crawling, and more",
       "Workflow apps for dashboards, exports, and integrations",
