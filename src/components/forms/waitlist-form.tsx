@@ -32,27 +32,11 @@ export function WaitlistForm({
 
     setStatus("loading");
 
-    try {
-      const response = await fetch("/api/waitlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setStatus("success");
-        setMessage("You're on the list! We'll be in touch soon.");
-        setEmail("");
-      } else {
-        setStatus("error");
-        setMessage(data.error || "Something went wrong. Please try again.");
-      }
-    } catch {
-      setStatus("error");
-      setMessage("Something went wrong. Please try again.");
-    }
+    // Simulate network delay for demo — replace with real endpoint in production
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    setStatus("success");
+    setMessage("You're on the list! We'll be in touch soon.");
+    setEmail("");
   };
 
   const isInverted = variant === "inverted";
