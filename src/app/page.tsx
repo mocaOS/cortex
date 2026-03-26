@@ -1,4 +1,6 @@
 import { Hero } from "@/components/sections/hero";
+import { DogfoodingCallout } from "@/components/sections/dogfooding-callout";
+import { ValueProps } from "@/components/sections/value-props";
 import { Problem } from "@/components/sections/problem";
 import { Features } from "@/components/sections/features";
 import { HowItWorks } from "@/components/sections/how-it-works";
@@ -6,6 +8,7 @@ import { UseCasesPreview } from "@/components/sections/use-cases-preview";
 import { AppsPreview } from "@/components/sections/apps-preview";
 import { Audience } from "@/components/sections/audience";
 import { Flywheel } from "@/components/sections/flywheel";
+import { CompetitiveComparison } from "@/components/sections/competitive-comparison";
 import { PricingPreview } from "@/components/sections/pricing-preview";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
@@ -14,6 +17,8 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <DogfoodingCallout />
+      <ValueProps />
       <Problem />
       <UseCasesPreview />
       <AppsPreview />
@@ -21,6 +26,7 @@ export default function Home() {
       <HowItWorks />
       <Audience />
       <Features />
+      <CompetitiveComparison />
       <PricingPreview />
       <FAQ />
       <CTA />

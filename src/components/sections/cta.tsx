@@ -17,9 +17,9 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            Give every agent
+            Find your first insight
             <br />
-            your organization&apos;s memory
+            in under an hour
           </motion.h2>
 
           {/* Subheadline */}
@@ -30,7 +30,7 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Join the waitlist for early access. Close the gap between what the
+            Start free — no credit card required. Close the gap between what the
             internet knows and what your organization knows.
           </motion.p>
 

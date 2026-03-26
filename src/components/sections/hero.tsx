@@ -37,9 +37,9 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Give every agent
+            Your agents are smart.
             <br />
-            <span className="text-accent">your organization&apos;s memory</span>
+            <span className="text-accent">Do they know your organization?</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -49,10 +49,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Every organization is already sitting on the knowledge it needs to
-            build genuinely intelligent AI. It&apos;s in your product docs, engineering
-            postmortems, sales calls, and compliance policies. Cortex turns it all
-            into a living knowledge graph — so every agent knows what you know.
+            Cortex gives every AI agent in your organization genuine
+            understanding of who you are, what you know, and how you operate.
           </motion.p>
 
           {/* CTA */}
@@ -63,17 +61,8 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
           >
             <ButtonLink href="#waitlist" variant="secondary" size="lg">
-              Join the Waitlist
+              Start free — no credit card required
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </ButtonLink>
-            <ButtonLink
-              href="https://library.moca.qwellco.de/"
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="ghost"
-              size="lg"
-            >
-              See Demo
             </ButtonLink>
           </motion.div>
 

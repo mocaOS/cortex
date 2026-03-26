@@ -17,9 +17,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cortex - The Intelligence Ecosystem for Knowledge & Memory",
+  title: "Cortex - Institutional Memory for AI Agents",
   description:
-    "The intelligence ecosystem for AI. A knowledge graph at the core, with a growing library of apps to ingest, connect, and act on your knowledge. Starting at $19/month.",
+    "Cortex gives every AI agent in your organization genuine understanding of who you are, what you know, and how you operate. Start free — no credit card required.",
   keywords: [
     "knowledge graph",
     "AI memory",
@@ -34,17 +34,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Cortex" }],
   openGraph: {
-    title: "Cortex - The Intelligence Ecosystem for Knowledge & Memory",
+    title: "Cortex - Institutional Memory for AI Agents",
     description:
-      "A knowledge graph at the core. A growing library of apps around it. Ingest, connect, and act on everything your team knows.",
+      "Your AI agents know what the internet knows. They don\u2019t know what your organization knows. Cortex closes that gap.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cortex - The Intelligence Ecosystem for Knowledge & Memory",
+    title: "Cortex - Institutional Memory for AI Agents",
     description:
-      "A knowledge graph at the core. A growing library of apps around it. Ingest, connect, and act on everything your team knows.",
+      "Your AI agents know what the internet knows. They don\u2019t know what your organization knows. Cortex closes that gap.",
   },
 };
 
