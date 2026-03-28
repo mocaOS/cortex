@@ -105,7 +105,7 @@ export function UseCasesPreview() {
             className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent group"
           >
             <span className="relative">
-              Meet All Six
+              Meet All Seven
               <span className="absolute bottom-0 left-0 h-0.5 w-full bg-accent transform origin-left transition-transform duration-150 group-hover:scale-x-110" />
             </span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />

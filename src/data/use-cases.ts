@@ -7,6 +7,7 @@ import {
   Scale,
   Wrench,
   Network,
+  Puzzle,
 } from "lucide-react";
 
 export interface Persona {
@@ -147,6 +148,28 @@ export const personas: Persona[] = [
       "Experiment/decision history",
       "Cross-document connection",
       "Organizational learning preservation",
+    ],
+  },
+  {
+    id: "priya",
+    name: "Priya",
+    role: "Platform Engineering Lead",
+    company: "Series B healthtech, 80 engineers",
+    icon: Puzzle,
+    story: {
+      moment:
+        "Priya's team runs Cortex as the shared knowledge layer for 12 internal agents. Compliance just mandated that every AI response touching patient data must cite its source and flag potential PHI. Priya's options: write custom retrieval logic for each of the 12 agents — each on a different framework — or find another way. The compliance deadline is in two weeks.",
+      frustration:
+        "Every agent has its own retrieval pipeline. The Claude Code agent parses documents differently from the LangChain agent. Adding a compliance check means touching 12 codebases, testing 12 integrations, and maintaining 12 divergent implementations. The team built an agent platform, but the agents don't share capabilities — they share nothing but the database.",
+      withCortex:
+        "Priya writes a single HIPAA compliance skill — a SKILL.md file that teaches Cortex to flag PHI entities, require source citations, and add compliance metadata to every response. She installs it from the command line. Within minutes, all 12 agents — regardless of framework — gain the compliance capability. When the regulation updates, she updates one file. The skill is version-controlled, auditable, and portable. Two weeks of cross-team integration work becomes an afternoon.",
+    },
+    capabilities: [
+      "Skills Hub (agentskills.io)",
+      "One-file capability deployment",
+      "Framework-agnostic extensibility",
+      "Version-controlled compliance",
+      "Instant propagation to all agents",
     ],
   },
 ];
