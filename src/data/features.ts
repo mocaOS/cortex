@@ -7,6 +7,7 @@ import {
   FolderTree,
   Code,
   BarChart3,
+  Puzzle,
 } from "lucide-react";
 
 export const features = [
@@ -50,6 +51,13 @@ export const features = [
     title: "API-First",
     description:
       "60+ REST endpoints with full OpenAPI documentation. Connect any agent, any framework, any model.",
+    badge: null,
+  },
+  {
+    icon: Puzzle,
+    title: "Skills Marketplace",
+    description:
+      "Install skills built on the agentskills.io open standard to extend your retrieval pipeline. Domain expertise, workflow automation, and custom capabilities — all in plain-text SKILL.md files.",
     badge: null,
   },
 ];
@@ -192,6 +200,26 @@ export const detailedFeatures = [
       { label: "Available from", value: "Enthusiast" },
       { label: "Data retention", value: "90 days" },
       { label: "Export formats", value: "CSV/JSON" },
+    ],
+  },
+  {
+    id: "skills",
+    icon: Puzzle,
+    title: "Skills Marketplace",
+    subtitle: "Extend retrieval with the open standard",
+    description:
+      "Cortex implements the agentskills.io open standard. Skills are lightweight instruction files that teach the retrieval engine new domain capabilities. Install a skill and every agent querying your Cortex gains that expertise instantly.",
+    capabilities: [
+      "agentskills.io open standard — supported by 30+ agent products",
+      "Install skills to add domain expertise (legal, compliance, engineering)",
+      "Author custom skills in minutes with SKILL.md files",
+      "Progressive disclosure — skills load on demand, not upfront",
+      "Version-controlled, auditable, portable",
+    ],
+    metrics: [
+      { label: "Compatible agents", value: "30+" },
+      { label: "Skill format", value: "SKILL.md" },
+      { label: "Install time", value: "<1 min" },
     ],
   },
   {

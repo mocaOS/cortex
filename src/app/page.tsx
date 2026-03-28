@@ -7,6 +7,7 @@ import { HowItWorks } from "@/components/sections/how-it-works";
 import { UseCasesPreview } from "@/components/sections/use-cases-preview";
 import { AppsPreview } from "@/components/sections/apps-preview";
 import { SkillIntegration } from "@/components/sections/skill-integration";
+import { SkillsMarketplace } from "@/components/sections/skills-marketplace";
 import { Audience } from "@/components/sections/audience";
 import { Flywheel } from "@/components/sections/flywheel";
 import { CompetitiveComparison } from "@/components/sections/competitive-comparison";
@@ -24,6 +25,7 @@ export default function Home() {
       <UseCasesPreview />
       <AppsPreview />
       <SkillIntegration />
+      <SkillsMarketplace />
       <Flywheel />
       <HowItWorks />
       <Audience />
