@@ -55,7 +55,7 @@ export const features = [
   },
   {
     icon: Puzzle,
-    title: "Skills Marketplace",
+    title: "Skills Hub",
     description:
       "Install skills built on the agentskills.io open standard to extend your retrieval pipeline. Domain expertise, workflow automation, and custom capabilities — all in plain-text SKILL.md files.",
     badge: null,
@@ -205,7 +205,7 @@ export const detailedFeatures = [
   {
     id: "skills",
     icon: Puzzle,
-    title: "Skills Marketplace",
+    title: "Skills Hub",
     subtitle: "Extend retrieval with the open standard",
     description:
       "Cortex implements the agentskills.io open standard. Skills are lightweight instruction files that teach the retrieval engine new domain capabilities. Install a skill and every agent querying your Cortex gains that expertise instantly.",

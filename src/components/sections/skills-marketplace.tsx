@@ -4,23 +4,12 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { Blocks, Layers, Store } from "lucide-react";
 
-const agents = [
-  "Claude Code",
-  "Cursor",
-  "VS Code Copilot",
-  "Gemini CLI",
-  "OpenHands",
-  "GitHub Copilot",
-  "Goose",
-  "Roo Code",
-];
-
 const benefits = [
   {
     icon: Blocks,
     title: "Open standard, infinite reach",
     description:
-      "Skills follow the agentskills.io format adopted by Claude Code, Cursor, VS Code Copilot, Gemini CLI, and 30+ agent products. Build once, deploy anywhere — including into Cortex.",
+      "Skills follow the agentskills.io format — a plain-text instruction file that teaches your Cortex new capabilities. Build once, use everywhere.",
   },
   {
     icon: Layers,
@@ -30,9 +19,9 @@ const benefits = [
   },
   {
     icon: Store,
-    title: "Browse or build your own",
+    title: "Install from skills.sh or build your own",
     description:
-      "Browse the skills marketplace for pre-built capabilities, or author your own in minutes. A SKILL.md file is all it takes — plain text, version-controlled, auditable.",
+      "Browse and install skills directly from skills.sh — the open registry with thousands of community-built capabilities. Or author your own in minutes. A SKILL.md file is all it takes.",
   },
 ];
 
@@ -76,7 +65,7 @@ description: >
 - Check against regulatory frameworks
 - Generate compliance summaries`;
 
-export function SkillsMarketplace() {
+export function SkillsHub() {
   return (
     <section className="border-t border-border">
       <div className="section-container py-20 md:py-28">
@@ -84,7 +73,7 @@ export function SkillsMarketplace() {
         <div className="max-w-4xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
-            Skills Marketplace
+            Skills Hub
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
             Any skill extends
@@ -135,32 +124,23 @@ export function SkillsMarketplace() {
               </motion.div>
             ))}
 
-            {/* Compatible agents strip */}
+            {/* skills.sh integration */}
             <motion.div variants={itemVariants} className="mt-2">
               <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-                Compatible agents
+                Direct integration
               </p>
-              <div className="flex flex-wrap gap-2">
-                {agents.map((name) => (
-                  <span
-                    key={name}
-                    className="text-sm font-mono px-3 py-1 border border-accent/40 text-accent bg-accent/5"
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-              <p className="text-xs text-muted-foreground mt-3">
-                Part of the{" "}
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                The Skills Hub installs directly from{" "}
                 <a
-                  href="https://agentskills.io"
+                  href="https://skills.sh"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent hover:underline"
+                  className="text-accent hover:underline font-semibold"
                 >
-                  agentskills.io
+                  skills.sh
                 </a>{" "}
-                ecosystem — supported by 30+ agent products
+                — the open registry with thousands of community-built skills.
+                Browse, install, and start using new capabilities in seconds.
               </p>
             </motion.div>
           </motion.div>
@@ -233,9 +213,17 @@ export function SkillsMarketplace() {
             <span className="text-accent font-semibold">
               Skills are the new apps.
             </span>{" "}
-            The agentskills.io standard is adopted by the leading AI development
-            tools. Every skill you install in Cortex is also portable to any
-            compatible harness. One format, one ecosystem, zero lock-in.
+            Built on the open agentskills.io standard. Install from{" "}
+            <a
+              href="https://skills.sh"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline"
+            >
+              skills.sh
+            </a>
+            , author your own, or both. Every skill is portable, version-controlled,
+            and auditable — one format, one ecosystem, zero lock-in.
           </p>
         </motion.div>
       </div>
