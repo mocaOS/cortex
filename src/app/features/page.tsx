@@ -106,11 +106,12 @@ export default function FeaturesPage() {
           >
             <p className="italic text-muted-foreground leading-relaxed">
               <span className="font-semibold text-foreground not-italic">TL;DR:</span>{" "}
-              Cortex provides five core capabilities for AI agent memory: a
-              knowledge graph with automated GraphRAG, hybrid search combining
-              vector + keyword + graph traversal, RAG Q&amp;A with source
-              citations, enterprise-grade security, and granular access control
-              via collections. All accessible through 60+ REST API endpoints.
+              Cortex provides six core capabilities for AI agent memory: a
+              knowledge graph with automated GraphRAG, a Skills Hub built on
+              the agentskills.io open standard, a growing app ecosystem for
+              ingestion and workflows, an API-first architecture with 60+ REST
+              endpoints, enterprise-grade security, and natural-language Ask AI
+              with source citations.
             </p>
           </motion.div>
         </div>

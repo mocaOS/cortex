@@ -46,6 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/mcp`,
+      lastModified: new Date("2026-03-31"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
   ];
 
   const comparisonPages: MetadataRoute.Sitemap = [
@@ -69,14 +75,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const otherPages: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/changelog`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-  ];
-
-  return [...mainPages, ...comparisonPages, ...otherPages];
+  return [...mainPages, ...comparisonPages];
 }

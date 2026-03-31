@@ -13,10 +13,10 @@ const footerLinks = {
     { href: "https://docs-library.moca.qwellco.de/", label: "Documentation", external: true },
   ],
   resources: [
+    { href: "https://docs-library.moca.qwellco.de/", label: "Documentation", external: true },
     { href: "/compare/rag", label: "Cortex vs RAG" },
     { href: "/compare/vector-databases", label: "Cortex vs Vector DBs" },
     { href: "/compare/diy", label: "Cortex vs DIY" },
-    { href: "/changelog", label: "Changelog" },
   ],
   company: [
     { href: "/about", label: "About" },
@@ -108,6 +108,8 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
                     className="text-sm text-foreground hover:text-accent transition-colors duration-150"
                   >
                     {link.label}
