@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Cortex - Institutional Memory for AI Agents",
   description:
-    "Cortex gives every AI agent in your organization genuine understanding of who you are, what you know, and how you operate. Start free — no credit card required.",
+    "Intelligence is everywhere. Memory is the moat. Cortex is the organizational memory layer that gives every AI agent genuine understanding of your business. Start free — no credit card required.",
   keywords: [
     "knowledge graph",
     "AI memory",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Cortex - Institutional Memory for AI Agents",
     description:
-      "Your AI agents know what the internet knows. They don\u2019t know what your organization knows. Cortex closes that gap.",
+      "Your competitors are building AI tools. You\u2019re building an AI that actually knows your business. Cortex is organizational memory for AI agents.",
     type: "website",
     locale: "en_US",
   },
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cortex - Institutional Memory for AI Agents",
     description:
-      "Your AI agents know what the internet knows. They don\u2019t know what your organization knows. Cortex closes that gap.",
+      "Your competitors are building AI tools. You\u2019re building an AI that actually knows your business. Cortex is organizational memory for AI agents.",
   },
 };
 

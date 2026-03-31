@@ -5,24 +5,24 @@ import { motion } from "framer-motion";
 
 const competitors = [
   {
-    name: "Pinecone / Weaviate",
+    name: "\u201CAI-Powered\u201D Everything",
     differentiator:
-      "Vector search finds similar text. Cortex finds connected knowledge.",
+      "Everyone has AI now. What they don\u2019t have is your organization\u2019s memory.",
   },
   {
-    name: "LangChain / LlamaIndex",
+    name: "Vector Databases",
     differentiator:
-      "Frameworks change every quarter. Your knowledge graph shouldn\u2019t have to.",
+      "Vector search finds similar text. Memory finds the answer that\u2019s right for your business.",
   },
   {
-    name: "Glean / Guru",
+    name: "Agent Frameworks",
     differentiator:
-      "Search finds documents. Cortex finds meaning.",
+      "Frameworks change every quarter. Your organizational memory shouldn\u2019t have to.",
   },
   {
-    name: "DIY",
+    name: "Enterprise Search",
     differentiator:
-      "You can build your own knowledge graph. You can also build your own database. Most people don\u2019t.",
+      "Search finds documents. Memory finds meaning in your specific context.",
   },
 ];
 
@@ -57,9 +57,9 @@ export function CompetitiveComparison() {
             How We Compare
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Not another tool
+            Your competitors ship AI.
             <br />
-            <span className="text-muted-foreground">in the stack</span>
+            <span className="text-muted-foreground">You ship understanding.</span>
           </h2>
         </div>
 

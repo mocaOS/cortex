@@ -37,9 +37,9 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Your agents are smart.
+            Intelligence is everywhere.
             <br />
-            <span className="text-accent">Do they know your organization?</span>
+            <span className="text-accent">Memory is the moat.</span>
           </motion.h1>
 
           {/* Subheadline */}
@@ -49,11 +49,11 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Cortex is a knowledge graph platform that gives AI agents
-            queryable access to your organization&apos;s institutional knowledge.
-            It ingests documents, extracts entities and relationships, and exposes
-            them via a complete REST API — so every agent in your stack can
-            retrieve grounded, cited answers from what your team actually knows.
+            Your competitors are plugging AI into everything. But an AI that
+            doesn&apos;t know your business is just a smarter search bar. Cortex is
+            the organizational memory layer — it gives every agent in your stack
+            genuine understanding of who you are, what you know, and how you
+            operate.
           </motion.p>
 
           {/* CTA */}

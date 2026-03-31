@@ -15,7 +15,7 @@ export function DogfoodingCallout() {
         >
           <span className="w-2 h-2 bg-accent rounded-full shrink-0 animate-pulse" />
           <p className="text-sm md:text-base font-semibold tracking-tight text-foreground text-center">
-            The agents marketing Cortex are powered by Cortex
+            The agents marketing Cortex remember everything about Cortex
           </p>
         </motion.div>
       </div>

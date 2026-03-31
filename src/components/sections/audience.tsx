@@ -10,7 +10,7 @@ const audiences = [
     label: "For AI-Native Builders",
     title: "The memory backend you build against once",
     description:
-      "You've tried vector stores, built RAG pipelines, wired up agent frameworks. You know the problem: your retrieval layer is fragile, your memory doesn't persist across framework migrations, and every time a better model drops, you're rebuilding from scratch.",
+      "You've tried vector stores, built RAG pipelines, wired up agent frameworks. You know the problem: your retrieval layer is fragile, your memory doesn't persist across framework migrations, and every time a better model drops, you're rebuilding from scratch. Memory persists. Infrastructure doesn't.",
     points: [
       "60+ REST API endpoints with full OpenAPI docs",
       "Hybrid search: vector, keyword, and graph traversal in a single call",
@@ -23,7 +23,7 @@ const audiences = [
   {
     icon: Building2,
     label: "For Enterprise Teams",
-    title: "Make institutional knowledge survive beyond tenure",
+    title: "Make organizational memory survive beyond tenure",
     description:
       "You're not building AI infrastructure. You're trying to make your teams faster, your customers better served, and your institutional knowledge survive beyond the people who carry it.",
     points: [

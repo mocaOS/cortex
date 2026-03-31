@@ -12,7 +12,7 @@ const painPoints = [
   },
   {
     number: "02",
-    title: "AI agents don't know what you know",
+    title: "Every AI has intelligence. None have your memory.",
     description:
       "Today's agents are trained on the internet. They don't know your internal architecture decisions, your brand voice, your customer personas, or the hard-won lessons buried in a document no one has touched since 2022.",
   },
@@ -65,7 +65,7 @@ export function Problem() {
             An agent without organizational memory is a powerful engine with no
             map. It will confidently give wrong answers because it doesn&apos;t know
             your product, your constraints, or your history. Cortex gives every
-            agent a map — a living knowledge graph built from your documents,
+            agent a map — a living organizational memory built from your documents,
             continuously updated, and accessible from any framework.
           </p>
         </div>

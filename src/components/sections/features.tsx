@@ -37,7 +37,7 @@ export function Features() {
             Features
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Everything your agents need <br /><span className="text-muted-foreground">to know your world</span>
+            Everything your agents need <br /><span className="text-muted-foreground">to remember your world</span>
           </h2>
           <p className="text-muted-foreground text-lg">
             From document ingestion to agent-ready retrieval, Cortex handles the

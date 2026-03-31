@@ -7,9 +7,9 @@ import { Network, Cable, Store } from "lucide-react";
 const valueProps = [
   {
     icon: Network,
-    title: "From scattered docs to traversable knowledge",
+    title: "Knowledge that connects, not just stores",
     description:
-      "Cortex doesn\u2019t just chunk and embed your documents. It extracts entities, maps relationships, and builds a knowledge graph \u2014 so agents can reason across your entire organization, not just retrieve similar text.",
+      "Cortex doesn\u2019t just chunk and embed your documents. It builds a living map of your organization\u2019s memory \u2014 connecting people, decisions, and context \u2014 so agents can reason across everything your team knows, not just retrieve similar text.",
   },
   {
     icon: Cable,
@@ -19,9 +19,9 @@ const valueProps = [
   },
   {
     icon: Store,
-    title: "An ecosystem that deepens your graph",
+    title: "Memory that grows with every source",
     description:
-      "The Cortex Apps marketplace lets you ingest from YouTube, the web, Slack, and more. Every app you launch feeds the graph, and the graph gets smarter with every document.",
+      "Connect YouTube, the web, Slack, and more. Every source you add deepens your organizational memory \u2014 and every agent in your stack gets smarter because of it.",
   },
 ];
 
@@ -56,9 +56,9 @@ export function ValueProps() {
             Why Cortex
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Institutional memory
+            Memory
             <br />
-            <span className="text-muted-foreground">for AI agents</span>
+            <span className="text-muted-foreground">over model</span>
           </h2>
         </div>
 

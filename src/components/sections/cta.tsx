@@ -30,8 +30,8 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Start free — no credit card required. Close the gap between what the
-            internet knows and what your organization knows.
+            Start free — no credit card required. Your competitors have AI.
+            You&apos;ll have AI that actually knows your business.
           </motion.p>
 
           {/* Waitlist Form */}

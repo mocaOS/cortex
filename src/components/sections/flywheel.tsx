@@ -66,10 +66,10 @@ export function Flywheel() {
               <span className="text-muted-foreground">compounds over time</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-              The graph accumulates value over time — entity relationships,
-              community clusters, deduplication history, cross-document
-              connections. The longer you use Cortex, the more your graph
-              reflects your specific organizational reality.
+              Your organizational knowledge accumulates value over time — entity
+              relationships, community clusters, cross-document connections. The
+              longer you use Cortex, the more your knowledge graph reflects your
+              specific organizational reality.
             </p>
             <div className="p-6 border border-accent/30 bg-accent/5">
               <p className="text-foreground text-sm leading-relaxed">
