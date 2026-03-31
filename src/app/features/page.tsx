@@ -5,6 +5,35 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { detailedFeatures } from "@/data/features";
 import { ButtonLink } from "@/components/ui/button";
+import { PageFAQ } from "@/components/sections/page-faq";
+
+const featuresFaqs = [
+  {
+    question: "What is GraphRAG and how does Cortex implement it?",
+    answer:
+      "GraphRAG combines knowledge graph traversal with retrieval-augmented generation. Cortex automatically extracts entities and relationships from your documents, builds a traversable graph, and uses graph structure \u2014 communities, clusters, and multi-hop paths \u2014 alongside vector search to retrieve richer, more accurate context for LLM responses.",
+  },
+  {
+    question: "How does hybrid search work in Cortex?",
+    answer:
+      "Cortex hybrid search combines three retrieval methods in a single API call: vector similarity search for semantic meaning, keyword search for exact matches, and graph traversal for relationship-based discovery. Results are merged and re-ranked using a cross-encoder model to maximize relevance.",
+  },
+  {
+    question: "What file formats does Cortex support?",
+    answer:
+      "Cortex currently supports PDF, DOCX (Word), TXT, and Markdown files. Documents are automatically chunked, embedded, and processed for entity extraction. Support for spreadsheets, presentations, and web pages is on the roadmap.",
+  },
+  {
+    question: "Can Cortex work with any LLM?",
+    answer:
+      "Yes. Cortex supports OpenAI, Anthropic Claude, and any LLM provider via LiteLLM integration. You can bring your own API key or use Cortex\u2019s hosted inference. The platform is model-agnostic by design.",
+  },
+  {
+    question: "How does Cortex handle security?",
+    answer:
+      "Cortex provides encryption at rest and in transit, built-in prompt injection protection, granular API key permissions, and audit logging. Enterprise plans include SOC 2 compliance, SSO integration, and dedicated infrastructure options.",
+  },
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -63,6 +92,27 @@ export default function FeaturesPage() {
               organization actually knows.
             </motion.p>
           </div>
+        </div>
+      </section>
+
+      {/* TL;DR Summary */}
+      <section className="border-b border-border">
+        <div className="section-container py-10 md:py-14">
+          <motion.div
+            className="border-l-2 border-accent pl-6 max-w-3xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <p className="italic text-muted-foreground leading-relaxed">
+              <span className="font-semibold text-foreground not-italic">TL;DR:</span>{" "}
+              Cortex provides five core capabilities for AI agent memory: a
+              knowledge graph with automated GraphRAG, hybrid search combining
+              vector + keyword + graph traversal, RAG Q&amp;A with source
+              citations, enterprise-grade security, and granular access control
+              via collections. All accessible through 60+ REST API endpoints.
+            </p>
+          </motion.div>
         </div>
       </section>
 
@@ -142,6 +192,14 @@ export default function FeaturesPage() {
           </div>
         </section>
       ))}
+
+      {/* FAQ */}
+      <PageFAQ
+        faqs={featuresFaqs}
+        sectionLabel="Features FAQ"
+        title="Frequently asked questions"
+        subtitle="Technical details about Cortex capabilities."
+      />
 
       {/* CTA */}
       <section className="bg-foreground text-background">

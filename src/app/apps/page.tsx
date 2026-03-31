@@ -6,6 +6,30 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { apps } from "@/data/apps";
 import { ButtonLink } from "@/components/ui/button";
+import { PageFAQ } from "@/components/sections/page-faq";
+
+const appsFaqs = [
+  {
+    question: "What are Cortex apps?",
+    answer:
+      "Cortex apps extend the platform in two ways: Source apps ingest knowledge from external platforms like YouTube and the web into your knowledge graph. Workflow apps \u2014 like the Chat Interface and Research Dashboard \u2014 provide purpose-built interfaces for interacting with your knowledge.",
+  },
+  {
+    question: "Are apps free?",
+    answer:
+      "Some apps are free with any Cortex plan, including the Web Crawler, Chat Interface, Research Dashboard, and API Playground. Premium apps like the YouTube Channel Importer require a one-time payment.",
+  },
+  {
+    question: "Can I build custom apps?",
+    answer:
+      "Yes. You can submit a request for custom apps tailored to your organization \u2014 proprietary data source integrations, custom dashboards, or bespoke workflows. Enterprise clients can include custom app development as part of their plan.",
+  },
+  {
+    question: "What is the Skills Hub?",
+    answer:
+      "The Skills Hub at cortexskills.org is a registry of agent skills powered by Cortex. It enables AI agents to discover and use organizational capabilities through the MCP (Model Context Protocol) standard, extending Cortex beyond document retrieval into actionable agent workflows.",
+  },
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -240,6 +264,14 @@ export default function AppsPage() {
           </div>
         </div>
       </section>
+
+      {/* FAQ */}
+      <PageFAQ
+        faqs={appsFaqs}
+        sectionLabel="Apps FAQ"
+        title="App questions"
+        subtitle="Everything about the Cortex app ecosystem."
+      />
 
       {/* Bottom CTA */}
       <section className="bg-foreground text-background">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
   title: "Use Cases - Cortex",
@@ -16,5 +17,15 @@ export default function UseCasesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://cortex.so" },
+          { name: "Use Cases", url: "https://cortex.so/use-cases" },
+        ]}
+      />
+      {children}
+    </>
+  );
 }

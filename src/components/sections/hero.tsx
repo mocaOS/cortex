@@ -49,8 +49,11 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Cortex gives every AI agent in your organization genuine
-            understanding of who you are, what you know, and how you operate.
+            Cortex is a knowledge graph platform that gives AI agents
+            queryable access to your organization&apos;s institutional knowledge.
+            It ingests documents, extracts entities and relationships, and exposes
+            them via a complete REST API — so every agent in your stack can
+            retrieve grounded, cited answers from what your team actually knows.
           </motion.p>
 
           {/* CTA */}

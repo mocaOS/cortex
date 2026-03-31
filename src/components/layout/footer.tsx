@@ -12,6 +12,12 @@ const footerLinks = {
     { href: "/features", label: "Features" },
     { href: "https://docs-library.moca.qwellco.de/", label: "Documentation", external: true },
   ],
+  resources: [
+    { href: "/compare/rag", label: "Cortex vs RAG" },
+    { href: "/compare/vector-databases", label: "Cortex vs Vector DBs" },
+    { href: "/compare/diy", label: "Cortex vs DIY" },
+    { href: "/changelog", label: "Changelog" },
+  ],
   company: [
     { href: "/about", label: "About" },
     { href: "https://museumofcrypto.substack.com/", label: "Blog", external: true },
@@ -39,7 +45,7 @@ export function Footer() {
     <footer className="border-t border-border bg-background">
       <div className="section-container py-16 md:py-20">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-5 lg:grid-cols-6">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1 lg:col-span-2">
             <Link
@@ -83,6 +89,25 @@ export function Footer() {
                     href={link.href}
                     target={link.external ? "_blank" : undefined}
                     rel={link.external ? "noopener noreferrer" : undefined}
+                    className="text-sm text-foreground hover:text-accent transition-colors duration-150"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resources Column */}
+          <div>
+            <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-4">
+              Resources
+            </h3>
+            <ul className="space-y-3">
+              {footerLinks.resources.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
                     className="text-sm text-foreground hover:text-accent transition-colors duration-150"
                   >
                     {link.label}

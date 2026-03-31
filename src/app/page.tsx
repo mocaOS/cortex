@@ -14,10 +14,13 @@ import { CompetitiveComparison } from "@/components/sections/competitive-compari
 import { PricingPreview } from "@/components/sections/pricing-preview";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
+import { FAQJsonLd } from "@/components/seo/json-ld";
+import { faqs } from "@/data/faqs";
 
 export default function Home() {
   return (
     <>
+      <FAQJsonLd faqs={faqs} />
       <Hero />
       <DogfoodingCallout />
       <ValueProps />

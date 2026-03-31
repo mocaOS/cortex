@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
   title: "Features - Cortex",
@@ -16,5 +17,15 @@ export default function FeaturesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://cortex.so" },
+          { name: "Features", url: "https://cortex.so/features" },
+        ]}
+      />
+      {children}
+    </>
+  );
 }

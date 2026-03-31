@@ -5,6 +5,30 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { personas, type Persona } from "@/data/use-cases";
 import { ButtonLink } from "@/components/ui/button";
+import { PageFAQ } from "@/components/sections/page-faq";
+
+const useCasesFaqs = [
+  {
+    question: "What types of teams use Cortex?",
+    answer:
+      "Cortex is used by SRE teams for incident response memory, sales teams for battlecard management, support teams for documentation sync, engineering teams for multi-agent shared memory, legal teams for contract analysis, product teams for organizational learning, and platform teams for compliance automation.",
+  },
+  {
+    question: "How do AI agents connect to Cortex?",
+    answer:
+      "Agents connect via Cortex\u2019s 60+ REST API endpoints or through the MCP (Model Context Protocol) server. Any framework \u2014 LangChain, CrewAI, AutoGen, custom builds \u2014 can query the knowledge graph, search documents, and retrieve cited answers programmatically.",
+  },
+  {
+    question: "Can multiple agents share the same knowledge base?",
+    answer:
+      "Yes. Cortex is designed as shared infrastructure. Multiple agents across different frameworks can query the same knowledge graph simultaneously. Collections and API key permissions let you control which agents access which knowledge.",
+  },
+  {
+    question: "How quickly can I get started?",
+    answer:
+      "You can start ingesting documents and querying your knowledge graph within minutes. Cortex handles entity extraction, relationship mapping, and embedding automatically. The free tier includes 50 documents and 1,000 queries per month.",
+  },
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -184,6 +208,14 @@ export default function UseCasesPage() {
           <PersonaSection persona={persona} index={index} />
         </div>
       ))}
+
+      {/* FAQ */}
+      <PageFAQ
+        faqs={useCasesFaqs}
+        sectionLabel="Use Cases FAQ"
+        title="Common questions"
+        subtitle="How teams connect AI agents to organizational knowledge."
+      />
 
       {/* CTA */}
       <section className="bg-foreground text-background">

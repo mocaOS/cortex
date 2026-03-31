@@ -1,0 +1,31 @@
+# Cortex
+
+> Cortex is a knowledge graph platform that gives AI agents queryable access to your organization's institutional knowledge. It ingests documents, extracts entities and relationships, and exposes them via 60+ REST API endpoints.
+
+Cortex is the institutional memory layer for AI agents. It transforms unstructured documents into a living, traversable knowledge graph — enabling any AI agent, from any framework, to understand who your organization is, what it knows, and how it operates.
+
+## Key Capabilities
+- Knowledge Graph & GraphRAG: Automated entity extraction, relationship mapping, and community detection from documents
+- Hybrid Search: Combines vector similarity, keyword matching, and graph traversal with cross-encoder re-ranking
+- RAG Q&A with Citations: Context-aware answers grounded in your documents with source attribution
+- 60+ REST API Endpoints: Full programmatic access to documents, entities, relationships, search, and Q&A
+- MCP Server: Model Context Protocol server for direct AI agent integration — available at https://github.com/mocaOS/cortex-mcp and discoverable via https://cortexskills.org
+- Collections & Access Control: Organize knowledge into scoped collections with granular API key permissions
+- Enterprise Security: Encryption at rest and in transit, prompt injection protection, audit logging
+
+## Use Cases
+- AI agent memory infrastructure
+- Organizational knowledge management
+- Incident response knowledge bases (SRE)
+- Sales enablement and battlecards
+- Support documentation sync
+- Legal contract analysis
+- Platform engineering compliance
+
+## Links
+- Website: https://cortex.so
+- Documentation: https://docs-library.moca.qwellco.de/
+- MCP Server: https://github.com/mocaOS/cortex-mcp
+- Skills Hub: https://cortexskills.org
+- GitHub: https://github.com/mocaOS
+- Blog: https://museumofcrypto.substack.com/

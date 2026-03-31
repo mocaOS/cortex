@@ -4,6 +4,25 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Brain, Globe, Users, Zap } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
+import { PageFAQ } from "@/components/sections/page-faq";
+
+const aboutFaqs = [
+  {
+    question: "Who built Cortex?",
+    answer:
+      "Cortex is built by the Museum of Crypto Art (MOCA), which pioneered AI infrastructure through managing one of the world\u2019s largest digital art collections. The need to give AI agents genuine understanding of institutional knowledge led to Cortex.",
+  },
+  {
+    question: "Is Cortex open source?",
+    answer:
+      "Cortex is built on the open-source MOCA Library, which you can deploy on your own infrastructure. The cloud offering provides managed infrastructure, automatic updates, and premium support.",
+  },
+  {
+    question: "How does Cortex relate to MOCA?",
+    answer:
+      "MOCA (Museum of Crypto Art) is the parent organization. Cortex emerged from MOCA\u2019s need to manage institutional knowledge across a complex digital art ecosystem. It\u2019s now available as a standalone platform for any organization.",
+  },
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -250,6 +269,14 @@ export function AboutContent() {
           </motion.div>
         </div>
       </section>
+
+      {/* FAQ */}
+      <PageFAQ
+        faqs={aboutFaqs}
+        sectionLabel="About FAQ"
+        title="About Cortex"
+        subtitle="Background on the team and technology behind Cortex."
+      />
 
       {/* CTA */}
       <section className="bg-foreground text-background">

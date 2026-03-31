@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/seo/json-ld";
+
+const faqs = [
+  {
+    question: "Can I use Cortex alongside my existing vector database?",
+    answer:
+      "You can, but you likely won't need to. Cortex includes built-in vector search as part of its hybrid retrieval system. If you already have data in Pinecone or Weaviate, Cortex can ingest your source documents and build a richer knowledge representation on top.",
+  },
+  {
+    question: "How is Cortex different from adding a graph database to my vector DB?",
+    answer:
+      "Bolting a graph database onto a vector store still requires you to build and maintain the entity extraction pipeline, relationship mapping, and search merging logic. Cortex handles all of this automatically — from document ingestion through hybrid retrieval.",
+  },
+  {
+    question: "Does Cortex scale like Pinecone or Weaviate?",
+    answer:
+      "Cortex is designed for organizational knowledge — thousands to millions of documents. For pure embedding storage at billion-scale, dedicated vector databases are optimized for that workload. Cortex is optimized for knowledge quality over raw vector throughput.",
+  },
+  {
+    question: "What search methods does Cortex support?",
+    answer:
+      "Cortex supports vector similarity search, BM25 keyword search, and knowledge graph traversal — all in a single API call. Results are merged and re-ranked using a cross-encoder model for maximum relevance.",
+  },
+  {
+    question: "Does Cortex provide citations for retrieved content?",
+    answer:
+      "Yes. Every Cortex retrieval result includes source citations with document references, chunk locations, and entity provenance. This is critical for AI agents that need to verify and attribute their responses.",
+  },
+];
+
+export const metadata: Metadata = {
+  title:
+    "Cortex vs Vector Databases: Knowledge Graph vs Pinecone, Weaviate, Qdrant",
+  description:
+    "Compare Cortex's knowledge graph platform to vector databases like Pinecone and Weaviate. Understand why AI agents need more than similarity search for organizational memory.",
+  openGraph: {
+    title:
+      "Cortex vs Vector Databases: Knowledge Graph vs Pinecone, Weaviate, Qdrant",
+    description:
+      "Compare Cortex's knowledge graph platform to vector databases like Pinecone and Weaviate. Understand why AI agents need more than similarity search for organizational memory.",
+  },
+};
+
+export default function CompareVectorLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://cortex.so" },
+          { name: "Compare", url: "https://cortex.so/compare/rag" },
+          {
+            name: "Cortex vs Vector Databases",
+            url: "https://cortex.so/compare/vector-databases",
+          },
+        ]}
+      />
+      <FAQJsonLd faqs={faqs} />
+      {children}
+    </>
+  );
+}

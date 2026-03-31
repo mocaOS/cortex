@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/seo/json-ld";
+
+const faqs = [
+  {
+    question: "Can Cortex replace my existing RAG pipeline?",
+    answer:
+      "Yes. Cortex provides a complete retrieval pipeline out of the box — document ingestion, chunking, embedding, entity extraction, knowledge graph construction, and hybrid search. You can replace a traditional RAG stack with a single Cortex API integration.",
+  },
+  {
+    question: "Does Cortex still use vector search?",
+    answer:
+      "Yes. Cortex combines vector similarity search with keyword search and knowledge graph traversal in a single hybrid query. You get the benefits of semantic search plus the structural understanding of a knowledge graph.",
+  },
+  {
+    question: "How does Cortex handle hallucination compared to traditional RAG?",
+    answer:
+      "Cortex reduces hallucination risk by providing entity-aware context with citations. Instead of returning loosely similar text chunks, Cortex retrieves verified entities and their documented relationships, giving the LLM more precise and grounded context.",
+  },
+  {
+    question: "Is Cortex slower than traditional RAG because of graph traversal?",
+    answer:
+      "Graph traversal adds minimal latency. Cortex's hybrid search is optimized to run vector, keyword, and graph queries in parallel, then merge and re-rank results. For most queries, the difference is negligible — and the improvement in context quality is significant.",
+  },
+  {
+    question: "Can I use Cortex with my existing LLM provider?",
+    answer:
+      "Yes. Cortex is model-agnostic and supports OpenAI, Anthropic Claude, and any provider via LiteLLM integration. Cortex handles retrieval; you choose the generation model.",
+  },
+];
+
+export const metadata: Metadata = {
+  title: "Cortex vs RAG: Knowledge Graph vs Retrieval-Augmented Generation",
+  description:
+    "Compare Cortex's knowledge graph approach to traditional RAG pipelines. Learn why graph-based retrieval with entity relationships outperforms vector-only search for AI agent memory.",
+  openGraph: {
+    title: "Cortex vs RAG: Knowledge Graph vs Retrieval-Augmented Generation",
+    description:
+      "Compare Cortex's knowledge graph approach to traditional RAG pipelines. Learn why graph-based retrieval with entity relationships outperforms vector-only search for AI agent memory.",
+  },
+};
+
+export default function CompareRagLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://cortex.so" },
+          { name: "Compare", url: "https://cortex.so/compare/rag" },
+          { name: "Cortex vs RAG", url: "https://cortex.so/compare/rag" },
+        ]}
+      />
+      <FAQJsonLd faqs={faqs} />
+      {children}
+    </>
+  );
+}
