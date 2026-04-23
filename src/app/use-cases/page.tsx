@@ -185,7 +185,7 @@ export default function UseCasesPage() {
       </section>
 
       {/* Sticky Persona Nav */}
-      <nav className="sticky top-0 z-40 bg-background border-b border-border">
+      <nav className="sticky top-16 md:top-20 z-30 bg-background border-b border-border">
         <div className="section-container">
           <div className="flex gap-6 overflow-x-auto scrollbar-none">
             {personas.map((persona) => (
