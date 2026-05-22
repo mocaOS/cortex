@@ -3,7 +3,6 @@ import { WhyAgentStuck } from "@/components/sections/why-agent-stuck";
 import { CortexIn3Lines, BuiltForBuilders, PricingForShipping, ClosingCTA } from "@/components/sections/cortex-in3lines";
 import { DogfoodingCallout } from "@/components/sections/dogfooding-callout";
 import { PricingPreview } from "@/components/sections/pricing-preview";
-import { UseCasesPreview } from "@/components/sections/use-cases-preview";
 import { AppsPreview } from "@/components/sections/apps-preview";
 import { SkillIntegration } from "@/components/sections/skill-integration";
 import { SkillsHub } from "@/components/sections/skills-marketplace";
@@ -29,7 +28,6 @@ export default function Home() {
       <ClosingCTA />
       <DogfoodingCallout />
       <PricingPreview />
-      <UseCasesPreview />
       <AppsPreview />
       <SkillIntegration />
       <SkillsHub />
