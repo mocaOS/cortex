@@ -18,6 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cortex.so"),
   title: "Cortex - Institutional Memory for AI Agents",
   description:
     "Intelligence is everywhere. Memory is the moat. Cortex is the organizational memory layer that gives every AI agent genuine understanding of your business. Start free — no credit card required.",
@@ -40,12 +41,21 @@ export const metadata: Metadata = {
       "Your competitors are building AI tools. You\u2019re building an AI that actually knows your business. Cortex is organizational memory for AI agents.",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Cortex",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Cortex - Institutional Memory for AI Agents",
     description:
       "Your competitors are building AI tools. You\u2019re building an AI that actually knows your business. Cortex is organizational memory for AI agents.",
+    images: ["/og-image.png"],
   },
 };
 

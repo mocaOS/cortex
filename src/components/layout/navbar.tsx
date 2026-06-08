@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button";
@@ -21,12 +22,15 @@ export function Navbar() {
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <nav className="section-container flex h-16 md:h-20 items-center justify-between">
         {/* Logo */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 font-semibold text-xl tracking-tight"
-        >
-          <span className="text-accent">C</span>
-          <span>ortex</span>
+        <Link href="/" className="flex items-center" aria-label="Cortex home">
+          <Image
+            src="/cortex_banner_white.png"
+            alt="Cortex"
+            width={2302}
+            height={460}
+            priority
+            className="h-7 w-auto md:h-8"
+          />
         </Link>
 
         {/* Desktop Navigation */}

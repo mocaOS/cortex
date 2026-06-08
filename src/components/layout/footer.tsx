@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Twitter, Github } from "lucide-react";
 
 const footerLinks = {
@@ -48,12 +49,14 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-8 md:grid-cols-5 lg:grid-cols-6">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1 lg:col-span-2">
-            <Link
-              href="/"
-              className="flex items-center gap-2 font-semibold text-xl tracking-tight"
-            >
-              <span className="text-accent">C</span>
-              <span>ortex</span>
+            <Link href="/" className="flex items-center" aria-label="Cortex home">
+              <Image
+                src="/cortex_banner_white.png"
+                alt="Cortex"
+                width={2302}
+                height={460}
+                className="h-8 w-auto"
+              />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
               The intelligence ecosystem for knowledge and memory. Build
