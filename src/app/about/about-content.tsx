@@ -128,7 +128,7 @@ export function AboutContent() {
               <div className="border border-border p-8 bg-muted">
                 <p className="text-lg text-foreground leading-relaxed mb-6">
                   &ldquo;The difference between a useful agent and a dangerous
-                  one is not model size. It is what the agent knows about your
+                  one is not model size but what it knows about your
                   world.&rdquo;
                 </p>
                 <div className="flex items-center gap-3">
