@@ -5,13 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { Twitter, Github } from "lucide-react";
 
-const footerLinks = {
+const footerLinks: Record<
+  "product" | "resources" | "company" | "legal",
+  { href: string; label: string; external?: boolean }[]
+> = {
   product: [
     { href: "/use-cases", label: "Use Cases" },
     { href: "/apps", label: "Apps" },
     { href: "/pricing", label: "Pricing" },
     { href: "/features", label: "Features" },
-    { href: "http://docs.cortex.eco", label: "Documentation", external: true },
   ],
   resources: [
     { href: "http://docs.cortex.eco", label: "Documentation", external: true },
@@ -21,8 +23,8 @@ const footerLinks = {
   ],
   company: [
     { href: "/about", label: "About" },
-    { href: "https://museumofcrypto.substack.com/", label: "Blog", external: true },
     { href: "/contact", label: "Contact" },
+    { href: "https://museumofcrypto.substack.com/", label: "Blog", external: true },
   ],
   legal: [
     { href: "/privacy", label: "Privacy Policy" },
@@ -31,7 +33,7 @@ const footerLinks = {
 };
 
 const mocaEcosystem = [
-  { href: "https://v2.museumofcryptoart.com", label: "The Museum" },
+  { href: "https://museumofcryptoart.com", label: "The Museum" },
   { href: "https://codex.decc0s.com", label: "Art DeCC0s" },
   { href: "https://vibe.museumofcryptoart.com", label: "Vibe Studio" },
 ];
@@ -132,6 +134,8 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
                     className="text-sm text-foreground hover:text-accent transition-colors duration-150"
                   >
                     {link.label}
@@ -151,6 +155,8 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
                     className="text-sm text-foreground hover:text-accent transition-colors duration-150"
                   >
                     {link.label}
@@ -171,7 +177,7 @@ export function Footer() {
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Cortex is built by the{" "}
                 <a
-                  href="https://museumofcryptoart.com"
+                  href="https://twitter.com/museumofcrypto"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-foreground hover:text-accent transition-colors duration-150"
@@ -201,17 +207,6 @@ export function Footer() {
         <div className="mt-8 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} Cortex. All rights reserved.
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Powered by{" "}
-            <a
-              href="https://github.com/mocaOS"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground hover:text-accent transition-colors duration-150"
-            >
-              MOCA Library
-            </a>
           </p>
         </div>
       </div>

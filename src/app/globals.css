@@ -175,6 +175,10 @@ body {
   transform: scaleX(1);
 }
 
+.ghost-underline.ghost-underline-accent::after {
+  background-color: var(--accent);
+}
+
 /* ==========================================================================
    Component Utilities
    ========================================================================== */

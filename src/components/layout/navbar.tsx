@@ -12,7 +12,6 @@ const navLinks = [
   { href: "/apps", label: "Apps" },
   { href: "/pricing", label: "Pricing" },
   { href: "/features", label: "Features" },
-  { href: "http://docs.cortex.eco", label: "Docs", external: true },
 ];
 
 export function Navbar() {
@@ -44,8 +43,6 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150 ghost-underline"
             >
               {link.label}
@@ -54,10 +51,23 @@ export function Navbar() {
         </div>
 
         {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-4">
-          <ButtonLink href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer" variant="primary" size="sm">
+        <div className="hidden md:flex items-center gap-6">
+          <Link
+            href="http://docs.cortex.eco"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150 ghost-underline"
+          >
+            Docs
+          </Link>
+          <Link
+            href="https://app.cortex.eco"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-accent transition-colors duration-150 ghost-underline ghost-underline-accent"
+          >
             Register Now
-          </ButtonLink>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -86,14 +96,21 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
               className="text-base text-muted-foreground hover:text-foreground transition-colors py-2"
               onClick={() => setIsOpen(false)}
             >
               {link.label}
             </Link>
           ))}
+          <Link
+            href="http://docs.cortex.eco"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-base text-muted-foreground hover:text-foreground transition-colors py-2"
+            onClick={() => setIsOpen(false)}
+          >
+            Docs
+          </Link>
           <div className="pt-4 border-t border-border">
             <ButtonLink
               href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
