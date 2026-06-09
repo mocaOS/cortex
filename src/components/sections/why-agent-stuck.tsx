@@ -104,9 +104,9 @@ export function WhyAgentStuck() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <p className="text-foreground text-sm leading-relaxed">
-            <span className="text-accent font-semibold">The fix isn&apos;t a smarter model.</span>{" "}
-            It&apos;s a place for your organization&apos;s knowledge to live &mdash; a graph your
-            agents can read, write, and reason over, so what they learn once stays learned.
+            <span className="text-accent font-semibold">The fix isn&apos;t a smarter model &mdash; it&apos;s a memory layer.</span>{" "}
+            A shared knowledge graph your agents read, write, and reason over, so what&apos;s
+            learned once stays learned.
           </p>
         </motion.div>
       </div>

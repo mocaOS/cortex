@@ -32,7 +32,7 @@ export const faqs = [
   {
     question: "What apps are available?",
     answer:
-      "Cortex offers a growing library of apps in two categories. Source apps ingest knowledge from platforms like YouTube and the web into your knowledge graph. Workflow apps — like the Chat Interface and Research Dashboard — provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with a one-time payment. New apps are added continuously.",
+      "Cortex offers a growing library of apps in two categories. Source apps ingest knowledge from platforms like YouTube, the web, and your GitHub repositories into your knowledge graph. Workflow apps — like the Chat Interface — provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with a one-time payment. New apps are added continuously.",
   },
   {
     question: "Can I request a custom app?",

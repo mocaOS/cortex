@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { Check, ArrowRight, Plus, Minus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { pricingTiers, pricingFaqs } from "@/data/pricing";
@@ -37,9 +38,19 @@ export default function PricingPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="border-b border-border">
+      <section className="relative overflow-hidden border-b border-border">
+        <Image
+          src="/Background_03.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center -z-10 select-none pointer-events-none"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/85 to-background/40" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/60" />
         <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <motion.span
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
               initial={{ opacity: 0, y: 20 }}
@@ -57,7 +68,7 @@ export default function PricingPage() {
             >
               Simple pricing
               <br />
-              <span className="text-muted-foreground">that scales with you</span>
+              <span className="text-accent">that scales with you</span>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl text-muted-foreground max-w-xl"

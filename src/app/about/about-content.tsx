@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Brain, Globe, Users, Zap } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
@@ -74,48 +75,24 @@ const values = [
 export function AboutContent() {
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-border">
-        <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl">
-            <motion.span
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="w-8 h-px bg-accent" />
-              About
-            </motion.span>
-            <motion.h1
-              className="text-display-sm md:text-display lg:text-display-lg text-foreground mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              Institutional memory
-              <br />
-              <span className="text-muted-foreground">for the agentic era</span>
-            </motion.h1>
-            <motion.p
-              className="text-lg md:text-xl text-muted-foreground max-w-xl"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              Cortex gives every AI agent in your organization a living,
-              traversable knowledge graph built from your own documents. We turn
-              scattered institutional knowledge into a queryable asset.
-            </motion.p>
-          </div>
-        </div>
+      {/* Hero — image only */}
+      <section className="relative overflow-hidden border-b border-border h-[42vh] min-h-[320px] md:h-[52vh]">
+        <Image
+          src="/Background_05.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center -z-10 select-none pointer-events-none"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/60 via-transparent to-background" />
       </section>
 
       {/* Mission */}
       <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
           <motion.div
-            className="grid lg:grid-cols-2 gap-16 items-start"
+            className="grid lg:grid-cols-[1.6fr_1fr] gap-16 items-start"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
@@ -125,21 +102,26 @@ export function AboutContent() {
               <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4 block">
                 Our Mission
               </span>
-              <h2 className="text-display-sm text-foreground mb-6">
-                Close the gap between what AI knows and what{" "}
-                <span className="text-muted-foreground">your organization</span>{" "}
-                knows
-              </h2>
+              <h1 className="text-display-sm md:text-display text-foreground mb-6">
+                Institutional memory
+                <br />
+                <span className="text-accent">for the agentic era</span>
+              </h1>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Your AI agents know what the internet knows. They don&apos;t
-                know what your organization knows — your processes, your
-                history, your decisions, your people.
+                Cortex gives every AI agent in your organization a living,
+                traversable knowledge graph built from your own documents &mdash;
+                turning scattered institutional knowledge into a queryable asset.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Your AI agents know what the internet knows. They don&apos;t know
+                what your organization knows — your processes, your history, your
+                decisions, your people.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Cortex closes that gap. We ingest every document, email, wiki
-                page, and conversation your team produces, extract entities and
+                Cortex closes that gap. We ingest every document, wiki page, and
+                conversation your team produces, extract the entities and
                 relationships, and expose it all as a structured knowledge graph
-                that any agent can traverse in real time.
+                any agent can traverse in real time.
               </p>
             </motion.div>
             <motion.div variants={itemVariants}>
@@ -206,7 +188,7 @@ export function AboutContent() {
       <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
           <motion.div
-            className="grid lg:grid-cols-2 gap-16 items-start"
+            className="grid lg:grid-cols-[1.6fr_1fr] gap-16 items-start"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}

@@ -61,9 +61,9 @@ export function Flywheel() {
               The Flywheel
             </span>
             <h2 className="text-display-sm md:text-display text-foreground mb-6">
-              Knowledge that
+              Start to compound
               <br />
-              <span className="text-accent">compounds over time</span>
+              <span className="text-accent">your knowledge</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
               Your organizational knowledge accumulates value over time — entity

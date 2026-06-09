@@ -15,7 +15,7 @@ export function DogfoodingCallout() {
         >
           <span className="w-2 h-2 bg-accent rounded-full shrink-0 animate-pulse" />
           <p className="text-sm md:text-base font-semibold tracking-tight text-foreground text-center">
-            Every agent forgets. Cortex is how <span className="text-accent">your organization remembers</span>.
+            Agents tend to forget. Cortex is how your organization remembers.
           </p>
         </motion.div>
       </div>

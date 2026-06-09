@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { detailedFeatures } from "@/data/features";
@@ -59,9 +60,19 @@ export default function FeaturesPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="border-b border-border">
+      <section className="relative overflow-hidden border-b border-border">
+        <Image
+          src="/Background_07.jpeg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center -z-10 select-none pointer-events-none"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/85 to-background/40" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/60" />
         <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl">
+          <div className="max-w-[80%]">
             <motion.span
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
               initial={{ opacity: 0, y: 20 }}
@@ -79,7 +90,7 @@ export default function FeaturesPage() {
             >
               The infrastructure behind
               <br />
-              <span className="text-muted-foreground">agents that actually know</span>
+              <span className="text-accent">agents that actually know</span>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl text-muted-foreground max-w-xl"

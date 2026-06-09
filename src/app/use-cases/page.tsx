@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { personas, type Persona } from "@/data/use-cases";
@@ -11,7 +12,7 @@ const useCasesFaqs = [
   {
     question: "What types of teams use Cortex?",
     answer:
-      "Cortex is used by SRE teams for incident response memory, sales teams for battlecard management, support teams for documentation sync, engineering teams for multi-agent shared memory, legal teams for contract analysis, product teams for organizational learning, and platform teams for compliance automation.",
+      "Support teams keep their answers in sync with live docs, on-call engineers get instant access to past incidents and code, sales reps ramp up on the team’s best pitches, builders give every agent in their product shared memory, and product teams stop repeating past mistakes. If your team relies on knowledge that’s scattered across tools and people, Cortex gives your agents one place to find it.",
   },
   {
     question: "How do AI agents connect to Cortex?",
@@ -150,9 +151,19 @@ export default function UseCasesPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="border-b border-border">
+      <section className="relative overflow-hidden border-b border-border">
+        <Image
+          src="/Background_02.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center -z-10 select-none pointer-events-none"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/85 to-background/40" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/60" />
         <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <motion.span
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
               initial={{ opacity: 0, y: 20 }}
@@ -170,7 +181,7 @@ export default function UseCasesPage() {
             >
               Every organization has the same problem.
               <br />
-              <span className="text-muted-foreground">Nobody remembers.</span>
+              <span className="text-accent">Nobody remembers.</span>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl text-muted-foreground max-w-xl"

@@ -2,8 +2,7 @@ import {
   Youtube,
   Globe,
   MessageCircle,
-  BarChart3,
-  Code,
+  Github,
 } from "lucide-react";
 
 export interface App {
@@ -17,16 +16,6 @@ export interface App {
 }
 
 export const apps: App[] = [
-  {
-    id: "youtube-importer",
-    icon: Youtube,
-    name: "YouTube Channel Importer",
-    tagline: "Turn any channel into searchable knowledge",
-    description:
-      "Paste a YouTube channel URL and Cortex transcribes every video, converts them to structured markdown, and feeds them into your knowledge graph via API. Hours of video become queryable knowledge in minutes.",
-    category: "source",
-    badge: "Premium",
-  },
   {
     id: "web-crawler",
     icon: Globe,
@@ -48,23 +37,23 @@ export const apps: App[] = [
     badge: "Free",
   },
   {
-    id: "research-dashboard",
-    icon: BarChart3,
-    name: "Research Dashboard",
-    tagline: "Visualize your knowledge graph",
+    id: "github-connector",
+    icon: Github,
+    name: "GitHub Connector",
+    tagline: "Sync your repos into the knowledge graph",
     description:
-      "A visual interface for exploring entities, relationships, and clusters in your graph. Map connections, spot patterns, and navigate your knowledge spatially.",
-    category: "workflow",
+      "Connect GitHub, GitLab, or Gitea repositories as a living knowledge source. Cortex ingests your code, docs, and wikis and keeps the graph in sync as files change — and your research agent can act back on the repo by opening pull requests.",
+    category: "source",
     badge: "Free",
   },
   {
-    id: "api-playground",
-    icon: Code,
-    name: "API Playground",
-    tagline: "Test, prototype, and integrate faster",
+    id: "youtube-importer",
+    icon: Youtube,
+    name: "Youtube Importer",
+    tagline: "Turn any channel into searchable knowledge",
     description:
-      "Test queries, inspect results, and prototype integrations directly in your browser. Build confidence in your API calls before writing a single line of code.",
-    category: "workflow",
-    badge: "Free",
+      "Paste a YouTube channel URL and Cortex transcribes every video, converts them to structured markdown, and feeds them into your knowledge graph via API. Hours of video become queryable knowledge in minutes.",
+    category: "source",
+    badge: "Premium",
   },
 ];

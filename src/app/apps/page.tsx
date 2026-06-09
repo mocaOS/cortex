@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -12,12 +13,12 @@ const appsFaqs = [
   {
     question: "What are Cortex apps?",
     answer:
-      "Cortex apps extend the platform in two ways: Source apps ingest knowledge from external platforms like YouTube and the web into your knowledge graph. Workflow apps \u2014 like the Chat Interface and Research Dashboard \u2014 provide purpose-built interfaces for interacting with your knowledge.",
+      "Cortex apps extend the platform in two ways: Source apps ingest knowledge from external platforms like YouTube, the web, and your GitHub, GitLab, or Gitea repositories into your knowledge graph. Workflow apps \u2014 like the Chat Interface \u2014 provide purpose-built interfaces for interacting with your knowledge.",
   },
   {
     question: "Are apps free?",
     answer:
-      "Some apps are free with any Cortex plan, including the Web Crawler, Chat Interface, Research Dashboard, and API Playground. Premium apps like the YouTube Channel Importer require a one-time payment.",
+      "Some apps are free with any Cortex plan, including the Web Crawler, Chat Interface, and GitHub Connector. Premium apps like the Youtube Importer require a one-time payment.",
   },
   {
     question: "Can I build custom apps?",
@@ -58,9 +59,19 @@ export default function AppsPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="border-b border-border">
+      <section className="relative overflow-hidden border-b border-border">
+        <Image
+          src="/Background_04.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center -z-10 select-none pointer-events-none"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/85 to-background/40" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/60" />
         <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <motion.span
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
               initial={{ opacity: 0, y: 20 }}
@@ -78,7 +89,7 @@ export default function AppsPage() {
             >
               Apps that multiply
               <br />
-              <span className="text-muted-foreground">
+              <span className="text-accent">
                 your knowledge graph
               </span>
             </motion.h1>
