@@ -53,7 +53,7 @@ export const pricingTiers: PricingTier[] = [
       queries: "10K",
       collections: "10",
     },
-    cta: "Join Waitlist",
+    cta: "Register Now",
   },
   {
     name: "Enthusiast",
@@ -72,7 +72,7 @@ export const pricingTiers: PricingTier[] = [
       queries: "100K",
       collections: "100",
     },
-    cta: "Join Waitlist",
+    cta: "Register Now",
     highlighted: true,
     badge: "Most Popular",
   },
@@ -93,7 +93,7 @@ export const pricingTiers: PricingTier[] = [
       queries: "Unlimited",
       collections: "Unlimited",
     },
-    cta: "Join Waitlist",
+    cta: "Register Now",
   },
   {
     name: "Enterprise",

@@ -56,8 +56,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <ButtonLink href="#signup" variant="secondary" size="lg">
-              Start building free
+            <ButtonLink href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">
+              Register Now
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink

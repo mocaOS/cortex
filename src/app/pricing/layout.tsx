@@ -9,11 +9,11 @@ import { pricingTiers, pricingFaqs } from "@/data/pricing";
 export const metadata: Metadata = {
   title: "Pricing - Cortex",
   description:
-    "Simple, transparent pricing that scales with you. Start at $19/month for knowledge graph infrastructure with GraphRAG, hybrid search, and RAG Q&A.",
+    "Simple, transparent pricing that scales with you. Free forever for solo builders, paid plans as you ship — the memory layer for your AI agents, with GraphRAG, hybrid search, and cited Q&A.",
   openGraph: {
     title: "Pricing - Cortex",
     description:
-      "Simple, transparent pricing that scales with you. Start at $19/month.",
+      "Simple, transparent pricing that scales with you. Free to start — the memory layer for your AI agents.",
   },
 };
 
@@ -41,7 +41,7 @@ export default function PricingLayout({
       />
       <ProductJsonLd
         name="Cortex"
-        description="Knowledge graph platform that gives AI agents queryable access to your organization's institutional knowledge. Plans from Free to Enterprise."
+        description="The memory layer for AI agents — a shared knowledge graph your agents read, write, and reason over. Plans from Free to Enterprise."
         offers={productOffers}
       />
       <FAQJsonLd faqs={pricingFaqs} />

@@ -32,11 +32,11 @@ export const faqs = [
   {
     question: "What apps are available?",
     answer:
-      "Cortex offers a growing library of apps in two categories. Source apps ingest knowledge from platforms like YouTube, the web, and your GitHub repositories into your knowledge graph. Workflow apps — like the Chat Interface — provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with a one-time payment. New apps are added continuously.",
+      "Cortex offers a growing library of apps in two categories. Source apps ingest knowledge from platforms like YouTube, the web, and your GitHub repositories into your knowledge graph. Workflow apps — like the Chat Interface — provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with additional payment. New apps are added continuously.",
   },
   {
     question: "Can I request a custom app?",
     answer:
-      "Yes. If you need an app tailored to your organization — whether it's a proprietary data source integration, a custom dashboard, or a bespoke workflow — you can submit a request describing what you need. Our team will provide a quote, and once accepted, payment is handled seamlessly through the same Stripe pipeline used for premium apps. Enterprise clients can also include custom app development as part of their plan.",
+      "Yes. If you need an app tailored to your organization — whether it's a proprietary data source integration, a custom dashboard, or a bespoke workflow — you can submit a request describing what you need. Our team will provide a quote, and once accepted, payment is handled through the same flow used for premium apps. Enterprise clients can also include custom app development as part of their plan.",
   },
 ];

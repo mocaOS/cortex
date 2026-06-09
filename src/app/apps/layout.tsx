@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Apps - Cortex",
   description:
-    "Browse the Cortex app library. Source apps ingest knowledge from YouTube, the web, and more. Workflow apps unlock better UX and integrations. Free and premium.",
+    "Browse apps that feed your Cortex knowledge graph. Source apps ingest from YouTube, the web, and your GitHub repositories; workflow apps add better interfaces. Free and premium.",
   openGraph: {
     title: "Apps - Cortex",
     description:
-      "Browse apps that extend your knowledge graph. Ingest from more sources, unlock better workflows.",
+      "Apps that feed your knowledge graph — ingest from YouTube, the web, and GitHub, then put it to work across your agents.",
   },
 };
 

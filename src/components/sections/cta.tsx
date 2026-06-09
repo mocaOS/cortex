@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { WaitlistForm } from "@/components/forms/waitlist-form";
+import { ButtonLink } from "@/components/ui/button";
 
 export function CTA() {
   return (
-    <section id="waitlist" className="bg-foreground text-background">
+    <section id="register" className="bg-foreground text-background">
       <div className="section-container py-20 md:py-28 lg:py-40">
         <div className="max-w-3xl mx-auto text-center">
           {/* Headline */}
@@ -34,14 +35,23 @@ export function CTA() {
             You&apos;ll have AI that actually knows your business.
           </motion.p>
 
-          {/* Waitlist Form */}
+          {/* Register CTA */}
           <motion.div
+            className="flex flex-col sm:flex-row gap-4 justify-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <WaitlistForm variant="inverted" />
+            <ButtonLink
+              href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
+              variant="secondary"
+              size="lg"
+              className="border-background text-background hover:bg-background hover:text-foreground"
+            >
+              Register Now
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </ButtonLink>
           </motion.div>
 
           {/* Trust indicators */}
@@ -52,7 +62,7 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            No spam. Unsubscribe anytime. We respect your privacy.
+            Free forever for solo builders. No credit card required.
           </motion.p>
         </div>
       </div>

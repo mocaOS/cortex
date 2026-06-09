@@ -4,7 +4,7 @@ import { AboutContent } from "./about-content";
 export const metadata: Metadata = {
   title: "About - Cortex",
   description:
-    "Cortex gives every AI agent in your organization a living, traversable knowledge graph. Learn about our mission, values, and the MOCA ecosystem behind it.",
+    "Cortex is the memory layer for AI agents — a living, traversable knowledge graph of what your organization knows. Learn about our mission, values, and the MOCA ecosystem behind it.",
   openGraph: {
     title: "About - Cortex",
     description:

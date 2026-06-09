@@ -4,11 +4,11 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 export const metadata: Metadata = {
   title: "About - Cortex",
   description:
-    "Cortex is built by the Museum of Crypto Art — pioneering AI infrastructure for institutional memory. Learn our mission, team, and story.",
+    "Cortex is the memory layer for AI agents, built by the Museum of Crypto Art. Learn the mission behind giving every agent a shared knowledge graph of what your organization knows.",
   openGraph: {
     title: "About - Cortex",
     description:
-      "Built by the Museum of Crypto Art, Cortex is institutional memory infrastructure for AI agents.",
+      "Built by the Museum of Crypto Art. Cortex is the memory layer for AI agents — a shared knowledge graph of what your organization knows.",
   },
 };
 

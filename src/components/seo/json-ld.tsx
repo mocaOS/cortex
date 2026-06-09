@@ -4,7 +4,7 @@ const ORGANIZATION = {
   name: "Cortex",
   url: SITE_URL,
   description:
-    "Cortex is a knowledge graph platform that gives AI agents queryable access to your organization's institutional knowledge.",
+    "Cortex is the memory layer for AI agents — a shared knowledge graph that ingests your documents, channels, and repositories so any agent can read, write, and reason over what your organization knows.",
   sameAs: [
     "https://twitter.com/museumofcrypto",
     "https://github.com/mocaOS",

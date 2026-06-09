@@ -22,7 +22,12 @@ export function Navbar() {
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <nav className="section-container flex h-16 md:h-20 items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center" aria-label="Cortex home">
+        <Link
+          href="/"
+          className="flex items-center"
+          aria-label="Cortex home"
+          onClick={() => window.scrollTo({ top: 0, left: 0 })}
+        >
           <Image
             src="/cortex_banner_white.png"
             alt="Cortex"
@@ -50,8 +55,8 @@ export function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-4">
-          <ButtonLink href="#waitlist" variant="primary" size="sm">
-            Join Waitlist
+          <ButtonLink href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer" variant="primary" size="sm">
+            Register Now
           </ButtonLink>
         </div>
 
@@ -91,13 +96,13 @@ export function Navbar() {
           ))}
           <div className="pt-4 border-t border-border">
             <ButtonLink
-              href="#waitlist"
+              href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
               variant="secondary"
               size="default"
               className="w-full justify-center"
               onClick={() => setIsOpen(false)}
             >
-              Join Waitlist
+              Register Now
             </ButtonLink>
           </div>
         </div>

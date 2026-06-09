@@ -19,26 +19,27 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cortex.so"),
-  title: "Cortex - Institutional Memory for AI Agents",
+  title: "Cortex — The Memory Layer for AI Agents",
   description:
-    "Intelligence is everywhere. Memory is the moat. Cortex is the organizational memory layer that gives every AI agent genuine understanding of your business. Start free — no credit card required.",
+    "The memory layer your agents are missing. Cortex is a shared knowledge graph your AI agents read, write, and reason over to genuinely understand your product’s world. Works with any model and harness. Start free — no credit card.",
   keywords: [
+    "memory layer",
+    "AI agent memory",
     "knowledge graph",
-    "AI memory",
-    "RAG",
+    "agent memory",
+    "shared agent memory",
     "GraphRAG",
-    "intelligence ecosystem",
-    "AI apps",
-    "knowledge ecosystem",
-    "knowledge base",
+    "RAG",
+    "knowledge graph for AI",
     "AI agents",
-    "long-term memory",
+    "agent knowledge base",
+    "LLM memory",
   ],
   authors: [{ name: "Cortex" }],
   openGraph: {
-    title: "Cortex - Institutional Memory for AI Agents",
+    title: "Cortex — The Memory Layer for AI Agents",
     description:
-      "Your competitors are building AI tools. You\u2019re building an AI that actually knows your business. Cortex is organizational memory for AI agents.",
+      "The memory layer your agents are missing. Cortex is a shared knowledge graph your agents read, write, and reason over \u2014 across any model and harness. Free to start.",
     type: "website",
     locale: "en_US",
     images: [
@@ -52,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cortex - Institutional Memory for AI Agents",
+    title: "Cortex — The Memory Layer for AI Agents",
     description:
-      "Your competitors are building AI tools. You\u2019re building an AI that actually knows your business. Cortex is organizational memory for AI agents.",
+      "The memory layer your agents are missing. Cortex is a shared knowledge graph your agents read, write, and reason over \u2014 across any model and harness. Free to start.",
     images: ["/og-image.png"],
   },
 };

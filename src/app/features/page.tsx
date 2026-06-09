@@ -216,16 +216,16 @@ export default function FeaturesPage() {
       {/* CTA */}
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
-          <h2 className="text-display-sm text-background mb-6">
+          <h2 className="text-display-sm text-background mb-6 max-w-2xl mx-auto">
             Give your agents real memory
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            See Cortex in action with our live demo, or join the waitlist for
+            See Cortex in action with our live demo, or register now for
             early access to the private beta.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
-              href="https://library.moca.qwellco.de/"
+              href="https://museumofcryptoart.com/library"
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"
@@ -236,12 +236,12 @@ export default function FeaturesPage() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink
-              href="/#waitlist"
+              href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
               variant="ghost"
               size="lg"
               className="text-background/70 hover:text-background"
             >
-              Join Waitlist
+              Register Now
             </ButtonLink>
           </div>
         </div>

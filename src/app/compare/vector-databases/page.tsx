@@ -407,16 +407,16 @@ export default function CompareVectorDatabasesPage() {
       {/* CTA */}
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
-          <h2 className="text-display-sm text-background mb-6">
+          <h2 className="text-display-sm text-background mb-6 max-w-2xl mx-auto">
             More than similarity search
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
             Give your AI agents knowledge that understands relationships, not
-            just resemblance. Try the live demo or join the waitlist.
+            just resemblance. Try the live demo or register now.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
-              href="https://library.moca.qwellco.de/"
+              href="https://museumofcryptoart.com/library"
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"
@@ -427,12 +427,12 @@ export default function CompareVectorDatabasesPage() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink
-              href="/#waitlist"
+              href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
               variant="ghost"
               size="lg"
               className="text-background/70 hover:text-background"
             >
-              Join Waitlist
+              Register Now
             </ButtonLink>
           </div>
         </div>

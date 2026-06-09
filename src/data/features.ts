@@ -103,13 +103,13 @@ export const detailedFeatures = [
     capabilities: [
       "Source apps for YouTube, web crawling, and more",
       "Workflow apps for dashboards, exports, and integrations",
-      "One-time payment to unlock premium apps via Stripe",
+      "Unlock premium apps with an additional payment",
       "Request custom apps built for your team",
       "New apps added continuously",
     ],
     metrics: [
       { label: "Free apps", value: "Included" },
-      { label: "Premium apps", value: "One-time" },
+      { label: "Premium apps", value: "Optional" },
       { label: "Custom apps", value: "On request" },
     ],
   },

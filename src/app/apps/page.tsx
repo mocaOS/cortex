@@ -18,7 +18,7 @@ const appsFaqs = [
   {
     question: "Are apps free?",
     answer:
-      "Some apps are free with any Cortex plan, including the Web Crawler, Chat Interface, and GitHub Connector. Premium apps like the Youtube Importer require a one-time payment.",
+      "Some apps are free with any Cortex plan, including the Web Crawler, Chat Interface, and GitHub Connector. Premium apps like the Youtube Importer require additional payment.",
   },
   {
     question: "Can I build custom apps?",
@@ -287,25 +287,25 @@ export default function AppsPage() {
       {/* Bottom CTA */}
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
-          <h2 className="text-display-sm text-background mb-6">
+          <h2 className="text-display-sm text-background mb-6 max-w-2xl mx-auto">
             Ready to extend your knowledge graph?
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Join the waitlist to get early access to the full app library and
+            Register now to get early access to the full app library and
             start building your intelligence ecosystem.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
-              href="/#waitlist"
+              href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
               variant="secondary"
               size="lg"
               className="border-background text-background hover:bg-background hover:text-foreground"
             >
-              Join Waitlist
+              Register Now
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink
-              href="https://library.moca.qwellco.de/"
+              href="https://museumofcryptoart.com/library"
               target="_blank"
               rel="noopener noreferrer"
               variant="ghost"

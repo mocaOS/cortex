@@ -4,7 +4,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 export const metadata: Metadata = {
   title: "Features - Cortex",
   description:
-    "Cortex gives AI agents institutional memory: knowledge graphs, hybrid search, natural-language Q&A, enterprise security, collections, an app ecosystem, and 60+ API endpoints.",
+    "The memory layer for AI agents: a shared knowledge graph, hybrid search, natural-language Q&A with citations, a bi-directional skill system, an app ecosystem, and 60+ API endpoints.",
   openGraph: {
     title: "Features - Cortex",
     description:
