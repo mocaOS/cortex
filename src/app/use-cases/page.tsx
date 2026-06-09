@@ -16,7 +16,7 @@ const useCasesFaqs = [
   {
     question: "How do AI agents connect to Cortex?",
     answer:
-      "Agents connect via Cortex\u2019s 60+ REST API endpoints or through the MCP (Model Context Protocol) server. Any framework \u2014 LangChain, CrewAI, AutoGen, custom builds \u2014 can query the knowledge graph, search documents, and retrieve cited answers programmatically.",
+      "Agents connect via Cortex\u2019s 60+ REST API endpoints or by dropping the Cortex skill file into your agent. Any framework \u2014 LangChain, CrewAI, AutoGen, custom builds \u2014 can query the knowledge graph, search documents, and retrieve cited answers programmatically.",
   },
   {
     question: "Can multiple agents share the same knowledge base?",

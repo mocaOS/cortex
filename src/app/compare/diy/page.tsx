@@ -80,9 +80,9 @@ const comparisonRows = [
     cortex: "Granular API keys and scoped collections",
   },
   {
-    label: "MCP Support",
-    diy: "Build custom MCP server implementation",
-    cortex: "Ready-made MCP server for AI agents",
+    label: "Agent Integration",
+    diy: "Build custom integration for every agent framework",
+    cortex: "Drop-in skill file works with any agent",
   },
   {
     label: "Total Cost of Ownership",
@@ -353,8 +353,8 @@ export default function CompareDiyPage() {
                   desc: "Every search result and Q&A response includes source citations. Your agents can always show where their answers come from.",
                 },
                 {
-                  title: "MCP Server",
-                  desc: "Ready-made Model Context Protocol server for direct AI agent integration. No custom adapter code needed.",
+                  title: "Drop-in Agent Skill",
+                  desc: "A portable, plain-text skill file gives any agent direct access to your knowledge graph. No custom adapter code needed.",
                 },
                 {
                   title: "Collections & API Keys",

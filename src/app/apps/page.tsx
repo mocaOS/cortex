@@ -27,7 +27,7 @@ const appsFaqs = [
   {
     question: "What is the Skills Hub?",
     answer:
-      "The Skills Hub at cortexskills.org is a registry of agent skills powered by Cortex. It enables AI agents to discover and use organizational capabilities through the MCP (Model Context Protocol) standard, extending Cortex beyond document retrieval into actionable agent workflows.",
+      "The Skills Hub at cortexskills.org is a registry of agent skills powered by Cortex. It enables AI agents to discover and use organizational capabilities through the open skill standard, extending Cortex beyond document retrieval into actionable agent workflows.",
   },
 ];
 

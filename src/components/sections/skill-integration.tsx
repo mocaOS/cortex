@@ -2,57 +2,18 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { BookOpen, Puzzle, Zap } from "lucide-react";
+import { ArrowLeftRight, Download, Upload } from "lucide-react";
 
 const harnesses = [
+  { name: "Claude Code", status: "supported" },
+  { name: "Cursor", status: "supported" },
   { name: "OpenClaw", status: "supported" },
   { name: "Hermes Agent", status: "supported" },
-  { name: "Claude Code", status: "supported" },
-  { name: "Your harness", status: "open" },
+  { name: "Your agent", status: "open" },
 ];
 
-const benefits = [
-  {
-    icon: Puzzle,
-    title: "One file, any harness",
-    description:
-      "Drop the Cortex skill into any compatible AI harness. Your agent instantly understands how to query your knowledge graph — no bespoke integration required.",
-  },
-  {
-    icon: BookOpen,
-    title: "Teach, don't rebuild",
-    description:
-      "Skills are living instructions. As Cortex evolves, the skill evolves. Your agents always know the latest API surface, retrieval patterns, and query capabilities.",
-  },
-  {
-    icon: Zap,
-    title: "Zero-config activation",
-    description:
-      "No SDKs to install. No adapters to wire up. A skill file is plain text — readable, auditable, and forkable. Copy it in, and your agent gains organizational memory.",
-  },
-];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 },
-  },
-};
-
-const skillSnippet = `---
+// Direction 1 — drop the Cortex skill into any agent
+const outboundSnippet = `---
 name: cortex
 description: >
   Query your organization's knowledge graph.
@@ -70,13 +31,81 @@ channels, and team activity.
 
 - Any question about internal policy or process
 - Context about past decisions or projects
-- Entity lookups: people, teams, products, clients
-- Cross-document synthesis and relationship queries
+- Entity lookups: people, teams, products, clients`;
 
-## Query
+// Direction 2 — install a skill into Cortex to teach it new capabilities
+const inboundSnippet = `---
+name: legal-review
+description: >
+  Review documents for compliance risks,
+  flag regulatory concerns, and suggest
+  remediation steps.
+---
 
-POST /api/v1/query
-{ "q": "your natural-language question" }`;
+# Legal Review Skill
+
+## When to use this skill
+- Contract review and risk assessment
+- Regulatory compliance checks
+- Policy document auditing
+
+## Capabilities
+- Flag non-standard clauses
+- Check against regulatory frameworks`;
+
+function SkillFile({ path, snippet }: { path: string; snippet: string }) {
+  return (
+    <div className="border border-border bg-muted h-full">
+      {/* File header bar */}
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-background">
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-border" />
+          <div className="w-2.5 h-2.5 rounded-full bg-border" />
+          <div className="w-2.5 h-2.5 rounded-full bg-border" />
+        </div>
+        <span className="text-xs font-mono text-muted-foreground">{path}</span>
+      </div>
+
+      {/* Code content */}
+      <pre className="p-5 text-xs font-mono text-muted-foreground leading-relaxed overflow-x-auto whitespace-pre-wrap">
+        {snippet.split("\n").map((line, i) => {
+          const isHeading = line.startsWith("#");
+          return (
+            <span key={i}>
+              {isHeading ? (
+                <span className="text-foreground font-semibold">{line}</span>
+              ) : line.startsWith("---") ? (
+                <span className="text-accent/60">{line}</span>
+              ) : line.match(/^(name|description):/) ? (
+                <span>
+                  <span className="text-accent">{line.split(":")[0]}</span>
+                  <span>:{line.split(":").slice(1).join(":")}</span>
+                </span>
+              ) : line.startsWith("-") ? (
+                <span>
+                  <span className="text-accent/70">-</span>
+                  {line.slice(1)}
+                </span>
+              ) : (
+                <span>{line}</span>
+              )}
+              {"\n"}
+            </span>
+          );
+        })}
+      </pre>
+    </div>
+  );
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 },
+  },
+};
 
 export function SkillIntegration() {
   return (
@@ -86,58 +115,50 @@ export function SkillIntegration() {
         <div className="max-w-4xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
-            Skill Integration
+            Skill System
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Teach your harness
+            Skills flow
             <br />
-            <span className="text-muted-foreground">about your organization</span>
+            <span className="text-accent">both ways</span>
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Cortex ships as a skill — a plain-text instruction file your AI
-            harness can load. Drop it into OpenClaw, Hermes Agent, Claude Code,
-            or any harness that speaks the skill protocol, and your agent gains
-            immediate access to your organization&apos;s knowledge graph.
+            Cortex is built on the open{" "}
+            <span className="text-accent font-medium">skill</span> standard &mdash; plain-text
+            instruction files, no glue code, no runtime dependency. That makes the system{" "}
+            <span className="text-accent font-medium">bi-directional</span>: pull other skills{" "}
+            <em>into</em> Cortex to extend what it can do, or drop your Cortex skill{" "}
+            <em>into</em> any other agent so it gains your organization&apos;s memory.
           </p>
         </div>
 
-        {/* Two-column: benefits + code preview */}
+        {/* Two directions */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-16">
-          {/* Left: Benefits */}
+          {/* Direction 1 — Cortex out to any agent */}
           <motion.div
-            className="flex flex-col gap-8"
-            variants={containerVariants}
+            className="flex flex-col gap-6"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
+            variants={itemVariants}
           >
-            {benefits.map((benefit) => (
-              <motion.div
-                key={benefit.title}
-                className="flex gap-6"
-                variants={itemVariants}
-              >
-                <div className="shrink-0 mt-1">
-                  <benefit.icon
-                    className="h-5 w-5 text-accent"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold tracking-tight text-foreground mb-2">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+            <div className="flex items-center gap-3">
+              <Upload className="h-5 w-5 text-accent" strokeWidth={1.5} />
+              <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                Take Cortex into any agent
+              </h3>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Drop the Cortex skill file into any compatible agent and it instantly knows how
+              to query your knowledge graph &mdash; no bespoke integration, no runtime
+              dependency. Copy it in, and your agent gains organizational memory.
+            </p>
+            <SkillFile path="cortex/SKILL.md" snippet={outboundSnippet} />
 
             {/* Supported harnesses */}
-            <motion.div variants={itemVariants} className="mt-2">
+            <div className="mt-2">
               <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-                Compatible harnesses
+                Works with
               </p>
               <div className="flex flex-wrap gap-2">
                 {harnesses.map((h) => (
@@ -153,66 +174,38 @@ export function SkillIntegration() {
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
-          {/* Right: Skill file preview */}
+          {/* Direction 2 — skills into Cortex */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            className="flex flex-col gap-6"
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            variants={itemVariants}
           >
-            <div className="border border-border bg-muted h-full">
-              {/* File header bar */}
-              <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-background">
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-border" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-border" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-border" />
-                </div>
-                <span className="text-xs font-mono text-muted-foreground">
-                  cortex/SKILL.md
-                </span>
-              </div>
-
-              {/* Code content */}
-              <pre className="p-5 text-xs font-mono text-muted-foreground leading-relaxed overflow-x-auto whitespace-pre-wrap">
-                {skillSnippet.split("\n").map((line, i) => {
-                  const isFrontmatter = i >= 0 && i <= 7;
-                  const isHeading = line.startsWith("#");
-                  const isKey =
-                    !isFrontmatter && line.match(/^[A-Z][a-z].*:$/);
-                  return (
-                    <span key={i}>
-                      {isHeading ? (
-                        <span className="text-foreground font-semibold">
-                          {line}
-                        </span>
-                      ) : line.startsWith("---") ? (
-                        <span className="text-accent/60">{line}</span>
-                      ) : line.match(/^(name|description|>):?/) ||
-                        line.match(/^(name|description):/) ? (
-                        <span>
-                          <span className="text-accent">{line.split(":")[0]}</span>
-                          <span>:{line.split(":").slice(1).join(":")}</span>
-                        </span>
-                      ) : line.startsWith("POST") ? (
-                        <span className="text-accent">{line}</span>
-                      ) : line.startsWith("-") ? (
-                        <span>
-                          <span className="text-accent/70">-</span>
-                          {line.slice(1)}
-                        </span>
-                      ) : (
-                        <span>{line}</span>
-                      )}
-                      {"\n"}
-                    </span>
-                  );
-                })}
-              </pre>
+            <div className="flex items-center gap-3">
+              <Download className="h-5 w-5 text-accent" strokeWidth={1.5} />
+              <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                Bring any skill into Cortex
+              </h3>
             </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Each skill teaches Cortex a new capability &mdash; legal review, compliance
+              checks, data analysis. Install from{" "}
+              <a
+                href="https://skills.sh"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-semibold"
+              >
+                skills.sh
+              </a>{" "}
+              &mdash; the open registry with thousands of community-built skills &mdash; or
+              author your own in minutes. Skills load on demand, so there&apos;s no bloat.
+            </p>
+            <SkillFile path="skills/legal-review/SKILL.md" snippet={inboundSnippet} />
           </motion.div>
         </div>
 
@@ -224,14 +217,17 @@ export function SkillIntegration() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <p className="text-foreground text-sm leading-relaxed">
-            <span className="text-accent font-semibold">
-              The skill protocol is open.
-            </span>{" "}
-            Any harness that can load a markdown skill file gains access to
-            Cortex. If your preferred harness isn&apos;t listed, copy the skill
-            file in — it&apos;ll work. The format is intentionally portable:
-            plain text, no runtime dependency, no SDK.
+          <p className="text-foreground text-sm leading-relaxed flex items-start gap-3">
+            <ArrowLeftRight
+              className="h-5 w-5 text-accent shrink-0 mt-0.5"
+              strokeWidth={1.5}
+            />
+            <span>
+              <span className="text-accent font-semibold">One open format, both directions.</span>{" "}
+              Skills are portable, version-controlled, and auditable &mdash; plain text with no
+              runtime dependency. Extend Cortex with the wider skill ecosystem, and extend any
+              agent with Cortex. Zero lock-in, either way.
+            </span>
           </p>
         </motion.div>
       </div>

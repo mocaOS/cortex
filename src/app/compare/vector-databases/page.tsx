@@ -321,7 +321,7 @@ export default function CompareVectorDatabasesPage() {
                 },
                 {
                   title: "API-First Platform",
-                  desc: "60+ REST API endpoints covering documents, entities, search, Q&A, collections, and administration. MCP server for direct agent integration.",
+                  desc: "60+ REST API endpoints covering documents, entities, search, Q&A, collections, and administration. A drop-in skill file connects any agent directly.",
                 },
               ].map((item) => (
                 <motion.div

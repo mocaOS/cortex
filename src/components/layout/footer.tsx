@@ -11,10 +11,10 @@ const footerLinks = {
     { href: "/apps", label: "Apps" },
     { href: "/pricing", label: "Pricing" },
     { href: "/features", label: "Features" },
-    { href: "https://docs-library.moca.qwellco.de/", label: "Documentation", external: true },
+    { href: "http://docs.cortex.eco", label: "Documentation", external: true },
   ],
   resources: [
-    { href: "https://docs-library.moca.qwellco.de/", label: "Documentation", external: true },
+    { href: "http://docs.cortex.eco", label: "Documentation", external: true },
     { href: "/compare/rag", label: "Cortex vs RAG" },
     { href: "/compare/vector-databases", label: "Cortex vs Vector DBs" },
     { href: "/compare/diy", label: "Cortex vs DIY" },

@@ -12,7 +12,7 @@ const navLinks = [
   { href: "/apps", label: "Apps" },
   { href: "/pricing", label: "Pricing" },
   { href: "/features", label: "Features" },
-  { href: "https://docs-library.moca.qwellco.de/", label: "Docs", external: true },
+  { href: "http://docs.cortex.eco", label: "Docs", external: true },
 ];
 
 export function Navbar() {

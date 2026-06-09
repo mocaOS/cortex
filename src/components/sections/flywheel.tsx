@@ -63,12 +63,13 @@ export function Flywheel() {
             <h2 className="text-display-sm md:text-display text-foreground mb-6">
               Knowledge that
               <br />
-              <span className="text-muted-foreground">compounds over time</span>
+              <span className="text-accent">compounds over time</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
               Your organizational knowledge accumulates value over time — entity
               relationships, community clusters, cross-document connections. The
-              longer you use Cortex, the more your knowledge graph reflects your
+              longer you use Cortex, the more your{" "}
+              <span className="text-accent font-medium">knowledge graph</span> reflects your
               specific organizational reality.
             </p>
             <div className="p-6 border border-accent/30 bg-accent/5">

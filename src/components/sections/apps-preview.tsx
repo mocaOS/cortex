@@ -37,12 +37,12 @@ export function AppsPreview() {
         <div className="max-w-3xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
-            App Library
+            Knowledge Graph
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
             Every app deepens
             <br />
-            <span className="text-muted-foreground">
+            <span className="text-accent">
               the knowledge graph
             </span>
           </h2>
