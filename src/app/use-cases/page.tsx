@@ -61,7 +61,10 @@ function PersonaSection({
   const isAlt = index % 2 === 1;
 
   return (
-    <section id={persona.id} className={isAlt ? "bg-muted" : ""}>
+    <section
+      id={persona.id}
+      className={`scroll-mt-12 md:scroll-mt-16 ${isAlt ? "bg-muted" : ""}`}
+    >
       <div className="section-container py-20 md:py-28">
         <motion.div
           initial="hidden"

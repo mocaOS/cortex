@@ -54,18 +54,18 @@ export const personas: Persona[] = [
     capabilities: ["Learns from call notes", "Competitive answers", "Faster ramp-up"],
   },
   {
-    id: "dev",
-    name: "Dev",
+    id: "sam",
+    name: "Sam",
     role: "Founder & Builder",
     company: "AI product, small team",
     icon: Network,
     story: {
       moment:
-        "Dev’s product runs five AI agents. One spends 40 minutes researching competitor pricing — then the next agent runs the exact same research, because it has no idea the first one already did it. Everything is slow and expensive.",
+        "Sam’s product runs five AI agents. One spends 40 minutes researching competitor pricing — then the next agent runs the exact same research, because it has no idea the first one already did it. Everything is slow and expensive.",
       frustration:
-        "Each agent works alone with no shared memory. Dev tried gluing together caches and a vector database, but the agents still can’t see what the others already figured out.",
+        "Each agent works alone with no shared memory. Sam tried gluing together caches and a vector database, but the agents still can’t see what the others already figured out.",
       withCortex:
-        "Dev points all five agents at one shared Cortex graph. The first agent writes what it finds; the rest read it before doing any work. No duplicated effort, and Dev can trace which agent contributed which fact. Costs drop, answers come back instantly.",
+        "Sam points all five agents at one shared Cortex graph. The first agent writes what it finds; the rest read it before doing any work. No duplicated effort, and she can trace which agent contributed which fact. Costs drop, answers come back instantly.",
     },
     capabilities: ["Shared memory for every agent", "No duplicated work", "See who found what"],
   },
@@ -77,9 +77,9 @@ export const personas: Persona[] = [
     icon: BookOpen,
     story: {
       moment:
-        "In a planning meeting, the team proposes a new pricing experiment. Alex half-remembers trying something like it last year — but can’t recall what happened, and everyone who ran it has moved on. They greenlight it anyway.",
+        "In a planning meeting, the team proposes a new pricing experiment. Alex half-remembers trying something like it last year — but can’t recall what happened, and everyone who ran it has moved on. He greenlights it anyway.",
       frustration:
-        "Two sprints later they realize they repeated a mistake the company already made. The results were sitting in an old doc nobody thought to check.",
+        "Two sprints later he realizes they repeated a mistake the company already made. The results were sitting in an old doc nobody thought to check.",
       withCortex:
         "Alex asks, “What happened last time we tested this pricing?” and gets the old experiment back — what was tried, the numbers, and the recommendation to do it differently. The team skips the dead end and starts from what already worked.",
     },
