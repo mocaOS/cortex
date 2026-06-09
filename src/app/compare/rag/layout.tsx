@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   description:
     "Compare Cortex's knowledge graph approach to traditional RAG pipelines. Learn why graph-based retrieval with entity relationships outperforms vector-only search for AI agent memory.",
   openGraph: {
+    images: ["/social-prev.jpg"],
     title: "Cortex vs RAG: Knowledge Graph vs Retrieval-Augmented Generation",
     description:
       "Compare Cortex's knowledge graph approach to traditional RAG pipelines. Learn why graph-based retrieval with entity relationships outperforms vector-only search for AI agent memory.",
@@ -49,9 +50,9 @@ export default function CompareRagLayout({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://cortex.so" },
-          { name: "Compare", url: "https://cortex.so/compare/rag" },
-          { name: "Cortex vs RAG", url: "https://cortex.so/compare/rag" },
+          { name: "Home", url: "https://cortex.eco" },
+          { name: "Compare", url: "https://cortex.eco/compare/rag" },
+          { name: "Cortex vs RAG", url: "https://cortex.eco/compare/rag" },
         ]}
       />
       <FAQJsonLd faqs={faqs} />

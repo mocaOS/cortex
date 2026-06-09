@@ -15,7 +15,7 @@ npm start        # Run production build
 npm run lint     # ESLint (eslint-config-next, core-web-vitals + typescript)
 ```
 
-Production URL is `https://cortex.so` — it's hard-coded in `src/app/sitemap.ts` and `src/components/seo/json-ld.tsx`. Update both if the canonical domain changes.
+Production URL is `https://cortex.eco` — it's hard-coded in `src/app/sitemap.ts` and `src/components/seo/json-ld.tsx`. Update both if the canonical domain changes.
 
 ## Stack
 

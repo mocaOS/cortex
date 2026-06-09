@@ -1,4 +1,4 @@
-const SITE_URL = "https://cortex.so";
+const SITE_URL = "https://cortex.eco";
 
 const ORGANIZATION = {
   name: "Cortex",

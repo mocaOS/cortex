@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   description:
     "Compare Cortex's knowledge graph platform to vector databases like Pinecone and Weaviate. Understand why AI agents need more than similarity search for organizational memory.",
   openGraph: {
+    images: ["/social-prev.jpg"],
     title:
       "Cortex vs Vector Databases: Knowledge Graph vs Pinecone, Weaviate, Qdrant",
     description:
@@ -51,11 +52,11 @@ export default function CompareVectorLayout({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://cortex.so" },
-          { name: "Compare", url: "https://cortex.so/compare/rag" },
+          { name: "Home", url: "https://cortex.eco" },
+          { name: "Compare", url: "https://cortex.eco/compare/rag" },
           {
             name: "Cortex vs Vector Databases",
-            url: "https://cortex.so/compare/vector-databases",
+            url: "https://cortex.eco/compare/vector-databases",
           },
         ]}
       />

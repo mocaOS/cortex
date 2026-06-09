@@ -25,6 +25,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/api/",
       },
     ],
-    sitemap: "https://cortex.so/sitemap.xml",
+    sitemap: "https://cortex.eco/sitemap.xml",
   };
 }

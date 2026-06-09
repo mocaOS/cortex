@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   description:
     "Should you build your own AI agent memory infrastructure or use Cortex? Compare the cost, complexity, and timeline of DIY knowledge graph systems vs a managed platform.",
   openGraph: {
+    images: ["/social-prev.jpg"],
     title: "Cortex vs Building In-House: Buy vs Build for AI Agent Memory",
     description:
       "Should you build your own AI agent memory infrastructure or use Cortex? Compare the cost, complexity, and timeline of DIY knowledge graph systems vs a managed platform.",
@@ -49,11 +50,11 @@ export default function CompareDiyLayout({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://cortex.so" },
-          { name: "Compare", url: "https://cortex.so/compare/rag" },
+          { name: "Home", url: "https://cortex.eco" },
+          { name: "Compare", url: "https://cortex.eco/compare/rag" },
           {
             name: "Cortex vs Building In-House",
-            url: "https://cortex.so/compare/diy",
+            url: "https://cortex.eco/compare/diy",
           },
         ]}
       />

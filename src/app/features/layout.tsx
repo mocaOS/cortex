@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "The memory layer for AI agents: a shared knowledge graph, hybrid search, natural-language Q&A with citations, a bi-directional skill system, an app ecosystem, and 60+ API endpoints.",
   openGraph: {
+    images: ["/social-prev.jpg"],
     title: "Features - Cortex",
     description:
       "The infrastructure behind agents that actually know. Knowledge graphs, hybrid search, and a growing app ecosystem.",
@@ -21,8 +22,8 @@ export default function FeaturesLayout({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://cortex.so" },
-          { name: "Features", url: "https://cortex.so/features" },
+          { name: "Home", url: "https://cortex.eco" },
+          { name: "Features", url: "https://cortex.eco/features" },
         ]}
       />
       {children}

@@ -38,24 +38,24 @@ const contactOptions = [
     title: "Enterprise & Sales",
     description:
       "Looking to deploy Cortex across your organization? Talk to us about enterprise plans, custom onboarding, and SLAs.",
-    cta: "sales@cortex.so",
-    href: "mailto:sales@cortex.so",
+    cta: "hey@cortex.eco",
+    href: "mailto:hey@cortex.eco",
   },
   {
     icon: MessageSquare,
     title: "Product & Support",
     description:
       "Questions about features, integrations, or how Cortex fits your stack? Our team is here to help.",
-    cta: "support@cortex.so",
-    href: "mailto:support@cortex.so",
+    cta: "hey@cortex.eco",
+    href: "mailto:hey@cortex.eco",
   },
   {
     icon: Mail,
     title: "Partnerships",
     description:
       "Building on top of Cortex, integrating with our API, or exploring ecosystem collaboration? Let's talk.",
-    cta: "partners@cortex.so",
-    href: "mailto:partners@cortex.so",
+    cta: "hey@cortex.eco",
+    href: "mailto:hey@cortex.eco",
   },
 ];
 

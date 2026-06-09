@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description:
     "Simple, transparent pricing that scales with you. Free forever for solo builders, paid plans as you ship — the memory layer for your AI agents, with GraphRAG, hybrid search, and cited Q&A.",
   openGraph: {
+    images: ["/social-prev.jpg"],
     title: "Pricing - Cortex",
     description:
       "Simple, transparent pricing that scales with you. Free to start — the memory layer for your AI agents.",
@@ -35,8 +36,8 @@ export default function PricingLayout({
     <>
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://cortex.so" },
-          { name: "Pricing", url: "https://cortex.so/pricing" },
+          { name: "Home", url: "https://cortex.eco" },
+          { name: "Pricing", url: "https://cortex.eco/pricing" },
         ]}
       />
       <ProductJsonLd

@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cortex.so"),
+  metadataBase: new URL("https://cortex.eco"),
   title: "Cortex — The Memory Layer for AI Agents",
   description:
     "The memory layer your agents are missing. Cortex is a shared knowledge graph your AI agents read, write, and reason over to genuinely understand your product’s world. Works with any model and harness. Start free — no credit card.",
@@ -44,19 +44,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Cortex",
+        url: "/social-prev.jpg",
+        width: 512,
+        height: 512,
+        type: "image/jpeg",
+        alt: "Cortex — The Memory Layer for AI Agents",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Cortex — The Memory Layer for AI Agents",
     description:
       "The memory layer your agents are missing. Cortex is a shared knowledge graph your agents read, write, and reason over \u2014 across any model and harness. Free to start.",
-    images: ["/og-image.png"],
+    images: ["/social-prev.jpg"],
   },
 };
 

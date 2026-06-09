@@ -23,7 +23,7 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 - Platform engineering compliance
 
 ## Links
-- Website: https://cortex.so
+- Website: https://cortex.eco
 - Documentation: http://docs.cortex.eco
 - Skills Hub: https://cortexskills.org
 - GitHub: https://github.com/mocaOS
