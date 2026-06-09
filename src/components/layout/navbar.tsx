@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button";
@@ -12,10 +13,15 @@ const navLinks = [
   { href: "/apps", label: "Apps" },
   { href: "/pricing", label: "Pricing" },
   { href: "/features", label: "Features" },
+  { href: "/about", label: "About" },
 ];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
@@ -23,7 +29,7 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center"
+          className="flex items-center outline-none focus:outline-none focus-visible:outline-none"
           aria-label="Cortex home"
           onClick={() => window.scrollTo({ top: 0, left: 0 })}
         >
@@ -43,7 +49,12 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150 ghost-underline"
+              className={cn(
+                "text-sm transition-colors duration-150 ghost-underline outline-none focus:outline-none focus-visible:outline-none",
+                isActive(link.href)
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
             >
               {link.label}
             </Link>
@@ -56,7 +67,7 @@ export function Navbar() {
             href="http://docs.cortex.eco"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150 ghost-underline"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150 ghost-underline outline-none focus:outline-none focus-visible:outline-none"
           >
             Docs
           </Link>
@@ -64,7 +75,7 @@ export function Navbar() {
             href="https://app.cortex.eco"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium text-accent transition-colors duration-150 ghost-underline ghost-underline-accent"
+            className="text-sm font-medium text-accent transition-colors duration-150 ghost-underline ghost-underline-accent outline-none focus:outline-none focus-visible:outline-none"
           >
             Register Now
           </Link>
@@ -72,7 +83,7 @@ export function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden p-2 text-foreground"
+          className="md:hidden p-2 text-foreground outline-none focus:outline-none focus-visible:outline-none"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
         >
@@ -96,7 +107,12 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-base text-muted-foreground hover:text-foreground transition-colors py-2"
+              className={cn(
+                "text-base transition-colors py-2 outline-none focus:outline-none focus-visible:outline-none",
+                isActive(link.href)
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
               onClick={() => setIsOpen(false)}
             >
               {link.label}
@@ -106,7 +122,7 @@ export function Navbar() {
             href="http://docs.cortex.eco"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-base text-muted-foreground hover:text-foreground transition-colors py-2"
+            className="text-base text-muted-foreground hover:text-foreground transition-colors py-2 outline-none focus:outline-none focus-visible:outline-none"
             onClick={() => setIsOpen(false)}
           >
             Docs

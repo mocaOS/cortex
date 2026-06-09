@@ -62,7 +62,7 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            Free forever for solo builders. No credit card required.
+            Free for solo builders. No credit card required.
           </motion.p>
         </div>
       </div>

@@ -21,7 +21,7 @@ export function PricingForShipping() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <span className="text-accent font-semibold">Free forever</span> for solo
+            <span className="text-accent font-semibold">Free</span> for solo
             builders. Pro at $49 when you ship to users. Business when your users want SSO.
           </motion.p>
           <motion.div
