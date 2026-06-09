@@ -9,7 +9,7 @@ import { pricingTiers, pricingFaqs } from "@/data/pricing";
 export const metadata: Metadata = {
   title: "Pricing - Cortex",
   description:
-    "Simple, transparent pricing that scales with you. Free for solo builders, paid plans as you ship — the memory layer for your AI agents, with GraphRAG, hybrid search, and cited Q&A.",
+    "Simple, transparent pricing that scales with you. Start for free, then Individual at $19/month, Enthusiast at $79/month, and Business at $249/month — the memory layer for your AI agents, with GraphRAG, hybrid search, and cited Q&A.",
   openGraph: {
     images: ["/social-prev.jpg"],
     title: "Pricing - Cortex",

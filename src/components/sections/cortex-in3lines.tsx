@@ -21,8 +21,10 @@ export function PricingForShipping() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <span className="text-accent font-semibold">Free</span> for solo
-            builders. Pro at $49 when you ship to users. Business when your users want SSO.
+            <span className="text-accent font-semibold">Start for Free</span> and
+            explore the intelligence ecosystem. As your agents and knowledge
+            systems grow, simple monthly plans scale your storage, apps, and
+            queries right up to production.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
