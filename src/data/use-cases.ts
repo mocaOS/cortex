@@ -29,7 +29,7 @@ export const personas: Persona[] = [
     icon: Headphones,
     story: {
       moment:
-        "A customer asks your support bot how to reset their API key. It confidently walks them through the old steps — the ones you changed three months ago — and they nearly lose data following outdated instructions.",
+        "A customer asks your support bot how to set up a new integration. It confidently walks them through the old flow — the one you redesigned three months ago — and they end up stuck on a screen that no longer exists.",
       frustration:
         "You updated the docs. You shipped the changelog. But the bot was trained on an old snapshot, so it keeps giving answers that used to be right. Every product update quietly breaks support.",
       withCortex:
