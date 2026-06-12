@@ -3,6 +3,7 @@ import {
   Globe,
   MessageCircle,
   Github,
+  Bot,
 } from "lucide-react";
 
 export interface App {
@@ -55,5 +56,15 @@ export const apps: App[] = [
       "Paste a YouTube channel URL and Cortex transcribes every video, converts them to structured markdown, and feeds them into your knowledge graph via API. Hours of video become queryable knowledge in minutes.",
     category: "source",
     badge: "Premium",
+  },
+  {
+    id: "hermes-agent",
+    icon: Bot,
+    name: "Hermes Agent",
+    tagline: "MOCA\u2019s recommended harness for SOULs",
+    description:
+      "The open-source, self-improving agent harness by Nous Research \u2014 MOCA\u2019s recommended way to experience SOULs in likely matter, born of a long-term alignment between the two teams. Pair Hermes with your Cortex knowledge graph and an Art DeCC0 as the vehicle, and your SOUL persists, learns, and grows across sessions.",
+    category: "workflow",
+    badge: "Free",
   },
 ];

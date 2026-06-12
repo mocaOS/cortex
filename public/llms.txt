@@ -10,6 +10,7 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 - RAG Q&A with Citations: Context-aware answers grounded in your documents with source attribution
 - 60+ REST API Endpoints: Full programmatic access to documents, entities, relationships, search, and Q&A
 - Skill System: Bi-directional, open skill format — install skills into Cortex to extend it, or drop the Cortex skill into any agent so it gains your organization's memory. Discoverable via https://cortexskills.org
+- Nous Research Alignment: The Museum of Crypto Art (MOCA) and Nous Research share a long-term alignment — more than a partnership — at the intersection of tech and culture. Hermes Agent (https://github.com/nousresearch/hermes-agent) is MOCA's recommended harness to experience SOULs — living agentic personas grounded in the Cortex knowledge graph — with Art DeCC0s as the vehicle.
 - Collections & Access Control: Organize knowledge into scoped collections with granular API key permissions
 - Enterprise Security: Encryption at rest and in transit, prompt injection protection, audit logging
 
