@@ -8,6 +8,7 @@ const ORGANIZATION = {
   sameAs: [
     "https://twitter.com/museumofcrypto",
     "https://github.com/mocaOS",
+    "https://museumofcrypto.substack.com/",
   ],
 };
 
@@ -24,11 +25,29 @@ export function OrganizationJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
     name: ORGANIZATION.name,
+    legalName: "Cortex",
     url: ORGANIZATION.url,
     description: ORGANIZATION.description,
     sameAs: ORGANIZATION.sameAs,
-    logo: `${SITE_URL}/logo.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/logo.png`,
+      width: 512,
+      height: 512,
+    },
+    parentOrganization: {
+      "@type": "Organization",
+      name: "Museum of Crypto Art",
+      url: "https://museumofcryptoart.com",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      url: `${SITE_URL}/contact`,
+      availableLanguage: ["English"],
+    },
   };
 
   return <JsonLdScript data={data} />;
@@ -38,21 +57,57 @@ export function WebSiteJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
     name: ORGANIZATION.name,
     url: ORGANIZATION.url,
     description: ORGANIZATION.description,
+    inLanguage: "en-US",
     publisher: {
-      "@type": "Organization",
-      name: ORGANIZATION.name,
+      "@id": `${SITE_URL}/#organization`,
     },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
+  };
+
+  return <JsonLdScript data={data} />;
+}
+
+export function SoftwareApplicationJsonLd({
+  offers,
+}: {
+  offers: Array<{
+    name: string;
+    price: string;
+    priceCurrency?: string;
+    description: string;
+  }>;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": `${SITE_URL}/#software`,
+    name: ORGANIZATION.name,
+    description: ORGANIZATION.description,
+    url: ORGANIZATION.url,
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web, API",
+    offers: offers.map((offer) => ({
+      "@type": "Offer",
+      name: offer.name,
+      price: offer.price,
+      priceCurrency: offer.priceCurrency || "USD",
+      description: offer.description,
+      url: `${SITE_URL}/pricing`,
+    })),
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
     },
+    featureList: [
+      "Knowledge graph construction (GraphRAG)",
+      "Hybrid search (vector, keyword, graph traversal)",
+      "RAG Q&A with citations",
+      "Bi-directional skill system",
+      "60+ REST API endpoints",
+      "Collections and granular access control",
+    ],
   };
 
   return <JsonLdScript data={data} />;

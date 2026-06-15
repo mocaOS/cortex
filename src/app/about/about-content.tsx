@@ -79,7 +79,7 @@ export function AboutContent() {
       <section className="relative overflow-hidden border-b border-border h-[42vh] min-h-[320px] md:h-[52vh]">
         <Image
           src="/Background_05.jpg"
-          alt=""
+          alt="Abstract Cortex visual for the mission behind the AI agent memory layer"
           fill
           priority
           sizes="100vw"

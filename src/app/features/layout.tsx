@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Features - Cortex",
   description:
     "The memory layer for AI agents: a shared knowledge graph, hybrid search, natural-language Q&A with citations, a bi-directional skill system, an app ecosystem, and 60+ API endpoints.",
-  openGraph: {
-    images: ["/social-prev.jpg"],
-    title: "Features - Cortex",
-    description:
-      "The infrastructure behind agents that actually know. Knowledge graphs, hybrid search, and a growing app ecosystem.",
-  },
-};
+  path: "/features",
+  image: "/Background_07.jpeg",
+  imageAlt:
+    "Cortex features — knowledge graph, hybrid search, cited Q&A, and a growing app ecosystem for AI agents",
+  ogDescription:
+    "The infrastructure behind agents that actually know. Knowledge graphs, hybrid search, and a growing app ecosystem.",
+  keywords: [
+    "AI agent features",
+    "knowledge graph",
+    "hybrid search",
+    "GraphRAG",
+    "RAG with citations",
+    "agent skill system",
+    "knowledge graph API",
+  ],
+});
 
 export default function FeaturesLayout({
   children,

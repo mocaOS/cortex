@@ -23,6 +23,18 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 - Legal contract analysis
 - Platform engineering compliance
 
+## Pages
+- Home — the memory layer for AI agents: https://cortex.eco
+- Features — knowledge graph, hybrid search, cited Q&A, skills, 60+ APIs: https://cortex.eco/features
+- Pricing — free to start; Individual $19/mo, Enthusiast $79/mo, Business $249/mo: https://cortex.eco/pricing
+- Use Cases — support sync, incident response, sales enablement, shared agent memory: https://cortex.eco/use-cases
+- Apps — ingest from YouTube, the web, and GitHub; workflow apps like Hermes Agent: https://cortex.eco/apps
+- About — mission and the Museum of Crypto Art ecosystem: https://cortex.eco/about
+- Contact — sales, support, and partnerships: https://cortex.eco/contact
+- Cortex vs RAG — knowledge graph vs retrieval-augmented generation: https://cortex.eco/compare/rag
+- Cortex vs Vector Databases — vs Pinecone, Weaviate, Qdrant: https://cortex.eco/compare/vector-databases
+- Cortex vs Building In-House — buy vs build for agent memory: https://cortex.eco/compare/diy
+
 ## Links
 - Website: https://cortex.eco
 - Documentation: http://docs.cortex.eco

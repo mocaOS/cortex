@@ -41,7 +41,7 @@ export default function PricingPage() {
       <section className="relative overflow-hidden border-b border-border">
         <Image
           src="/Background_03.jpg"
-          alt=""
+          alt="Abstract Cortex visual for Cortex pricing plans"
           fill
           priority
           sizes="100vw"

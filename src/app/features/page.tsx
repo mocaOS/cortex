@@ -63,7 +63,7 @@ export default function FeaturesPage() {
       <section className="relative overflow-hidden border-b border-border">
         <Image
           src="/Background_07.jpeg"
-          alt=""
+          alt="Abstract Cortex visual representing the knowledge graph and hybrid search features"
           fill
           priority
           sizes="100vw"

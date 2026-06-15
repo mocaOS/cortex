@@ -1,73 +1,38 @@
 import type { MetadataRoute } from "next";
 
+const baseUrl = "https://cortex.eco";
+
+// Last meaningful content/SEO refresh. Bump when pages change materially.
+const lastModified = new Date("2026-06-15");
+
+type Entry = {
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+  image: string;
+};
+
+// Each route advertises its hero image to the sitemap (image sitemap support),
+// matching the Open Graph preview used when the page is shared or ingested.
+const routes: Entry[] = [
+  { path: "", changeFrequency: "weekly", priority: 1.0, image: "/background_01.jpg" },
+  { path: "/features", changeFrequency: "weekly", priority: 0.9, image: "/Background_07.jpeg" },
+  { path: "/pricing", changeFrequency: "weekly", priority: 0.9, image: "/Background_03.jpg" },
+  { path: "/use-cases", changeFrequency: "weekly", priority: 0.9, image: "/Background_02.jpg" },
+  { path: "/apps", changeFrequency: "weekly", priority: 0.8, image: "/Background_04.jpg" },
+  { path: "/about", changeFrequency: "monthly", priority: 0.8, image: "/Background_05.jpg" },
+  { path: "/contact", changeFrequency: "monthly", priority: 0.7, image: "/Background_06.jpg" },
+  { path: "/compare/rag", changeFrequency: "monthly", priority: 0.8, image: "/Background_07.jpeg" },
+  { path: "/compare/vector-databases", changeFrequency: "monthly", priority: 0.8, image: "/Background_06.jpg" },
+  { path: "/compare/diy", changeFrequency: "monthly", priority: 0.8, image: "/Background_03.jpg" },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://cortex.eco";
-
-  const mainPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/features`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/use-cases`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/apps`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
-
-  const comparisonPages: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/compare/rag`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/compare/vector-databases`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/compare/diy`,
-      lastModified: new Date("2026-03-31"),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
-
-  return [...mainPages, ...comparisonPages];
+  return routes.map(({ path, changeFrequency, priority, image }) => ({
+    url: `${baseUrl}${path}`,
+    lastModified,
+    changeFrequency,
+    priority,
+    images: [`${baseUrl}${image}`],
+  }));
 }

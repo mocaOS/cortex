@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/json-ld";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,47 +19,37 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cortex.eco"),
-  title: "Cortex — The Memory Layer for AI Agents",
-  description:
-    "The memory layer your agents are missing. Cortex is a shared knowledge graph your AI agents read, write, and reason over to genuinely understand your product’s world. Works with any model and harness. Start free — no credit card.",
-  keywords: [
-    "memory layer",
-    "AI agent memory",
-    "knowledge graph",
-    "agent memory",
-    "shared agent memory",
-    "GraphRAG",
-    "RAG",
-    "knowledge graph for AI",
-    "AI agents",
-    "agent knowledge base",
-    "LLM memory",
-  ],
+  metadataBase: new URL(SITE_URL),
   authors: [{ name: "Cortex" }],
-  openGraph: {
+  creator: "Cortex",
+  publisher: "Museum of Crypto Art",
+  applicationName: "Cortex",
+  category: "technology",
+  ...pageMetadata({
     title: "Cortex — The Memory Layer for AI Agents",
     description:
-      "The memory layer your agents are missing. Cortex is a shared knowledge graph your agents read, write, and reason over \u2014 across any model and harness. Free to start.",
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/social-prev.jpg",
-        width: 512,
-        height: 512,
-        type: "image/jpeg",
-        alt: "Cortex — The Memory Layer for AI Agents",
-      },
+      "The memory layer your agents are missing. Cortex is a shared knowledge graph your AI agents read, write, and reason over to genuinely understand your product’s world. Works with any model and harness. Start free — no credit card.",
+    path: "/",
+    image: "/background_01.jpg",
+    imageAlt:
+      "Cortex — a shared knowledge graph that gives AI agents memory across any model and harness",
+    keywords: [
+      "memory layer",
+      "AI agent memory",
+      "knowledge graph",
+      "agent memory",
+      "shared agent memory",
+      "GraphRAG",
+      "RAG",
+      "knowledge graph for AI",
+      "AI agents",
+      "agent knowledge base",
+      "LLM memory",
     ],
-  },
-  twitter: {
-    card: "summary",
-    title: "Cortex — The Memory Layer for AI Agents",
-    description:
+    ogTitle: "Cortex — The Memory Layer for AI Agents",
+    ogDescription:
       "The memory layer your agents are missing. Cortex is a shared knowledge graph your agents read, write, and reason over \u2014 across any model and harness. Free to start.",
-    images: ["/social-prev.jpg"],
-  },
+  }),
 };
 
 export default function RootLayout({

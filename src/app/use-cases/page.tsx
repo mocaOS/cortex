@@ -157,7 +157,7 @@ export default function UseCasesPage() {
       <section className="relative overflow-hidden border-b border-border">
         <Image
           src="/Background_02.jpg"
-          alt=""
+          alt="Abstract Cortex visual representing real-world AI agent memory use cases"
           fill
           priority
           sizes="100vw"

@@ -67,7 +67,7 @@ export default function AppsPage() {
       <section className="relative overflow-hidden border-b border-border">
         <Image
           src="/Background_04.jpg"
-          alt=""
+          alt="Abstract Cortex visual for the apps that feed your knowledge graph"
           fill
           priority
           sizes="100vw"

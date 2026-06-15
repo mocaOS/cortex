@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
 
 const faqs = [
   {
@@ -29,17 +30,23 @@ const faqs = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cortex vs RAG: Knowledge Graph vs Retrieval-Augmented Generation",
   description:
     "Compare Cortex's knowledge graph approach to traditional RAG pipelines. Learn why graph-based retrieval with entity relationships outperforms vector-only search for AI agent memory.",
-  openGraph: {
-    images: ["/social-prev.jpg"],
-    title: "Cortex vs RAG: Knowledge Graph vs Retrieval-Augmented Generation",
-    description:
-      "Compare Cortex's knowledge graph approach to traditional RAG pipelines. Learn why graph-based retrieval with entity relationships outperforms vector-only search for AI agent memory.",
-  },
-};
+  path: "/compare/rag",
+  image: "/Background_07.jpeg",
+  imageAlt:
+    "Cortex vs RAG — knowledge graph retrieval with entity relationships compared to vector-only RAG pipelines",
+  keywords: [
+    "Cortex vs RAG",
+    "knowledge graph vs RAG",
+    "GraphRAG vs RAG",
+    "retrieval augmented generation",
+    "entity relationships",
+    "hybrid search",
+  ],
+});
 
 export default function CompareRagLayout({
   children,

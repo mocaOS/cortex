@@ -44,7 +44,8 @@ Structured content (personas, pricing tiers, features, apps, FAQs) lives in [src
 
 This site is heavily optimized for AI crawlers and search (GEO — Generative Engine Optimization):
 
-- [src/components/seo/json-ld.tsx](src/components/seo/json-ld.tsx) exports reusable JSON-LD components: `OrganizationJsonLd`, `WebSiteJsonLd`, `FAQJsonLd`, `ProductJsonLd`, `BreadcrumbJsonLd`, `HowToJsonLd`. Attach the relevant ones from a route's `layout.tsx`.
+- **`pageMetadata()` in [src/lib/seo.ts](src/lib/seo.ts) is the canonical way to build a route's `Metadata`.** It emits the canonical URL, Open Graph (sized image + `siteName` + `url`) and the Twitter card from one input. Each route passes its own 1920×1080 hero (`/Background_0X.jpg`) as `image` so the social preview matches the page hero and renders as a large card; omit `image` only to fall back to the square `/social-prev.jpg`. The root layout adds `metadataBase` so relative `path`/`image` values resolve to absolute URLs. Do not hand-write `openGraph`/`twitter`/`alternates` blocks per route — call the helper.
+- [src/components/seo/json-ld.tsx](src/components/seo/json-ld.tsx) exports reusable JSON-LD components: `OrganizationJsonLd`, `WebSiteJsonLd`, `SoftwareApplicationJsonLd`, `FAQJsonLd`, `ProductJsonLd`, `BreadcrumbJsonLd`, `HowToJsonLd`. Attach the relevant ones from a route's `layout.tsx`. Org/WebSite/SoftwareApplication share `@id` anchors so crawlers link them into one entity graph.
 - [src/app/robots.ts](src/app/robots.ts) **explicitly allows** GPTBot, ClaudeBot, PerplexityBot, anthropic-ai, Google-Extended, etc. Don't disallow these without a very specific reason.
 - [src/app/sitemap.ts](src/app/sitemap.ts) is a hand-maintained allowlist — **add new routes here** when you create them.
 - [public/llms.txt](public/llms.txt) is a plain-text summary for LLM crawlers. Keep it in sync with major product changes.

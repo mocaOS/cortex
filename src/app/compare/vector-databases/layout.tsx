@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
 
 const faqs = [
   {
@@ -29,19 +30,24 @@ const faqs = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title:
     "Cortex vs Vector Databases: Knowledge Graph vs Pinecone, Weaviate, Qdrant",
   description:
     "Compare Cortex's knowledge graph platform to vector databases like Pinecone and Weaviate. Understand why AI agents need more than similarity search for organizational memory.",
-  openGraph: {
-    images: ["/social-prev.jpg"],
-    title:
-      "Cortex vs Vector Databases: Knowledge Graph vs Pinecone, Weaviate, Qdrant",
-    description:
-      "Compare Cortex's knowledge graph platform to vector databases like Pinecone and Weaviate. Understand why AI agents need more than similarity search for organizational memory.",
-  },
-};
+  path: "/compare/vector-databases",
+  image: "/Background_06.jpg",
+  imageAlt:
+    "Cortex vs vector databases — knowledge graph platform compared to Pinecone, Weaviate, and Qdrant",
+  keywords: [
+    "Cortex vs Pinecone",
+    "Cortex vs Weaviate",
+    "knowledge graph vs vector database",
+    "Qdrant alternative",
+    "vector search vs hybrid search",
+    "organizational memory",
+  ],
+});
 
 export default function CompareVectorLayout({
   children,

@@ -12,7 +12,7 @@ export function Hero() {
       {/* Background image */}
       <Image
         src="/background_01.jpg"
-        alt=""
+        alt="Abstract Cortex visual representing a knowledge graph memory layer for AI agents"
         fill
         priority
         sizes="100vw"

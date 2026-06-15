@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BreadcrumbJsonLd, FAQJsonLd } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
 
 const faqs = [
   {
@@ -29,17 +30,22 @@ const faqs = [
   },
 ];
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cortex vs Building In-House: Buy vs Build for AI Agent Memory",
   description:
     "Should you build your own AI agent memory infrastructure or use Cortex? Compare the cost, complexity, and timeline of DIY knowledge graph systems vs a managed platform.",
-  openGraph: {
-    images: ["/social-prev.jpg"],
-    title: "Cortex vs Building In-House: Buy vs Build for AI Agent Memory",
-    description:
-      "Should you build your own AI agent memory infrastructure or use Cortex? Compare the cost, complexity, and timeline of DIY knowledge graph systems vs a managed platform.",
-  },
-};
+  path: "/compare/diy",
+  image: "/Background_03.jpg",
+  imageAlt:
+    "Cortex vs building in-house — cost, complexity, and timeline of DIY knowledge graph systems vs a managed platform",
+  keywords: [
+    "buy vs build AI memory",
+    "DIY knowledge graph",
+    "build vs buy RAG",
+    "AI infrastructure cost",
+    "managed knowledge graph",
+  ],
+});
 
 export default function CompareDiyLayout({
   children,
