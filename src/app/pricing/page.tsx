@@ -4,9 +4,17 @@ import * as React from "react";
 import Image from "next/image";
 import { Check, ArrowRight, Plus, Minus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { pricingTiers, pricingFaqs } from "@/data/pricing";
+import { pricingTiers, pricingFaqs, ANNUAL_DISCOUNT } from "@/data/pricing";
 import { Card, CardBadge } from "@/components/ui/card";
 import { ButtonLink } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+type BillingPeriod = "monthly" | "yearly";
+
+/** Formats a USD amount, dropping the decimals when the value is whole. */
+function formatUsd(value: number): string {
+  return `$${Number.isInteger(value) ? value : value.toFixed(2)}`;
+}
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -30,10 +38,34 @@ const itemVariants = {
 
 export default function PricingPage() {
   const [openFaq, setOpenFaq] = React.useState<number | null>(0);
+  const [billing, setBilling] = React.useState<BillingPeriod>("monthly");
   // First 4 tiers (Free, Individual, Enthusiast, Business) for the cards
   const pricedTiers = pricingTiers.slice(0, 4);
   // Enterprise tier for footer
   const enterpriseTier = pricingTiers[4];
+
+  // Resolve the headline price, note, and sub-hint for a tier given the
+  // selected billing period. Tiers without a numeric monthlyPrice (Free) fall
+  // back to their static display string.
+  const getPriceDisplay = (tier: (typeof pricingTiers)[number]) => {
+    if (tier.monthlyPrice == null) {
+      return { amount: tier.price, note: tier.priceNote, hint: undefined as string | undefined };
+    }
+    if (billing === "monthly") {
+      return {
+        amount: formatUsd(tier.monthlyPrice),
+        note: "/month",
+        hint: "Save 10% paid annually",
+      };
+    }
+    const perMonth = tier.monthlyPrice * (1 - ANNUAL_DISCOUNT);
+    const yearlyTotal = perMonth * 12;
+    return {
+      amount: formatUsd(perMonth),
+      note: "/mo billed annually",
+      hint: `${formatUsd(yearlyTotal)} billed yearly`,
+    };
+  };
 
   return (
     <>
@@ -76,8 +108,8 @@ export default function PricingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Start free, scale as you grow. No hidden fees, no surprises. 
-              All plans include core features.
+              Start free, scale as you grow. No hidden fees, no surprises.
+              All plans include core features &mdash; save 10% when you pay annually.
             </motion.p>
           </div>
         </div>
@@ -86,6 +118,55 @@ export default function PricingPage() {
       {/* Pricing Cards */}
       <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
+          {/* Billing period toggle */}
+          <motion.div
+            className="flex justify-center mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div
+              role="group"
+              aria-label="Billing period"
+              className="inline-flex items-center border border-border bg-muted p-1 font-mono text-sm"
+            >
+              <button
+                type="button"
+                onClick={() => setBilling("monthly")}
+                aria-pressed={billing === "monthly"}
+                className={cn(
+                  "px-5 py-2 transition-colors",
+                  billing === "monthly"
+                    ? "bg-accent text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                onClick={() => setBilling("yearly")}
+                aria-pressed={billing === "yearly"}
+                className={cn(
+                  "flex items-center gap-2 px-5 py-2 transition-colors",
+                  billing === "yearly"
+                    ? "bg-accent text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                Yearly
+                <span
+                  className={cn(
+                    "text-xs",
+                    billing === "yearly" ? "text-background" : "text-accent"
+                  )}
+                >
+                  &minus;10%
+                </span>
+              </button>
+            </div>
+          </motion.div>
+
           <motion.div
             className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
             variants={containerVariants}
@@ -109,16 +190,26 @@ export default function PricingPage() {
                   </div>
 
                   {/* Price */}
-                  <div className="mb-4">
-                    <span className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
-                      {tier.price}
-                    </span>
-                    {tier.priceNote && (
-                      <span className="text-muted-foreground text-sm">
-                        {tier.priceNote}
-                      </span>
-                    )}
-                  </div>
+                  {(() => {
+                    const display = getPriceDisplay(tier);
+                    return (
+                      <div className="mb-4">
+                        <span className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+                          {display.amount}
+                        </span>
+                        {display.note && (
+                          <span className="text-muted-foreground text-sm">
+                            {display.note}
+                          </span>
+                        )}
+                        {display.hint && (
+                          <div className="text-accent text-xs font-mono mt-1">
+                            {display.hint}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {/* Description */}
                   <p className="text-muted-foreground text-sm mb-6">

@@ -1,6 +1,8 @@
 export interface PricingTier {
   name: string;
   price: string;
+  /** Numeric monthly price in USD. Omitted for Free ($0) and custom/Enterprise tiers. */
+  monthlyPrice?: number;
   priceNote?: string;
   description: string;
   features: string[];
@@ -14,6 +16,9 @@ export interface PricingTier {
   highlighted?: boolean;
   badge?: string;
 }
+
+/** Fractional discount applied when a plan is paid one year in advance. */
+export const ANNUAL_DISCOUNT = 0.1;
 
 export const pricingTiers: PricingTier[] = [
   {
@@ -37,7 +42,8 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     name: "Individual",
-    price: "$19",
+    price: "$24",
+    monthlyPrice: 24,
     priceNote: "/month",
     description: "For individuals building AI agents and knowledge systems.",
     features: [
@@ -57,7 +63,8 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     name: "Enthusiast",
-    price: "$79",
+    price: "$99",
+    monthlyPrice: 99,
     priceNote: "/month",
     description: "For power users who need more storage, premium apps, and priority support.",
     features: [
@@ -78,7 +85,8 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     name: "Business",
-    price: "$249",
+    price: "$299",
+    monthlyPrice: 299,
     priceNote: "/month",
     description: "For production workloads that demand performance, scale, and the full app library.",
     features: [
@@ -132,6 +140,11 @@ export const pricingFaqs = [
     question: "What are Entities?",
     answer:
       "Entities are the people, places, organizations, concepts, and other key items extracted from your documents by GraphRAG. Each unique entity discovered across your knowledge base counts toward your entity limit. Higher tiers support larger, more connected knowledge graphs.",
+  },
+  {
+    question: "Do you offer annual billing?",
+    answer:
+      "Yes. Pay for a full year in advance and save 10% on any paid plan compared to monthly billing. The discount applies automatically at checkout when you choose annual billing.",
   },
   {
     question: "Can I upgrade or downgrade anytime?",
