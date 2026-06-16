@@ -42,8 +42,8 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     name: "Individual",
-    price: "$24",
-    monthlyPrice: 24,
+    price: "$29",
+    monthlyPrice: 29,
     priceNote: "/month",
     description: "For individuals building AI agents and knowledge systems.",
     features: [
