@@ -62,7 +62,7 @@ export default function PricingPage() {
     const yearlyTotal = perMonth * 12;
     return {
       amount: formatUsd(perMonth),
-      note: "/mo billed annually",
+      note: "/month",
       hint: `${formatUsd(yearlyTotal)} billed yearly`,
     };
   };
