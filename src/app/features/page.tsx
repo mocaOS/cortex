@@ -22,12 +22,12 @@ const featuresFaqs = [
   {
     question: "What file formats does Cortex support?",
     answer:
-      "Cortex currently supports PDF, DOCX (Word), TXT, and Markdown files. Documents are automatically chunked, embedded, and processed for entity extraction. Support for spreadsheets, presentations, and web pages is on the roadmap.",
+      "Cortex supports PDF, DOCX (Word), PPTX (PowerPoint), TXT, and Markdown files, plus images inside documents via built-in vision analysis. Web pages are ingested directly through built-in Web Import, and Git repositories sync code, docs, and wikis automatically. Documents are chunked, embedded, and processed for entity extraction.",
   },
   {
     question: "Can Cortex work with any LLM?",
     answer:
-      "Yes. Cortex supports OpenAI, Anthropic Claude, and any LLM provider via LiteLLM integration. You can bring your own API key or use Cortex\u2019s hosted inference. The platform is model-agnostic by design.",
+      "Yes. Cortex works with any OpenAI-compatible API \u2014 OpenAI, Anthropic Claude, Venice, or local models via vLLM/Ollama and LiteLLM. You can bring your own API key or use Cortex\u2019s hosted inference. The platform is model-agnostic by design, with independently configurable model slots for Q&A, extraction, relationships, vision, and embeddings.",
   },
   {
     question: "How does Cortex handle security?",
@@ -117,12 +117,13 @@ export default function FeaturesPage() {
           >
             <p className="italic text-muted-foreground leading-relaxed">
               <span className="font-semibold text-foreground not-italic">TL;DR:</span>{" "}
-              Cortex provides six core capabilities for AI agent memory: a
-              knowledge graph with automated GraphRAG, a Skills Hub built on
-              the agentskills.io open standard, a growing app ecosystem for
-              ingestion and workflows, an API-first architecture with 60+ REST
-              endpoints, enterprise-grade security, and natural-language Ask AI
-              with source citations.
+              Cortex provides eight core capabilities for AI agent memory: a
+              knowledge graph with automated GraphRAG, conversation memory that
+              persists across sessions, living sources that ingest the web and
+              your Git repos, a Skills Hub built on the agentskills.io open
+              standard, a growing app ecosystem, an API-first architecture with
+              60+ REST endpoints, enterprise-grade security, and
+              natural-language Ask AI with source citations.
             </p>
           </motion.div>
         </div>

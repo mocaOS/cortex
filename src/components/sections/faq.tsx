@@ -23,7 +23,7 @@ export function FAQ() {
               Questions
             </h2>
             <p className="text-muted-foreground">
-              Can't find what you're looking for? Reach out.
+              Can&apos;t find what you&apos;re looking for? Reach out.
             </p>
           </div>
 

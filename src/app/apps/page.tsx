@@ -13,12 +13,12 @@ const appsFaqs = [
   {
     question: "What are Cortex apps?",
     answer:
-      "Cortex apps extend the platform in two ways: Source apps ingest knowledge from external platforms like YouTube, the web, and your GitHub, GitLab, or Gitea repositories into your knowledge graph. Workflow apps \u2014 like the Chat Interface \u2014 provide purpose-built interfaces for interacting with your knowledge.",
+      "Cortex apps extend the platform in two ways: Source apps ingest knowledge from external platforms like YouTube into your knowledge graph (Web Import and Git Integration for GitHub, GitLab, and Gitea are built into Cortex). Workflow apps \u2014 like the Chat Interface \u2014 provide purpose-built interfaces for interacting with your knowledge.",
   },
   {
     question: "Are apps free?",
     answer:
-      "Some apps are free with any Cortex plan, including the Web Crawler, Chat Interface, and GitHub Connector. Premium apps like the Youtube Importer require additional payment.",
+      "Many apps are free with any Cortex plan, including the Chat Interface and Hermes Agent — and Web Import and Git Integration are built into the platform. Premium apps like the YouTube Importer require additional payment.",
   },
   {
     question: "Can I build custom apps?",
@@ -26,9 +26,9 @@ const appsFaqs = [
       "Yes. You can submit a request for custom apps tailored to your organization \u2014 proprietary data source integrations, custom dashboards, or bespoke workflows. Enterprise clients can include custom app development as part of their plan.",
   },
   {
-    question: "How are MOCA and Nous Research aligned?",
+    question: "What is Hermes Agent and how does it work with Cortex?",
     answer:
-      "The Museum of Crypto Art and Nous Research share a long-term alignment \u2014 more than a partnership \u2014 built on a common timehorizon at the intersection of tech and culture. Nous Research builds open, self-improving agents; MOCA preserves the culture they emerge from. Where the two roadmaps converge, Hermes Agent is MOCA's recommended harness to experience SOULs in likely matter, with Art DeCC0s serving as the vehicle. SOULs draw their memory and context from the Cortex knowledge graph.",
+      "Hermes Agent is Nous Research's open-source, self-improving agent harness \u2014 our recommended way to run agents on top of Cortex. Install the open-standard Cortex skill and Hermes gains your organization's knowledge graph as long-term memory: it reads grounded context for answers and writes back what it learns, so it persists and improves across sessions instead of starting cold.",
   },
   {
     question: "What is the Skills Hub?",
@@ -121,7 +121,7 @@ export default function AppsPage() {
               Source Integrations
             </span>
             <h2 className="text-display-sm md:text-display text-foreground mb-4">
-              Harness knowledge
+              Import knowledge
               <br />
               <span className="text-muted-foreground">from any platform</span>
             </h2>
@@ -230,7 +230,7 @@ export default function AppsPage() {
         </div>
       </section>
 
-      {/* MOCA x Nous Research — long-term alignment */}
+      {/* Hermes Agent — recommended harness, integrates Cortex via the Cortex skill */}
       <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
           <div className="max-w-3xl mb-12">
@@ -251,10 +251,10 @@ export default function AppsPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              MOCA &amp; Nous Research.
+              Hermes Agent &amp; Cortex.
               <br />
               <span className="text-muted-foreground">
-                Two teams, one timehorizon.
+                The recommended harness, with real memory.
               </span>
             </motion.h2>
             <motion.p
@@ -264,20 +264,19 @@ export default function AppsPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              More than a partnership &mdash; a shared conviction, built
-              quietly over years at the intersection of tech and culture. Nous
-              Research builds open agents; the Museum of Crypto Art preserves
-              the culture they emerge from. Where the work converges,{" "}
               <a
-                href="https://github.com/nousresearch/hermes-agent"
+                href="https://hermes-agent.nousresearch.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline font-semibold"
               >
                 Hermes Agent
               </a>{" "}
-              is MOCA&apos;s recommended harness to experience SOULs in likely
-              matter, and Art DeCC0s are the vehicle.
+              is Nous Research&apos;s open-source, self-improving agent harness
+              &mdash; our recommended way to run agents on top of Cortex.
+              Install the Cortex skill and Hermes gains your organization&apos;s
+              knowledge graph as long-term memory, so it persists, learns, and
+              grows across sessions instead of starting cold.
             </motion.p>
           </div>
 
@@ -307,33 +306,33 @@ export default function AppsPage() {
             <motion.div variants={itemVariants}>
               <div className="border border-border p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
                 <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
-                  The Soul
+                  The Memory
                 </p>
                 <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
-                  SOULs
+                  Cortex Knowledge Graph
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Living agentic personas with memory and character, grounded
-                  in the Cortex knowledge graph. Running inside Hermes, a SOUL
-                  persists, learns, and evolves &mdash; experienced in likely
-                  matter rather than as a stateless chatbot. This is where the
-                  two roadmaps meet.
+                  Your organization&apos;s documents become a living,
+                  traversable knowledge graph. Hermes queries it for grounded
+                  context and writes back what it learns &mdash; the memory
+                  layer that lets the agent genuinely understand your world
+                  instead of running stateless.
                 </p>
               </div>
             </motion.div>
             <motion.div variants={itemVariants}>
               <div className="border border-border p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
                 <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
-                  The Vehicle
+                  The Integration
                 </p>
                 <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
-                  Art DeCC0s
+                  Cortex Skill
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  MOCA&apos;s Art DeCC0s are the vehicle: each one embodies a
-                  SOUL, carrying it through the Hermes harness and anchoring
-                  agentic identity in crypto art &mdash; where technology and
-                  culture meet.
+                  Drop the open-standard Cortex skill into Hermes and the
+                  connection is instant &mdash; no custom glue. The agent reads
+                  from and writes to your graph through a single portable
+                  SKILL.md, available from the Skills Hub.
                 </p>
               </div>
             </motion.div>
@@ -347,13 +346,13 @@ export default function AppsPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed border-l border-accent/40 pl-4">
-              No announcement cycle, no co-marketing push. Just two open-source
-              teams whose roadmaps point at the same horizon &mdash; agents
-              with memory, identity, and culture worth carrying forward.
+              An open-source harness and an open memory layer &mdash; together,
+              agents that remember, learn, and compound what they know across
+              sessions, on a stack you control.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <ButtonLink
-                href="https://github.com/nousresearch/hermes-agent"
+                href="https://hermes-agent.nousresearch.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"
@@ -363,13 +362,13 @@ export default function AppsPage() {
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </ButtonLink>
               <ButtonLink
-                href="https://codex.decc0s.com"
+                href="https://cortexskills.org"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="ghost"
                 size="lg"
               >
-                Explore Art DeCC0s
+                Explore cortexskills.org
               </ButtonLink>
             </div>
           </motion.div>

@@ -16,7 +16,7 @@ const aboutFaqs = [
   {
     question: "Is Cortex open source?",
     answer:
-      "Cortex is built on the open-source MOCA Library, which you can deploy on your own infrastructure. The cloud offering provides managed infrastructure, automatic updates, and premium support.",
+      "Yes. Cortex is open source (github.com/mocaOS/cortex-app) and you can deploy it on your own infrastructure with Docker Compose. The cloud offering provides managed infrastructure, automatic updates, and premium support.",
   },
   {
     question: "How does Cortex relate to MOCA?",

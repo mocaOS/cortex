@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Apps - Cortex",
   description:
-    "Browse apps that feed your Cortex knowledge graph. Source apps ingest from YouTube, the web, and your GitHub repositories; workflow apps like Hermes Agent — MOCA's recommended harness for SOULs — add better interfaces. Free and premium.",
+    "Browse apps that feed your Cortex knowledge graph. Web Import and Git Integration are built in; source apps ingest from platforms like YouTube, and workflow apps like Hermes Agent — the recommended agent harness, integrating Cortex via the Cortex skill — add better interfaces. Free and premium.",
   path: "/apps",
   image: "/Background_04.jpg",
   imageAlt:

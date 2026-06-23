@@ -24,7 +24,7 @@ const faqs = [
     question:
       "Is Cortex cost-effective compared to hiring engineers to build this?",
     answer:
-      "A single senior ML engineer costs $200-350K/year fully loaded. Building and maintaining a knowledge graph pipeline requires at least 2-3 engineers. Cortex plans start at $19/month, and even enterprise plans cost a fraction of the engineering team required for DIY.",
+      "A single senior ML engineer costs $200-350K/year fully loaded. Building and maintaining a knowledge graph pipeline requires at least 2-3 engineers. Cortex plans start at $29/month, and even enterprise plans cost a fraction of the engineering team required for DIY.",
   },
   {
     question: "Can we migrate away from Cortex if we need to?",
@@ -87,7 +87,7 @@ const comparisonRows = [
   {
     label: "Total Cost of Ownership",
     diy: "$500K-1M+/year (engineering + infrastructure)",
-    cortex: "Starting at $19/month",
+    cortex: "Starting at $29/month",
   },
 ];
 

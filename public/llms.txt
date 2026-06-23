@@ -7,10 +7,13 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 ## Key Capabilities
 - Knowledge Graph & GraphRAG: Automated entity extraction, relationship mapping, and community detection from documents
 - Hybrid Search: Combines vector similarity, keyword matching, and graph traversal with cross-encoder re-ranking
-- RAG Q&A with Citations: Context-aware answers grounded in your documents with source attribution
+- RAG Q&A with Citations: Context-aware answers grounded in your documents with source attribution, in Chat or Deep Research mode
+- Conversation Memory: Persistent, cross-session memory — a context curator (rolling summaries, durable facts, open questions, stable source ledger) so agents compound knowledge instead of restarting cold
+- Living Sources: Built-in Web Import (any URL into clean markdown, powered by crawl4ai) and Git Integration (GitHub/GitLab/Gitea) — bidirectional: ingest code, docs, and wikis, and let the agent open pull requests
 - 60+ REST API Endpoints: Full programmatic access to documents, entities, relationships, search, and Q&A
-- Skill System: Bi-directional, open skill format — install skills into Cortex to extend it, or drop the Cortex skill into any agent so it gains your organization's memory. Discoverable via https://cortexskills.org
-- Nous Research Alignment: The Museum of Crypto Art (MOCA) and Nous Research share a long-term alignment — more than a partnership — at the intersection of tech and culture. Hermes Agent (https://github.com/nousresearch/hermes-agent) is MOCA's recommended harness to experience SOULs — living agentic personas grounded in the Cortex knowledge graph — with Art DeCC0s as the vehicle.
+- Portability: Full instance export/import — the knowledge graph travels with you across stacks
+- Skill System: Bi-directional, open skill format (agentskills.io) with a built-in http_request tool so skills take real actions on external APIs; a Setup Wizard handles config. Install skills into Cortex to extend it, or drop the Cortex skill into any agent so it gains your organization's memory. Discoverable via https://cortexskills.org
+- Hermes Agent: The recommended open-source agent harness (by Nous Research, https://hermes-agent.nousresearch.com/) for running agents on top of Cortex. Install the open-standard Cortex skill and Hermes gains your knowledge graph as long-term memory, persisting and improving across sessions.
 - Collections & Access Control: Organize knowledge into scoped collections with granular API key permissions
 - Enterprise Security: Encryption at rest and in transit, prompt injection protection, audit logging
 
@@ -26,9 +29,9 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 ## Pages
 - Home — the memory layer for AI agents: https://cortex.eco
 - Features — knowledge graph, hybrid search, cited Q&A, skills, 60+ APIs: https://cortex.eco/features
-- Pricing — free to start; Individual $19/mo, Enthusiast $79/mo, Business $249/mo: https://cortex.eco/pricing
+- Pricing — free to start; Individual $29/mo, Enthusiast $99/mo, Business $299/mo: https://cortex.eco/pricing
 - Use Cases — support sync, incident response, sales enablement, shared agent memory: https://cortex.eco/use-cases
-- Apps — ingest from YouTube, the web, and GitHub; workflow apps like Hermes Agent: https://cortex.eco/apps
+- Apps — built-in Web Import and Git Integration, plus apps like the YouTube Importer and workflow apps like Hermes Agent: https://cortex.eco/apps
 - About — mission and the Museum of Crypto Art ecosystem: https://cortex.eco/about
 - Contact — sales, support, and partnerships: https://cortex.eco/contact
 - Cortex vs RAG — knowledge graph vs retrieval-augmented generation: https://cortex.eco/compare/rag

@@ -20,10 +20,10 @@ export const apps: App[] = [
   {
     id: "web-crawler",
     icon: Globe,
-    name: "Web Crawler",
-    tagline: "Crawl any website into your graph",
+    name: "Web Import",
+    tagline: "Built in: harvest the web into your graph",
     description:
-      "Point Cortex at any website or sitemap. It crawls every page, extracts content, and ingests it into your knowledge graph. Keep your graph in sync with the web.",
+      "Paste URLs or discover links from any page, and Cortex harvests them into clean markdown — then chunks, embeds, and runs entity extraction just like an upload. Built in and powered by crawl4ai.",
     category: "source",
     badge: "Free",
   },
@@ -40,10 +40,10 @@ export const apps: App[] = [
   {
     id: "github-connector",
     icon: Github,
-    name: "GitHub Connector",
-    tagline: "Sync your repos into the knowledge graph",
+    name: "Git Integration",
+    tagline: "Built in: sync your repos into the graph",
     description:
-      "Connect GitHub, GitLab, or Gitea repositories as a living knowledge source. Cortex ingests your code, docs, and wikis and keeps the graph in sync as files change — and your research agent can act back on the repo by opening pull requests.",
+      "Connect GitHub, GitLab, or Gitea repositories as a living knowledge source. Cortex ingests your code, docs, and wikis and keeps the graph in sync as files change — and your research agent can act back on the repo by opening pull requests. Built in, with incremental sync.",
     category: "source",
     badge: "Free",
   },
@@ -61,9 +61,9 @@ export const apps: App[] = [
     id: "hermes-agent",
     icon: Bot,
     name: "Hermes Agent",
-    tagline: "MOCA\u2019s recommended harness for SOULs",
+    tagline: "The recommended agent harness for Cortex",
     description:
-      "The open-source, self-improving agent harness by Nous Research \u2014 MOCA\u2019s recommended way to experience SOULs in likely matter, born of a long-term alignment between the two teams. Pair Hermes with your Cortex knowledge graph and an Art DeCC0 as the vehicle, and your SOUL persists, learns, and grows across sessions.",
+      "The open-source, self-improving agent harness by Nous Research \u2014 our recommended way to run agents on top of Cortex. Drop in the Cortex skill and Hermes gains your knowledge graph as memory, so it persists, learns, and grows across sessions.",
     category: "workflow",
     badge: "Free",
   },

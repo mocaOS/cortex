@@ -345,7 +345,7 @@ export default function PricingPage() {
               Compare plans
             </h2>
             <p className="text-muted-foreground text-lg">
-              See what's included in each tier.
+              See what&apos;s included in each tier.
             </p>
           </div>
 

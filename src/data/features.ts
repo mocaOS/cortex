@@ -5,6 +5,8 @@ import {
   Shield,
   Code,
   Puzzle,
+  GitBranch,
+  Brain,
 } from "lucide-react";
 
 export const features = [
@@ -16,17 +18,24 @@ export const features = [
     badge: null,
   },
   {
-    icon: Puzzle,
-    title: "Skills Hub",
+    icon: Brain,
+    title: "Conversation Memory",
     description:
-      "Install skills built on the agentskills.io open standard to extend your retrieval pipeline. Domain expertise, workflow automation, and custom capabilities — all in plain-text SKILL.md files.",
+      "Every conversation gets a durable memory — curated summaries, facts, open questions, and cited sources that carry across sessions, so your agent compounds what it learns instead of starting cold.",
     badge: null,
   },
   {
-    icon: Blocks,
-    title: "App Ecosystem",
+    icon: GitBranch,
+    title: "Living Sources",
     description:
-      "A growing marketplace of apps that deepen your graph. Ingest from YouTube, the web, and more. Free and premium apps available, with custom builds for enterprise.",
+      "Pull in web pages and entire Git repositories — code, docs, and wikis — and keep them in sync as they change. Connected repos are bidirectional: your agent can read them and open pull requests.",
+    badge: null,
+  },
+  {
+    icon: Puzzle,
+    title: "Skills Hub",
+    description:
+      "Install skills built on the agentskills.io open standard to extend retrieval — and let your agent take real actions on external APIs. Plain-text SKILL.md files, configured in seconds.",
     badge: null,
   },
   {
@@ -37,17 +46,10 @@ export const features = [
     badge: null,
   },
   {
-    icon: Shield,
-    title: "Enterprise Security",
-    description:
-      "Built-in prompt injection protection, granular API key permissions, and audit logging. Deploy agent infrastructure with confidence.",
-    badge: null,
-  },
-  {
     icon: MessageSquare,
     title: "Ask AI",
     description:
-      "Natural-language Q&A with source citations, streaming responses, and multi-step agentic reasoning across your entire knowledge base.",
+      "Natural-language Q&A with source citations, streaming responses, and multi-step deep research across your entire knowledge base — for humans and agents alike.",
     badge: null,
   },
 ];
@@ -69,23 +71,63 @@ export const detailedFeatures = [
     ],
     metrics: [
       { label: "Entities/doc", value: "50+" },
-      { label: "Relationship types", value: "15+" },
+      { label: "Relationship types", value: "14" },
       { label: "Graph hops", value: "2" },
+    ],
+  },
+  {
+    id: "memory",
+    icon: Brain,
+    title: "Conversation Memory",
+    subtitle: "The memory that survives the context window",
+    description:
+      "Agents forget the moment the window closes. Cortex gives every conversation a durable memory — a curated context of rolling summaries, durable facts, open questions, and cited sources that carries from one session to the next, so your agent compounds what it learns instead of starting cold.",
+    capabilities: [
+      "Conversation memory that persists across sessions",
+      "Context curator: rolling summaries, durable facts, open questions, and intent",
+      "Stable source ledger — citations keep their identity across turns",
+      "Memory fast-path answers follow-ups without re-running retrieval",
+      "Backend stays stateless — memory travels with the client",
+    ],
+    metrics: [
+      { label: "Context", value: "Curated" },
+      { label: "Recall", value: "Cross-session" },
+      { label: "Follow-ups", value: "Instant" },
+    ],
+  },
+  {
+    id: "sources",
+    icon: GitBranch,
+    title: "Living Sources",
+    subtitle: "Connect the web and your repos as living knowledge",
+    description:
+      "Your knowledge lives in more than uploads. Cortex harvests web pages into clean markdown and ingests entire Git repositories — code, docs, and wikis — keeping them in sync as they change. Connected repos are bidirectional: the agent can read them and act back by opening pull requests for human review.",
+    capabilities: [
+      "Web Import — harvest any URL into clean markdown, ingested like a document",
+      "Git Integration for GitHub, GitLab & Gitea (incl. self-hosted)",
+      "Bidirectional: ingest code, docs & wikis — and open pull requests",
+      "Incremental, versioning-aware sync keeps the graph current",
+      "YouTube channels and more via the app ecosystem",
+    ],
+    metrics: [
+      { label: "Git providers", value: "3" },
+      { label: "Sync", value: "Incremental" },
+      { label: "Web → Markdown", value: "Built-in" },
     ],
   },
   {
     id: "skills",
     icon: Puzzle,
     title: "Skills Hub",
-    subtitle: "Extend retrieval with the open standard",
+    subtitle: "Extend retrieval — and take action — with the open standard",
     description:
-      "Cortex implements the agentskills.io open standard. Skills are lightweight instruction files that teach the retrieval engine new domain capabilities. Install a skill and every agent querying your Cortex gains that expertise instantly.",
+      "Cortex implements the agentskills.io open standard. Skills are lightweight instruction files that teach the retrieval engine new domain capabilities — and with the built-in http_request tool, they let your agent take real actions on external APIs, like creating tickets or opening PRs. Install a skill and every agent querying your Cortex gains that capability instantly.",
     capabilities: [
       "agentskills.io open standard — supported by 30+ agent products",
-      "Install skills to add domain expertise (legal, compliance, engineering)",
+      "Built-in http_request tool — skills act on external APIs, not just retrieve",
+      "Setup Wizard configures a skill's tokens and URLs in seconds — no .env edits",
       "Author custom skills in minutes with SKILL.md files",
-      "Progressive disclosure — skills load on demand, not upfront",
-      "Version-controlled, auditable, portable",
+      "Auto-activated, version-controlled, auditable, and portable",
     ],
     metrics: [
       { label: "Compatible agents", value: "30+" },
@@ -99,10 +141,10 @@ export const detailedFeatures = [
     title: "App Ecosystem",
     subtitle: "A marketplace that deepens your graph",
     description:
-      "Browse a growing library of apps that plug into your knowledge graph. Source apps ingest knowledge from YouTube, the web, and more. Workflow apps unlock better interfaces and integrations. Every app you launch feeds the graph, and the graph gets smarter with every document.",
+      "Browse a growing library of apps that plug into your knowledge graph. Source apps ingest knowledge from YouTube and more. Workflow apps unlock better interfaces and integrations. Every app you launch feeds the graph, and the graph gets smarter with every document.",
     capabilities: [
-      "Source apps for YouTube, web crawling, and more",
-      "Workflow apps for dashboards, exports, and integrations",
+      "Source apps for YouTube and more",
+      "Workflow apps for chat, dashboards, and integrations",
       "Unlock premium apps with an additional payment",
       "Request custom apps built for your team",
       "New apps added continuously",
@@ -119,13 +161,13 @@ export const detailedFeatures = [
     title: "API-First Architecture",
     subtitle: "Connect any agent, any framework, any model",
     description:
-      "60+ REST endpoints with full OpenAPI documentation. Integrate Cortex into any agent framework, build custom interfaces, or wire it into existing pipelines. When you switch stacks, the knowledge graph comes with you.",
+      "60+ REST endpoints with full OpenAPI documentation. Integrate Cortex into any agent framework, build custom interfaces, or wire it into existing pipelines. When you switch stacks, the knowledge graph comes with you — full instance export and import included.",
     capabilities: [
       "60+ REST API endpoints",
       "Full OpenAPI/Swagger documentation",
-      "Webhook support for events",
-      "Background task tracking",
-      "Comprehensive error handling",
+      "Streaming responses (SSE) for chat and deep research",
+      "Background task tracking and per-key usage analytics",
+      "Full instance export/import for portability",
     ],
     metrics: [
       { label: "Endpoints", value: "60+" },
@@ -139,17 +181,17 @@ export const detailedFeatures = [
     title: "Enterprise Security",
     subtitle: "Agent infrastructure you can trust in production",
     description:
-      "Built-in prompt injection protection, granular API key permissions, audit logging, and secure session management. Deploy agent memory infrastructure with confidence.",
+      "Built-in prompt injection protection, granular API key permissions, usage tracking, and secure session management. Deploy agent memory infrastructure with confidence.",
     capabilities: [
       "Prompt injection protection built-in",
       "API key authentication with roles",
-      "Granular permissions (read, write, delete, admin)",
+      "Granular permissions (read, manage, admin)",
+      "Per-key rate limiting and usage analytics",
       "Key expiration and rotation",
-      "Secure session management",
     ],
     metrics: [
       { label: "Prompt guard", value: "Active" },
-      { label: "Permission levels", value: "4" },
+      { label: "Permission levels", value: "3" },
       { label: "Key expiry", value: "Custom" },
     ],
   },
@@ -159,17 +201,17 @@ export const detailedFeatures = [
     title: "Ask AI",
     subtitle: "Natural language Q&A for humans and agents alike",
     description:
-      "Ask questions about your knowledge base and get accurate, cited answers. Streaming responses, multi-step agentic reasoning, and conversation history — ready for both human users and agent pipelines.",
+      "Ask questions about your knowledge base and get accurate, cited answers. Streaming responses, multi-step deep research, and conversation memory that persists across sessions — ready for both human users and agent pipelines.",
     capabilities: [
       "Natural language question answering",
       "Source citations with every answer",
       "Streaming responses for real-time UX",
-      "Agentic mode with multi-step reasoning",
-      "Conversation history for context",
+      "Deep Research mode for multi-step reasoning — toggle on at any time",
+      "Conversation memory across sessions (context curator)",
     ],
     metrics: [
-      { label: "Agentic steps", value: "3 max" },
-      { label: "History length", value: "6 msgs" },
+      { label: "Citations", value: "Always" },
+      { label: "Research mode", value: "Deep" },
       { label: "Streaming", value: "Yes" },
     ],
   },

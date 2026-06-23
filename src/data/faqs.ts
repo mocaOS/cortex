@@ -12,12 +12,12 @@ export const faqs = [
   {
     question: "What file formats do you support?",
     answer:
-      "Cortex supports PDF, DOCX (Word), TXT, and Markdown files. Documents are automatically processed, chunked, and embedded. We're constantly adding support for more formats including spreadsheets, presentations, and web pages.",
+      "Cortex supports PDF, DOCX (Word), PPTX (PowerPoint), TXT, and Markdown files, plus images inside documents via built-in vision analysis. Beyond uploads, built-in Web Import pulls in any web page, and Git Integration syncs code, docs, and wikis from GitHub, GitLab, and Gitea. Documents are automatically processed, chunked, and embedded.",
   },
   {
     question: "Can I use Cortex with my existing LLM?",
     answer:
-      "Yes. Cortex works with OpenAI, Anthropic Claude, and any LLM via LiteLLM. Bring your own API key or use our hosted inference.",
+      "Yes. Cortex works with any OpenAI-compatible API — OpenAI, Anthropic Claude, Venice, or local models via vLLM/Ollama and LiteLLM. Bring your own API key or use our hosted inference. Q&A, extraction, relationships, vision, and embeddings each get an independently configurable model slot.",
   },
   {
     question: "Is my data secure?",
@@ -27,12 +27,12 @@ export const faqs = [
   {
     question: "Do you offer self-hosted options?",
     answer:
-      "Yes. Cortex is built on open-source MOCA Library, which you can deploy on your own infrastructure. The cloud offering provides managed infrastructure, automatic updates, and premium support. Enterprise customers can also get dedicated single-tenant deployments.",
+      "Yes. Cortex is open-source (github.com/mocaOS/cortex-app) and deploys on your own infrastructure with Docker Compose — Coolify and Dokploy are supported out of the box. The cloud offering provides managed infrastructure, automatic updates, and premium support. Enterprise customers can also get dedicated single-tenant deployments.",
   },
   {
     question: "What apps are available?",
     answer:
-      "Cortex offers a growing library of apps in two categories. Source apps ingest knowledge from platforms like YouTube, the web, and your GitHub repositories into your knowledge graph. Workflow apps — like the Chat Interface — provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with additional payment. New apps are added continuously.",
+      "Web Import and Git Integration are built into Cortex, so the web and your GitHub/GitLab/Gitea repos are first-class sources out of the box. Around that core is a growing library of apps in two categories: source apps that ingest from platforms like YouTube, and workflow apps — like the Chat Interface — that provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with additional payment. New apps are added continuously.",
   },
   {
     question: "Can I request a custom app?",
