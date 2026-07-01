@@ -14,6 +14,7 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 - Portability: Full instance export/import — the knowledge graph travels with you across stacks
 - Skill System: Bi-directional, open skill format (agentskills.io) with a built-in http_request tool so skills take real actions on external APIs; a Setup Wizard handles config. Install skills into Cortex to extend it, or drop the Cortex skill into any agent so it gains your organization's memory. Discoverable via https://cortexskills.org
 - Hermes Agent: The recommended open-source agent harness (by Nous Research, https://hermes-agent.nousresearch.com/) for running agents on top of Cortex. Install the open-standard Cortex skill and Hermes gains your knowledge graph as long-term memory, persisting and improving across sessions.
+- Multi-User by Design: A single Cortex instance serves many people three ways — (1) Cortex Chat, a companion multi-tenant chat app (a separate frontend that connects to your instance via REST) where an admin provisions an account per employee and each person's conversations are saved to their own history; (2) wiring Cortex into the personal agents your team already runs so every reply carries company context; (3) embedding Cortex in applications you ship to your own B2C customers via the REST APIs
 - Collections & Access Control: Organize knowledge into scoped collections with granular API key permissions
 - Enterprise Security: Encryption at rest and in transit, prompt injection protection, audit logging
 

@@ -7,6 +7,7 @@ import { Flywheel } from "@/components/sections/flywheel";
 import { SkillIntegration } from "@/components/sections/skill-integration";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Audience } from "@/components/sections/audience";
+import { ServeEveryone } from "@/components/sections/serve-everyone";
 import { Features } from "@/components/sections/features";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
@@ -25,6 +26,7 @@ export default function Home() {
       <SkillIntegration />
       <HowItWorks />
       <Audience />
+      <ServeEveryone />
       <PricingForShipping />
       <Features />
       <FAQ />

@@ -30,6 +30,7 @@ const audiences = [
       "Managed knowledge graph with zero operational overhead",
       "Upload documents, run the pipeline, agents know your organization",
       "When a senior engineer leaves, their knowledge stays",
+      "Provision an account for every employee in the companion Cortex Chat app",
       "Multi-tenant collections for teams, clients, and projects",
       "Admin dashboard with visibility, control, and API key management",
     ],

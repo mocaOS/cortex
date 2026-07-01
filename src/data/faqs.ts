@@ -5,6 +5,11 @@ export const faqs = [
       "Cortex gives every AI agent in your organization a living, traversable knowledge graph built from your documents, continuously updated, and accessible from any framework, any model, any pipeline. It's the memory backend that closes the gap between what the internet knows and what your organization knows. Around the core graph is a growing library of apps that ingest knowledge from more sources and unlock better workflows.",
   },
   {
+    question: "Can one Cortex instance serve my whole team — or my customers?",
+    answer:
+      "Yes. A single Cortex instance is shared infrastructure for as many people as you need, in three ways. Admins can create an account for every employee in the companion Cortex Chat app, where each person gets their own login and saved conversation history. You can wire Cortex into the personal agents your team already runs — Claude Code, Cursor, Hermes, or your own — so every reply carries your company context. Or you can embed Cortex in the applications you ship to your own B2C customers via the 60+ REST APIs. Collections and granular API key permissions control who can access which knowledge.",
+  },
+  {
     question: "How is Cortex different from a vector database?",
     answer:
       "Vector databases store embeddings for similarity search — but they can't traverse relationships, discover communities, or reason across multiple documents. Cortex builds a full knowledge graph with entities, relationships, and semantic structure. Our hybrid search combines vector, keyword, and graph traversal in a single call, with cross-encoder re-ranking. The graph accumulates value over time — entity relationships, community clusters, cross-document connections — that cannot be replicated by a raw vector store.",
@@ -32,7 +37,7 @@ export const faqs = [
   {
     question: "What apps are available?",
     answer:
-      "Web Import and Git Integration are built into Cortex, so the web and your GitHub/GitLab/Gitea repos are first-class sources out of the box. Around that core is a growing library of apps in two categories: source apps that ingest from platforms like YouTube, and workflow apps — like the Chat Interface — that provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with additional payment. New apps are added continuously.",
+      "Web Import and Git Integration are built into Cortex, so the web and your GitHub/GitLab/Gitea repos are first-class sources out of the box. Around that core is a growing library of apps in two categories: source apps that ingest from platforms like YouTube, and workflow apps — like the companion Cortex Chat — that provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with additional payment. New apps are added continuously.",
   },
   {
     question: "Can I request a custom app?",

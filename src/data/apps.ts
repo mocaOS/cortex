@@ -30,10 +30,10 @@ export const apps: App[] = [
   {
     id: "chat-interface",
     icon: MessageCircle,
-    name: "Chat Interface",
-    tagline: "Talk to your knowledge graph",
+    name: "Cortex Chat",
+    tagline: "A multi-user chat app for your whole team",
     description:
-      "A lightweight, responsive chat UI that connects to your Cortex instance via a read-only API key. Supports deep research mode, local storage for conversation history, and works on any device.",
+      "The multi-tenant chat app for Cortex. As an admin, provision an account for each team member and assign them to a group scoped to the collections they should see. Every conversation is saved to their own history and follows them across devices, with answers grounded in your knowledge graph — deep research mode, streaming, and inline citations included. No agent to build.",
     category: "workflow",
     badge: "Free",
   },

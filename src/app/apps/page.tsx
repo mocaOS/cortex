@@ -13,12 +13,12 @@ const appsFaqs = [
   {
     question: "What are Cortex apps?",
     answer:
-      "Cortex apps extend the platform in two ways: Source apps ingest knowledge from external platforms like YouTube into your knowledge graph (Web Import and Git Integration for GitHub, GitLab, and Gitea are built into Cortex). Workflow apps \u2014 like the Chat Interface \u2014 provide purpose-built interfaces for interacting with your knowledge.",
+      "Cortex apps extend the platform in two ways: Source apps ingest knowledge from external platforms like YouTube into your knowledge graph (Web Import and Git Integration for GitHub, GitLab, and Gitea are built into Cortex). Workflow apps \u2014 like the companion Cortex Chat \u2014 provide purpose-built interfaces for interacting with your knowledge.",
   },
   {
     question: "Are apps free?",
     answer:
-      "Many apps are free with any Cortex plan, including the Chat Interface and Hermes Agent — and Web Import and Git Integration are built into the platform. Premium apps like the YouTube Importer require additional payment.",
+      "Many apps are free with any Cortex plan, including Cortex Chat and Hermes Agent — and Web Import and Git Integration are built into the platform. Premium apps like the YouTube Importer require additional payment.",
   },
   {
     question: "Can I build custom apps?",
