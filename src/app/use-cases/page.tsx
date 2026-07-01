@@ -27,7 +27,7 @@ const useCasesFaqs = [
   {
     question: "How quickly can I get started?",
     answer:
-      "You can start ingesting documents and querying your knowledge graph within minutes. Cortex handles entity extraction, relationship mapping, and embedding automatically. The free tier includes 50 documents and 1,000 queries per month.",
+      "You can start ingesting documents and querying your knowledge graph within minutes. Cortex handles entity extraction, relationship mapping, and embedding automatically. A 7-day free trial lets you explore before upgrading to the Individual tier.",
   },
 ];
 

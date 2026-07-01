@@ -9,12 +9,12 @@ import { pricingTiers, pricingFaqs } from "@/data/pricing";
 export const metadata: Metadata = {
   title: "Pricing - Cortex",
   description:
-    "Simple, transparent pricing that scales with you. Start for free, then Individual at $24/month, Enthusiast at $99/month, and Business at $299/month — save 10% when you pay annually. The memory layer for your AI agents, with GraphRAG, hybrid search, and cited Q&A.",
+    "Simple, transparent pricing that scales with you. Start with a 7-day free trial, then Individual at $29/month, Enthusiast at $99/month, and Business at $299/month — save 10% when you pay annually. The memory layer for your AI agents, with GraphRAG, hybrid search, and cited Q&A.",
   openGraph: {
     images: ["/social-prev.jpg"],
     title: "Pricing - Cortex",
     description:
-      "Simple, transparent pricing that scales with you. Free to start — the memory layer for your AI agents.",
+      "Simple, transparent pricing that scales with you. 7-day free trial — the memory layer for your AI agents.",
   },
 };
 

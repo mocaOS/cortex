@@ -62,7 +62,7 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            Start for free. No credit card required.
+            Start with a 7-day free trial. No credit card required.
           </motion.p>
         </div>
       </div>

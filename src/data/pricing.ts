@@ -24,7 +24,9 @@ export const pricingTiers: PricingTier[] = [
   {
     name: "Free",
     price: "$0",
-    description: "For individuals exploring the intelligence ecosystem with limited usage.",
+    priceNote: "for 7 days",
+    badge: "7-day trial",
+    description: "A 7-day trial to explore the intelligence ecosystem. Upgrade to Individual to keep your instance running.",
     features: [
       "GraphRAG entity extraction",
       "Ask AI with citations",
@@ -38,7 +40,7 @@ export const pricingTiers: PricingTier[] = [
       queries: "1K",
       collections: "1",
     },
-    cta: "Get Started Free",
+    cta: "Start 7-Day Trial",
   },
   {
     name: "Individual",
@@ -54,7 +56,7 @@ export const pricingTiers: PricingTier[] = [
       "Email support",
     ],
     limits: {
-      files: "500",
+      files: "100",
       entities: "10K",
       queries: "10K",
       collections: "10",
@@ -164,6 +166,6 @@ export const pricingFaqs = [
   {
     question: "Is there a free tier?",
     answer:
-      "Yes! Our Free tier includes 20 files, 500 entities, 1K queries, and 1 collection—perfect for exploring and personal projects. No credit card required to get started.",
+      "We offer a 7-day free trial that includes 20 files, 500 entities, 1K queries, and 1 collection—perfect for exploring Cortex. After 7 days, upgrade to the Individual tier to keep your instance running. No credit card required to get started.",
   },
 ];

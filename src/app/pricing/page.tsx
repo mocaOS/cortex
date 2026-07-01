@@ -297,43 +297,6 @@ export default function PricingPage() {
               </ButtonLink>
             </div>
           </motion.div>
-
-          {/* Membership Notice */}
-          <motion.div 
-            className="mt-6 p-6 border border-accent/30 bg-accent/5"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-          >
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div>
-                <h4 className="text-lg font-semibold tracking-tight text-foreground mb-1">
-                  MOCA Flatrate
-                </h4>
-                <p className="text-muted-foreground text-sm">
-                  Free <span className="text-accent font-semibold">Enthusiast</span> for Community Members. Hold DeCC0 or stake $MOCA.
-                </p>
-              </div>
-              <div className="flex gap-4 text-sm font-mono text-foreground shrink-0">
-                <div className="text-center">
-                  <div className="text-foreground">3,000</div>
-                  <div className="text-xs text-muted-foreground">Files</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-foreground">100K</div>
-                  <div className="text-xs text-muted-foreground">Entities</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-foreground">100K</div>
-                  <div className="text-xs text-muted-foreground">Queries</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-foreground">100</div>
-                  <div className="text-xs text-muted-foreground">Collections</div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
