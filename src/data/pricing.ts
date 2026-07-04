@@ -77,7 +77,7 @@ export const pricingTiers: PricingTier[] = [
     ],
     limits: {
       files: "3,000",
-      entities: "100K",
+      entities: "50K",
       queries: "100K",
       collections: "100",
     },
@@ -98,9 +98,9 @@ export const pricingTiers: PricingTier[] = [
       "Dedicated support",
     ],
     limits: {
-      files: "25,000",
-      entities: "1M",
-      queries: "Unlimited",
+      files: "15,000",
+      entities: "250K",
+      queries: "500K",
       collections: "Unlimited",
     },
     cta: "Register Now",
