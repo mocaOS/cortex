@@ -87,8 +87,8 @@ export const pricingTiers: PricingTier[] = [
   },
   {
     name: "Business",
-    price: "$299",
-    monthlyPrice: 299,
+    price: "$349",
+    monthlyPrice: 349,
     priceNote: "/month",
     description: "For production workloads that demand performance, scale, and the full app library.",
     features: [
