@@ -101,7 +101,7 @@ export const pricingTiers: PricingTier[] = [
       files: "15,000",
       entities: "250K",
       queries: "500K",
-      collections: "Unlimited",
+      collections: "1,000",
     },
     cta: "Register Now",
   },
