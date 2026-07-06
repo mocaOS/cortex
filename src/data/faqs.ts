@@ -27,7 +27,7 @@ export const faqs = [
   {
     question: "Is my data secure?",
     answer:
-      "Cortex is self-hosted and open-source, so your documents and knowledge graph stay on your own infrastructure — your keys, your data. On top of that: API keys are hashed and can be scoped to specific collections with read or manage permissions, connector and skill secrets are encrypted at rest, and there's built-in prompt-injection protection plus per-key rate limiting and usage tracking. You bring your own LLM provider and keys, so nothing is sent anywhere you haven't configured. Enterprise plans add dedicated infrastructure and on-premise deployment options.",
+      "Yes — and it's layered. Every customer runs on an isolated instance with its own knowledge graph and store, so your data is never pooled with anyone else's (self-host on your own infrastructure, or a dedicated managed instance in the cloud). Questions are screened by layered prompt-injection defenses — pattern detection plus a dedicated classifier model — before they ever reach your data, untrusted document and web content is fenced so planted instructions can't hijack the agent, and ingested documents are scanned for hidden injection attempts. API keys are hashed and scoped to collections with read or manage permissions, connector and skill secrets are encrypted at rest, and you bring your own LLM provider keys — nothing is sent anywhere you haven't configured.",
   },
   {
     question: "Do you offer self-hosted options?",
