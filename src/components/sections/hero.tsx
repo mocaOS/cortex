@@ -43,7 +43,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.05 }}
           >
             Institutional memory for{" "}
-            <span className="text-accent">the agentic era</span>.
+            <span className="text-accent">the agentic era.</span>
           </motion.h1>
 
           {/* Subheadline */}
