@@ -24,14 +24,26 @@ export function Hero() {
 
       <div className="section-container py-20 md:py-28 lg:py-40">
         <div className="max-w-2xl">
+          {/* Eyebrow */}
+          <motion.span
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="w-8 h-px bg-accent" />
+            Knowledge Graph &middot; Agent Memory &middot; Institutional Scale
+          </motion.span>
+
           {/* Headline */}
           <motion.h1
             className="text-display-sm md:text-display lg:text-display-lg text-foreground mb-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
           >
-            The <span className="text-accent">memory layer</span> your agents are missing.
+            Institutional memory for{" "}
+            <span className="text-accent">the agentic era</span>.
           </motion.h1>
 
           {/* Subheadline */}
@@ -41,12 +53,11 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Cortex is the{" "}
-            <span className="text-accent font-medium">memory layer</span> for AI agents
-            &mdash; a shared{" "}
-            <span className="text-accent font-medium">knowledge graph</span> your agent can
-            read, write, and reason over to genuinely understand your product&apos;s world.
-            Integrates with any model and harness.
+            Cortex turns your organization&apos;s documents into a living{" "}
+            <span className="text-accent font-medium">knowledge graph</span> that every
+            agent, app, and teammate can read, write, and reason over &mdash; so your
+            collective knowledge compounds instead of walking out the door. Works with any
+            model and harness.
           </motion.p>
 
           {/* CTAs */}

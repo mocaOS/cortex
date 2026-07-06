@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Code, Building2 } from "lucide-react";
+import { Code, Building2, Users } from "lucide-react";
 import { motion } from "framer-motion";
 
 const audiences = [
@@ -35,6 +35,21 @@ const audiences = [
       "Admin dashboard with visibility, control, and API key management",
     ],
     cta: "When regulations change, you update one document and every agent reflects the change immediately.",
+  },
+  {
+    icon: Users,
+    label: "For Communities",
+    title: "Turn a community's collective knowledge into shared memory",
+    description:
+      "DAOs, open-source projects, and member organizations run on knowledge scattered across Discord, forums, docs, and people's heads. Cortex gives your community one curated graph its members — and their agents — can actually draw on.",
+    points: [
+      "Curate contributions into one growing, canonical knowledge graph",
+      "Give members their own accounts in the companion Cortex Chat app",
+      "Scope collections so groups see exactly the knowledge meant for them",
+      "Every member's agent answers with the community's context, not guesses",
+      "Grows with every source added — web pages, repos, and more",
+    ],
+    cta: "New members get up to speed from day one, and the knowledge outlasts any single contributor.",
   },
 ];
 
@@ -71,17 +86,18 @@ export function Audience() {
           <h2 className="text-display-sm md:text-display text-foreground mb-6">
             One platform,
             <br />
-            <span className="text-muted-foreground">two entry points</span>
+            <span className="text-muted-foreground">every institution</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">
-            Whether you&apos;re building agent infrastructure or deploying
-            knowledge across teams, Cortex meets you where you are.
+            Whether you&apos;re building agent infrastructure, running a company,
+            or curating a community&apos;s shared knowledge, Cortex meets you
+            where you are.
           </p>
         </div>
 
         {/* Audience Cards */}
         <motion.div
-          className="grid lg:grid-cols-2 gap-px bg-border"
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"

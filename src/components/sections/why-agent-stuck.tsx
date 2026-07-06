@@ -61,12 +61,12 @@ export function WhyAgentStuck() {
             <span className="text-accent">None of your context.</span>
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Your agent has the world&apos;s knowledge and{" "}
-            <span className="text-accent font-medium">none of yours</span>. The model is
-            brilliant &mdash; it just has no idea who your customers are, what your team
-            decided last quarter, or how your product actually works. Without a{" "}
-            <span className="text-accent font-medium">shared memory layer</span>, that gap
-            shows up the same three ways, every single time.
+            Every agent in your organization has the world&apos;s knowledge and{" "}
+            <span className="text-accent font-medium">none of yours</span>. The models are
+            brilliant &mdash; they just have no idea who your customers are, what your team
+            decided last quarter, or how your product actually works. Without{" "}
+            <span className="text-accent font-medium">shared institutional memory</span>,
+            that gap shows up the same three ways, every single time.
           </p>
         </div>
 

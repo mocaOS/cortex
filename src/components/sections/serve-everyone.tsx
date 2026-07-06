@@ -59,7 +59,7 @@ export function ServeEveryone() {
         <div className="max-w-4xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
-            One Instance, Everyone
+            One Instance &middot; Institutional Scale
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-6">
             Stand it up once.
@@ -70,8 +70,8 @@ export function ServeEveryone() {
             A single Cortex instance is shared infrastructure for as many people
             as you need. Give your whole team accounts in the companion chat app, plug
             it into the agents everyone already runs, or embed it in the products
-            you ship to customers &mdash; all reading and writing the same
-            knowledge graph.
+            you ship to customers &mdash; all reading and writing one growing
+            knowledge graph any agent or app in your organization can draw on.
           </p>
         </div>
 

@@ -26,14 +26,16 @@ export const metadata: Metadata = {
   applicationName: "Cortex",
   category: "technology",
   ...pageMetadata({
-    title: "Cortex — The Memory Layer for AI Agents",
+    title: "Cortex — Institutional Memory for the Agentic Era",
     description:
-      "The memory layer your agents are missing. Cortex is a shared knowledge graph your AI agents read, write, and reason over to genuinely understand your product’s world. Works with any model and harness. Start free — no credit card.",
+      "Cortex is institutional memory for the agentic era — a living knowledge graph built from your organization’s documents that every agent, app, and teammate can read, write, and reason over. Works with any model and harness. Start free — no credit card.",
     path: "/",
     image: "/background_01.jpg",
     imageAlt:
-      "Cortex — a shared knowledge graph that gives AI agents memory across any model and harness",
+      "Cortex — institutional memory for the agentic era: a shared knowledge graph every agent, app, and teammate can draw on",
     keywords: [
+      "institutional memory",
+      "organizational memory",
       "memory layer",
       "AI agent memory",
       "knowledge graph",
@@ -46,9 +48,9 @@ export const metadata: Metadata = {
       "agent knowledge base",
       "LLM memory",
     ],
-    ogTitle: "Cortex — The Memory Layer for AI Agents",
+    ogTitle: "Cortex — Institutional Memory for the Agentic Era",
     ogDescription:
-      "The memory layer your agents are missing. Cortex is a shared knowledge graph your agents read, write, and reason over \u2014 across any model and harness. Free to start.",
+      "A living knowledge graph built from your organization\u2019s documents that every agent, app, and teammate can read, write, and reason over \u2014 across any model and harness. Free to start.",
   }),
 };
 
