@@ -6,26 +6,11 @@ import { motion } from "framer-motion";
 
 const audiences = [
   {
-    icon: Code,
-    label: "For AI-Native Builders",
-    title: "The memory backend you build against once",
-    description:
-      "You've tried vector stores, built RAG pipelines, wired up agent frameworks. You know the problem: your retrieval layer is fragile, your memory doesn't persist across framework migrations, and every time a better model drops, you're rebuilding from scratch. Memory persists. Infrastructure doesn't.",
-    points: [
-      "60+ REST API endpoints with full OpenAPI docs",
-      "Hybrid search: vector, keyword, and graph traversal in a single call",
-      "Collections for per-agent, per-customer, per-use-case namespacing",
-      "Framework-agnostic — LangChain, CrewAI, AutoGen, or your own stack",
-      "Your knowledge graph persists independent of whichever framework you run today",
-    ],
-    cta: "When the next agent framework drops next month — and it will — you connect your existing Cortex instance to the new system in an afternoon.",
-  },
-  {
     icon: Building2,
     label: "For Enterprise Teams",
     title: "Make organizational memory survive beyond tenure",
     description:
-      "You're not building AI infrastructure. You're trying to make your teams faster, your customers better served, and your institutional knowledge survive beyond the people who carry it.",
+      "You want your teams faster, your customers better served, and your institutional knowledge to outlive the people who carry it — and be there the moment any agent, app, or teammate needs it.",
     points: [
       "Managed knowledge graph with zero operational overhead",
       "Upload documents, run the pipeline, agents know your organization",
@@ -50,6 +35,21 @@ const audiences = [
       "Grows with every source added — web pages, repos, and more",
     ],
     cta: "New members get up to speed from day one, and the knowledge outlasts any single contributor.",
+  },
+  {
+    icon: Code,
+    label: "For AI-Native Builders",
+    title: "The memory backend you build against once",
+    description:
+      "You've tried vector stores, RAG pipelines, and agent frameworks — and rebuilt from scratch every time a better model drops. Memory persists. Infrastructure doesn't.",
+    points: [
+      "60+ REST API endpoints with full OpenAPI docs",
+      "Hybrid search: vector, keyword, and graph traversal in a single call",
+      "Collections for per-agent, per-customer, per-use-case namespacing",
+      "Framework-agnostic — LangChain, CrewAI, AutoGen, or your own stack",
+      "Your knowledge graph persists independent of whichever framework you run today",
+    ],
+    cta: "When the next agent framework drops next month — and it will — you connect your existing Cortex instance to the new system in an afternoon.",
   },
 ];
 
