@@ -113,7 +113,6 @@ export const pricingTiers: PricingTier[] = [
       "Everything in Business",
       "Custom app development",
       "SLA guarantee",
-      "SSO/SAML",
       "Dedicated infrastructure",
       "On-premise option",
     ],
@@ -156,7 +155,7 @@ export const pricingFaqs = [
   {
     question: "What happens if I exceed my limits?",
     answer:
-      "We'll notify you as you approach limits. If you exceed your query limit, additional queries are billed at overage rates. File limit overages require an upgrade. We never delete your data.",
+      "We'll notify you as you approach your limits. If you hit your monthly query limit, new queries pause until the limit resets at the start of the next month or you upgrade. Reaching your file limit requires an upgrade to add more. We never delete your data.",
   },
   {
     question: "Do you offer discounts for startups or nonprofits?",

@@ -32,7 +32,7 @@ const featuresFaqs = [
   {
     question: "How does Cortex handle security?",
     answer:
-      "Cortex provides encryption at rest and in transit, built-in prompt injection protection, granular API key permissions, and audit logging. Enterprise plans include SOC 2 compliance, SSO integration, and dedicated infrastructure options.",
+      "Cortex is self-hosted, so your documents and knowledge graph stay on your own infrastructure. It ships with built-in prompt-injection protection, API keys that are hashed and can be scoped to specific collections with read or manage permissions, encrypted connector and skill secrets, key expiration and rotation, and per-key rate limiting and usage tracking. Because you bring your own LLM provider and keys, you decide exactly where inference runs. Enterprise plans add dedicated infrastructure and on-premise deployment options.",
   },
 ];
 

@@ -21,7 +21,7 @@ const valueProps = [
     icon: Store,
     title: "Memory that grows with every source",
     description:
-      "Connect YouTube, the web, Slack, and more. Every source you add deepens your organizational memory \u2014 and every agent in your stack gets smarter because of it.",
+      "Connect the web, your Git repos, YouTube, and more. Every source you add deepens your organizational memory \u2014 and every agent in your stack gets smarter because of it.",
   },
 ];
 

@@ -184,14 +184,14 @@ export const detailedFeatures = [
       "Built-in prompt injection protection, granular API key permissions, usage tracking, and secure session management. Deploy agent memory infrastructure with confidence.",
     capabilities: [
       "Prompt injection protection built-in",
-      "API key authentication with roles",
-      "Granular permissions (read, manage, admin)",
+      "API key authentication with scoped permissions",
+      "Collection-scoped keys with read or manage access",
       "Per-key rate limiting and usage analytics",
       "Key expiration and rotation",
     ],
     metrics: [
       { label: "Prompt guard", value: "Active" },
-      { label: "Permission levels", value: "3" },
+      { label: "Permission levels", value: "2" },
       { label: "Key expiry", value: "Custom" },
     ],
   },

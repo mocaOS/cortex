@@ -16,7 +16,7 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 - Hermes Agent: The recommended open-source agent harness (by Nous Research, https://hermes-agent.nousresearch.com/) for running agents on top of Cortex. Install the open-standard Cortex skill and Hermes gains your knowledge graph as long-term memory, persisting and improving across sessions.
 - Multi-User by Design: A single Cortex instance serves many people three ways — (1) Cortex Chat, a companion multi-tenant chat app (a separate frontend that connects to your instance via REST) where an admin provisions an account per employee and each person's conversations are saved to their own history; (2) wiring Cortex into the personal agents your team already runs so every reply carries company context; (3) embedding Cortex in applications you ship to your own B2C customers via the REST APIs
 - Collections & Access Control: Organize knowledge into scoped collections with granular API key permissions
-- Enterprise Security: Encryption at rest and in transit, prompt injection protection, audit logging
+- Security: Self-hosted (your infrastructure, your keys, your data), built-in prompt injection protection, hashed API keys with collection-scoped read/manage permissions, encrypted connector and skill secrets, per-key rate limiting and usage tracking
 
 ## Use Cases
 - AI agent memory infrastructure
@@ -30,7 +30,7 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 ## Pages
 - Home — the memory layer for AI agents: https://cortex.eco
 - Features — knowledge graph, hybrid search, cited Q&A, skills, 60+ APIs: https://cortex.eco/features
-- Pricing — 7-day free trial, then upgrade to Individual $29/mo, Enthusiast $99/mo, Business $299/mo: https://cortex.eco/pricing
+- Pricing — 7-day free trial, then upgrade to Individual $29/mo, Enthusiast $99/mo, Business $349/mo: https://cortex.eco/pricing
 - Use Cases — support sync, incident response, sales enablement, shared agent memory: https://cortex.eco/use-cases
 - Apps — built-in Web Import and Git Integration, plus apps like the YouTube Importer and workflow apps like Hermes Agent: https://cortex.eco/apps
 - About — mission and the Museum of Crypto Art ecosystem: https://cortex.eco/about

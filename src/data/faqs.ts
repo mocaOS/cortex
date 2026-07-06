@@ -27,7 +27,7 @@ export const faqs = [
   {
     question: "Is my data secure?",
     answer:
-      "Absolutely. Your data is encrypted at rest and in transit. We include built-in prompt injection protection, granular API key permissions, and audit logging. Enterprise plans include SOC 2 compliance, SSO, and dedicated infrastructure options.",
+      "Cortex is self-hosted and open-source, so your documents and knowledge graph stay on your own infrastructure — your keys, your data. On top of that: API keys are hashed and can be scoped to specific collections with read or manage permissions, connector and skill secrets are encrypted at rest, and there's built-in prompt-injection protection plus per-key rate limiting and usage tracking. You bring your own LLM provider and keys, so nothing is sent anywhere you haven't configured. Enterprise plans add dedicated infrastructure and on-premise deployment options.",
   },
   {
     question: "Do you offer self-hosted options?",

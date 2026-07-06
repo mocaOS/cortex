@@ -383,7 +383,6 @@ export default function PricingPage() {
                   { feature: "Advanced Security", free: false, individual: false, enthusiast: false, business: true, enterprise: true },
                   { feature: "Dedicated Support", free: false, individual: false, enthusiast: false, business: true, enterprise: true },
                   { feature: "Custom Integrations", free: false, individual: false, enthusiast: false, business: false, enterprise: true },
-                  { feature: "SSO/SAML", free: false, individual: false, enthusiast: false, business: false, enterprise: true },
                   { feature: "SLA Guarantee", free: false, individual: false, enthusiast: false, business: false, enterprise: true },
                   { feature: "On-Premise Option", free: false, individual: false, enthusiast: false, business: false, enterprise: true },
                 ].map((row, index) => (
