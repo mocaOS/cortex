@@ -44,7 +44,7 @@ export function CTA() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <ButtonLink
-              href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
+              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
               variant="secondary"
               size="lg"
               className="border-background text-background hover:bg-background hover:text-foreground"

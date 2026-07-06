@@ -259,7 +259,7 @@ export default function PricingPage() {
 
                   {/* CTA */}
                   <ButtonLink
-                    href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
+                    href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
                     variant={tier.highlighted ? "secondary" : "outline"}
                     className="w-full justify-center"
                   >
@@ -490,7 +490,7 @@ export default function PricingPage() {
             Register now for early access and special beta pricing.
           </p>
           <ButtonLink
-            href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
+            href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
             variant="secondary"
             size="lg"
             className="border-background text-background hover:bg-background hover:text-foreground"

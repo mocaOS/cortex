@@ -427,7 +427,7 @@ export default function CompareVectorDatabasesPage() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink
-              href="https://app.cortex.eco" target="_blank" rel="noopener noreferrer"
+              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
               variant="ghost"
               size="lg"
               className="text-background/70 hover:text-background"
