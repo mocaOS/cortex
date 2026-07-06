@@ -32,7 +32,7 @@ export const faqs = [
   {
     question: "Am I locked into the Cortex cloud?",
     answer:
-      "No — and this is a deliberate difference from purely cloud-based tools that trap your data in their systems. Cortex is open-source (github.com/mocaOS/cortex-app), so the same software that runs your managed cloud instance also runs on your own infrastructure with Docker Compose — Coolify and Dokploy are supported out of the box. Start building in the Cortex cloud today, and if you later need everything on-premises, full export/import moves your entire knowledge graph to your own servers — no proprietary format, no re-ingestion from scratch. For teams that want a hand, we can turn this into a project-based engagement where our team stands Cortex up on your infrastructure and maintains it for you. The cloud is a convenience, not a cage.",
+      "No — and this is a deliberate difference from purely cloud-based tools that trap your data in their systems. Cortex is open-source (github.com/mocaOS/cortex-app), so the same software that runs your managed cloud instance also runs on your own infrastructure with Docker Compose — Coolify and Dokploy are supported out of the box. Start building in the Cortex cloud today, and if you later need everything on-premises, full export/import moves your entire knowledge graph to your own servers — no proprietary format, no re-ingestion from scratch. For teams that want a hand, we can turn this into a project-based engagement where our team sets Cortex up on your infrastructure and maintains it for you. The cloud is a convenience, not a cage.",
   },
   {
     question: "What apps are available?",

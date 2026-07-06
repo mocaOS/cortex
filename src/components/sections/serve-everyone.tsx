@@ -62,7 +62,7 @@ export function ServeEveryone() {
             One Instance &middot; Institutional Scale
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-6">
-            Stand it up once.
+            Set it up once.
             <br />
             <span className="text-accent">Serve everyone.</span>
           </h2>
