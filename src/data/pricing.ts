@@ -68,10 +68,10 @@ export const pricingTiers: PricingTier[] = [
     price: "$99",
     monthlyPrice: 99,
     priceNote: "/month",
-    description: "For power users who need more storage, premium apps, and priority support.",
+    description: "For power users who need more storage and priority support.",
     features: [
       "Everything in Individual",
-      "Free + select premium apps",
+      "Free apps included",
       "Priority support",
       "Usage analytics",
     ],
@@ -90,11 +90,10 @@ export const pricingTiers: PricingTier[] = [
     price: "$349",
     monthlyPrice: 349,
     priceNote: "/month",
-    description: "For production workloads that demand performance, scale, and the full app library.",
+    description: "For production workloads that demand performance and scale.",
     features: [
       "Everything in Enthusiast",
-      "All premium apps included",
-      "Advanced security",
+      "Free apps included",
       "Dedicated support",
     ],
     limits: {

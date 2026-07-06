@@ -145,13 +145,13 @@ export const detailedFeatures = [
     capabilities: [
       "Source apps for YouTube and more",
       "Workflow apps for chat, dashboards, and integrations",
-      "Unlock premium apps with an additional payment",
+      "Premium apps for extra reach and capabilities — coming soon",
       "Request custom apps built for your team",
       "New apps added continuously",
     ],
     metrics: [
       { label: "Free apps", value: "Included" },
-      { label: "Premium apps", value: "Optional" },
+      { label: "Premium apps", value: "Coming soon" },
       { label: "Custom apps", value: "On request" },
     ],
   },

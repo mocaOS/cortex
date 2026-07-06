@@ -18,7 +18,7 @@ const appsFaqs = [
   {
     question: "Are apps free?",
     answer:
-      "Many apps are free with any Cortex plan, including Cortex Chat and Hermes Agent — and Web Import and Git Integration are built into the platform. Premium apps like the YouTube Importer require additional payment.",
+      "Yes. Every app available today is free with any Cortex plan, including Cortex Chat and Hermes Agent — and Web Import and Git Integration are built right into the platform. A tier of premium apps is on the way, like the upcoming YouTube Importer, built to give your Cortex instance additional reach and capabilities.",
   },
   {
     question: "Can I build custom apps?",
@@ -105,8 +105,8 @@ export default function AppsPage() {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               Ingest knowledge from more sources. Unlock better workflows.
-              Browse free and premium apps, or request a custom build for your
-              team.
+              Explore the app library &mdash; with premium apps on the way &mdash;
+              or request a custom build for your team.
             </motion.p>
           </div>
         </div>
@@ -149,12 +149,14 @@ export default function AppsPage() {
                     />
                     <span
                       className={`text-xs font-mono uppercase tracking-wider px-2 py-1 ${
-                        app.badge === "Premium"
-                          ? "bg-accent/10 text-accent"
-                          : "bg-foreground/5 text-muted-foreground"
+                        app.comingSoon
+                          ? "border border-border text-muted-foreground"
+                          : app.badge === "Premium"
+                            ? "bg-accent/10 text-accent"
+                            : "bg-foreground/5 text-muted-foreground"
                       }`}
                     >
-                      {app.badge}
+                      {app.comingSoon ? "Coming Soon" : app.badge}
                     </span>
                   </div>
 
@@ -405,10 +407,9 @@ export default function AppsPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Describe the app you need, receive a quote, and we build it for
-              your team. Whether it&apos;s a proprietary data source, a custom
-              dashboard, or a bespoke workflow — same seamless payment flow as
-              premium apps.
+              Describe the app you need and we build it for your team. Whether
+              it&apos;s a proprietary data source, a custom dashboard, or a
+              bespoke workflow — tailored to your knowledge graph.
             </motion.p>
             <motion.div
               className="flex flex-col sm:flex-row gap-4 justify-center"

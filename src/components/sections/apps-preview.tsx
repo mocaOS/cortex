@@ -74,12 +74,14 @@ export function AppsPreview() {
                   />
                   <span
                     className={`text-xs font-mono uppercase tracking-wider px-2 py-1 ${
-                      app.badge === "Premium"
-                        ? "bg-accent/10 text-accent"
-                        : "bg-foreground/5 text-muted-foreground"
+                      app.comingSoon
+                        ? "border border-border text-muted-foreground"
+                        : app.badge === "Premium"
+                          ? "bg-accent/10 text-accent"
+                          : "bg-foreground/5 text-muted-foreground"
                     }`}
                   >
-                    {app.badge}
+                    {app.comingSoon ? "Coming Soon" : app.badge}
                   </span>
                 </div>
 
@@ -125,8 +127,8 @@ export function AppsPreview() {
                 Need something custom?
               </h4>
               <p className="text-muted-foreground text-sm">
-                Describe the app you need, receive a quote, and we build it for
-                your team. Same seamless payment flow as premium apps.
+                Describe the app you need and we build it for your team,
+                tailored to your knowledge graph.
               </p>
             </div>
             <Link

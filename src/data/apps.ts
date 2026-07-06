@@ -14,6 +14,8 @@ export interface App {
   description: string;
   category: "source" | "workflow";
   badge: "Free" | "Premium";
+  /** Not yet available — renders a "Coming Soon" badge and marks the app as unreleased. */
+  comingSoon?: boolean;
 }
 
 export const apps: App[] = [
@@ -56,6 +58,7 @@ export const apps: App[] = [
       "Paste a YouTube channel URL and Cortex transcribes every video, converts them to structured markdown, and feeds them into your knowledge graph via API. Hours of video become queryable knowledge in minutes.",
     category: "source",
     badge: "Premium",
+    comingSoon: true,
   },
   {
     id: "hermes-agent",

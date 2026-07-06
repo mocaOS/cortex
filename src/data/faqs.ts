@@ -37,11 +37,11 @@ export const faqs = [
   {
     question: "What apps are available?",
     answer:
-      "Web Import and Git Integration are built into Cortex, so the web and your GitHub/GitLab/Gitea repos are first-class sources out of the box. Around that core is a growing library of apps in two categories: source apps that ingest from platforms like YouTube, and workflow apps — like the companion Cortex Chat — that provide better interfaces and integrations. Some apps are free with any plan, while premium apps can be unlocked with additional payment. New apps are added continuously.",
+      "Web Import and Git Integration are built into Cortex, so the web and your GitHub/GitLab/Gitea repos are first-class sources out of the box. Around that core is a growing library of apps in two categories: source apps that ingest from platforms like YouTube, and workflow apps — like the companion Cortex Chat — that provide better interfaces and integrations. Every app available today is free with your plan, and a tier of premium apps is on the way to give your Cortex instance additional leverage and reach. New apps are added continuously.",
   },
   {
     question: "Can I request a custom app?",
     answer:
-      "Yes. If you need an app tailored to your organization — whether it's a proprietary data source integration, a custom dashboard, or a bespoke workflow — you can submit a request describing what you need. Our team will provide a quote, and once accepted, payment is handled through the same flow used for premium apps. Enterprise clients can also include custom app development as part of their plan.",
+      "Yes. If you need an app tailored to your organization — whether it's a proprietary data source integration, a custom dashboard, or a bespoke workflow — you can submit a request describing what you need, and our team will scope it with you. Enterprise clients can also include custom app development as part of their plan.",
   },
 ];
