@@ -27,12 +27,12 @@ export const faqs = [
   {
     question: "Is my data secure?",
     answer:
-      "Yes — and it's layered. Every customer runs on an isolated instance with its own knowledge graph and store, so your data is never pooled with anyone else's (self-host on your own infrastructure, or a dedicated managed instance in the cloud). Questions are screened by layered prompt-injection defenses — pattern detection plus a dedicated classifier model — before they ever reach your data, untrusted document and web content is fenced so planted instructions can't hijack the agent, and ingested documents are scanned for hidden injection attempts. API keys are hashed and scoped to collections with read or manage permissions, connector and skill secrets are encrypted at rest, and you bring your own LLM provider keys — nothing is sent anywhere you haven't configured.",
+      "Yes — and it starts with isolation. Cortex is delivered as a managed agent service: every cloud customer runs in their own dedicated, dockerized instance on our servers, with its own knowledge graph and store, so your data is never pooled or co-mingled with anyone else's (and you can move that same instance to your own infrastructure at any time — see vendor lock-in below). On top of that, questions are screened by layered prompt-injection defenses — pattern detection plus a dedicated classifier model — before they ever reach your data, untrusted document and web content is fenced so planted instructions can't hijack the agent, and ingested documents are scanned for hidden injection attempts. API keys are hashed and scoped to collections with read or manage permissions, connector and skill secrets are encrypted at rest, and you bring your own LLM provider keys — nothing is sent anywhere you haven't configured.",
   },
   {
-    question: "Do you offer self-hosted options?",
+    question: "Am I locked into the Cortex cloud?",
     answer:
-      "Yes. Cortex is open-source (github.com/mocaOS/cortex-app) and deploys on your own infrastructure with Docker Compose — Coolify and Dokploy are supported out of the box. The cloud offering provides managed infrastructure, automatic updates, and premium support. Enterprise customers can also get dedicated single-tenant deployments.",
+      "No — and this is a deliberate difference from purely cloud-based tools that trap your data in their systems. Cortex is open-source (github.com/mocaOS/cortex-app), so the same software that runs your managed cloud instance also runs on your own infrastructure with Docker Compose — Coolify and Dokploy are supported out of the box. Start building in the Cortex cloud today, and if you later need everything on-premises, full export/import moves your entire knowledge graph to your own servers — no proprietary format, no re-ingestion from scratch. For teams that want a hand, we can turn this into a project-based engagement where our team stands Cortex up on your infrastructure and maintains it for you. The cloud is a convenience, not a cage.",
   },
   {
     question: "What apps are available?",
