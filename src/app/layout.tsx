@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/json-ld";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
+import { RYBBIT_ENABLED, RYBBIT_SITE_ID } from "@/lib/rybbit";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -78,6 +80,15 @@ export default function RootLayout({
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
           }}
         />
+        {/* Rybbit analytics — same-origin via next.config rewrites (ad-blocker
+            resistant); auto-tracks App Router route changes. */}
+        {RYBBIT_ENABLED && (
+          <Script
+            src="/api/script.js"
+            data-site-id={RYBBIT_SITE_ID}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
