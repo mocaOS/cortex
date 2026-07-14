@@ -31,7 +31,6 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 - Home — the memory layer for AI agents: https://cortex.eco
 - Features — knowledge graph, hybrid search, cited Q&A, skills, 60+ APIs: https://cortex.eco/features
 - Pricing — 7-day free trial, then upgrade to Individual $29/mo, Enthusiast $99/mo, Business $349/mo: https://cortex.eco/pricing
-- Use Cases — support sync, incident response, sales enablement, shared agent memory: https://cortex.eco/use-cases
 - Apps — built-in Web Import and Git Integration, plus apps like the YouTube Importer and workflow apps like Hermes Agent: https://cortex.eco/apps
 - About — mission and the Museum of Crypto Art ecosystem: https://cortex.eco/about
 - Contact — sales, support, and partnerships: https://cortex.eco/contact

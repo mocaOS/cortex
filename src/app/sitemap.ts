@@ -18,7 +18,6 @@ const routes: Entry[] = [
   { path: "", changeFrequency: "weekly", priority: 1.0, image: "/background_01.jpg" },
   { path: "/features", changeFrequency: "weekly", priority: 0.9, image: "/Background_07.jpeg" },
   { path: "/pricing", changeFrequency: "weekly", priority: 0.9, image: "/Background_03.jpg" },
-  { path: "/use-cases", changeFrequency: "weekly", priority: 0.9, image: "/Background_02.jpg" },
   { path: "/apps", changeFrequency: "weekly", priority: 0.8, image: "/Background_04.jpg" },
   { path: "/about", changeFrequency: "monthly", priority: 0.8, image: "/Background_05.jpg" },
   { path: "/contact", changeFrequency: "monthly", priority: 0.7, image: "/Background_06.jpg" },

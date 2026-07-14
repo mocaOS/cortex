@@ -10,7 +10,6 @@ const footerLinks: Record<
   { href: string; label: string; external?: boolean }[]
 > = {
   product: [
-    { href: "/use-cases", label: "Use Cases" },
     { href: "/apps", label: "Apps" },
     { href: "/pricing", label: "Pricing" },
     { href: "/features", label: "Features" },
