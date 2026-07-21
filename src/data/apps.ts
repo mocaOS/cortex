@@ -6,6 +6,9 @@ import {
   Archive,
   Cloud,
   Box,
+  HardDrive,
+  Server,
+  Triangle,
 } from "lucide-react";
 
 /**
@@ -42,12 +45,39 @@ export const registryApps: RegistryApp[] = [
     repo: "https://github.com/mocaOS/cortex-app-dropbox",
   },
   {
+    id: "gdrive-sync",
+    icon: Triangle,
+    name: "Google Drive Sync",
+    tagline: "Share a folder, and it's in the graph",
+    description:
+      "No OAuth consent screens, no app verification: your instance gets its own service account, and anyone — Workspace or personal Gmail — simply shares Drive folders with its email address, like sharing with a colleague. Regular files sync as-is; Docs, Sheets, and Slides arrive as PDFs.",
+    repo: "https://github.com/mocaOS/cortex-app-gdrive",
+  },
+  {
+    id: "onedrive-sync",
+    icon: HardDrive,
+    name: "OneDrive Sync",
+    tagline: "Your OneDrive folders, tracked by change feed",
+    description:
+      "Connect with a simple device code — no client secret, no redirect servers — and Microsoft Graph's own change feed tells Cortex exactly what changed. New and edited files land in your knowledge graph on a schedule; updated files replace their previous version.",
+    repo: "https://github.com/mocaOS/cortex-app-onedrive",
+  },
+  {
+    id: "webdav-sync",
+    icon: Server,
+    name: "WebDAV Sync",
+    tagline: "One app for a whole world of storage",
+    description:
+      "Sync folders from anything that speaks WebDAV: Nextcloud, ownCloud, Synology and QNAP NAS boxes, Koofr, pCloud, GMX & WEB.DE, Telekom MagentaCLOUD, HiDrive, Infomaniak kDrive, Fastmail, Yandex Disk, Hetzner, Seafile — plus self-hosted servers like rclone and dufs. One protocol, dozens of providers.",
+    repo: "https://github.com/mocaOS/cortex-app-webdav",
+  },
+  {
     id: "paperless-sync",
     icon: Archive,
     name: "Paperless Sync",
     tagline: "Your document archive becomes living knowledge",
     description:
-      "Connect your paperless-ngx archive and every scanned invoice, contract, and letter flows into the knowledge graph — on demand or on a schedule. Paperless already extracted the text, so documents become searchable knowledge in seconds.",
+      "Connect your paperless-ngx archive and every scanned invoice, contract, and letter flows into the knowledge graph — on demand or on a schedule. Cortex ingests the full original documents, so the graph sees layout, tables, and images, not just the OCR text.",
     repo: "https://github.com/mocaOS/cortex-app-paperless",
   },
   {
