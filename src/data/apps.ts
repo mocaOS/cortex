@@ -7,6 +7,7 @@ import {
   Cloud,
   Box,
   HardDrive,
+  Landmark,
   Server,
   Triangle,
 } from "lucide-react";
@@ -61,6 +62,15 @@ export const registryApps: RegistryApp[] = [
     description:
       "Connect with a simple device code — no client secret, no redirect servers — and Microsoft Graph's own change feed tells Cortex exactly what changed. New and edited files land in your knowledge graph on a schedule; updated files replace their previous version.",
     repo: "https://github.com/mocaOS/cortex-app-onedrive",
+  },
+  {
+    id: "sharepoint-sync",
+    icon: Landmark,
+    name: "SharePoint Sync",
+    tagline: "Team libraries, without the sign-in circus",
+    description:
+      "Sync SharePoint document libraries with app-only access to exactly the sites your admin grants — no user sign-in, no consent screens, no tenant-wide permissions. Microsoft Graph's change feeds keep selected libraries and folders flowing into the knowledge graph on a schedule.",
+    repo: "https://github.com/mocaOS/cortex-app-sharepoint",
   },
   {
     id: "webdav-sync",
