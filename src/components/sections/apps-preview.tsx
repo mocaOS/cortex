@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { apps } from "@/data/apps";
+import { registryApps } from "@/data/apps";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -27,8 +27,8 @@ const itemVariants = {
 };
 
 export function AppsPreview() {
-  // Show first 4 apps
-  const previewApps = apps.slice(0, 4);
+  // Show the installable registry apps (registry.cortex.eco)
+  const previewApps = registryApps.slice(0, 4);
 
   return (
     <section className="border-t border-border bg-muted">
@@ -72,16 +72,8 @@ export function AppsPreview() {
                     className="h-6 w-6 text-accent"
                     strokeWidth={1.5}
                   />
-                  <span
-                    className={`text-xs font-mono uppercase tracking-wider px-2 py-1 ${
-                      app.comingSoon
-                        ? "border border-border text-muted-foreground"
-                        : app.badge === "Premium"
-                          ? "bg-accent/10 text-accent"
-                          : "bg-foreground/5 text-muted-foreground"
-                    }`}
-                  >
-                    {app.comingSoon ? "Coming Soon" : app.badge}
+                  <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-foreground/5 text-muted-foreground">
+                    Free
                   </span>
                 </div>
 
@@ -103,9 +95,7 @@ export function AppsPreview() {
                 {/* Category label */}
                 <div className="mt-6 pt-4 border-t border-border">
                   <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                    {app.category === "source"
-                      ? "Source Integration"
-                      : "Workflow Tool"}
+                    One-Click Install
                   </span>
                 </div>
               </div>

@@ -3,22 +3,76 @@ import {
   Globe,
   MessageCircle,
   Github,
-  Bot,
+  Archive,
+  Cloud,
+  Box,
 } from "lucide-react";
 
+/**
+ * Installable apps from the public Cortex Registry (registry.cortex.eco).
+ * These install into a Cortex instance with one click and run inside it —
+ * sandboxed, with only the access they declare in their manifest.
+ */
+export interface RegistryApp {
+  id: string;
+  icon: typeof Youtube;
+  name: string;
+  tagline: string;
+  description: string;
+  repo: string;
+}
+
+export const registryApps: RegistryApp[] = [
+  {
+    id: "nextcloud-sync",
+    icon: Cloud,
+    name: "Nextcloud Sync",
+    tagline: "Your Nextcloud folders, always in the graph",
+    description:
+      "Pick folders in your Nextcloud and Cortex keeps them in sync — new and edited files flow into your knowledge graph on a schedule, fully automatic, even with the browser closed. Edited files update their existing entry instead of piling up duplicates.",
+    repo: "https://github.com/mocaOS/cortex-app-nextcloud",
+  },
+  {
+    id: "dropbox-sync",
+    icon: Box,
+    name: "Dropbox Sync",
+    tagline: "Selected Dropbox folders, synced on a schedule",
+    description:
+      "Connect your Dropbox account in a minute — no app secret, no server setup — choose folders, and Cortex tracks exactly what changed through Dropbox's own change feed. New and updated documents land in your knowledge graph automatically.",
+    repo: "https://github.com/mocaOS/cortex-app-dropbox",
+  },
+  {
+    id: "paperless-sync",
+    icon: Archive,
+    name: "Paperless Sync",
+    tagline: "Your document archive becomes living knowledge",
+    description:
+      "Connect your paperless-ngx archive and every scanned invoice, contract, and letter flows into the knowledge graph — on demand or on a schedule. Paperless already extracted the text, so documents become searchable knowledge in seconds.",
+    repo: "https://github.com/mocaOS/cortex-app-paperless",
+  },
+  {
+    id: "yt-transcriber",
+    icon: Youtube,
+    name: "YT Transcriber",
+    tagline: "Videos and whole channels, as searchable text",
+    description:
+      "Paste a video or channel URL and Cortex transcribes, cleans up, and files every video into your knowledge graph. Hours of talks, tutorials, and interviews become queryable knowledge you can ask questions about.",
+    repo: "https://github.com/mocaOS/cortex-app-youtube-transcriber",
+  },
+];
+
+/**
+ * Ingestion paths built into the platform itself — no installation needed.
+ */
 export interface App {
   id: string;
   icon: typeof Youtube;
   name: string;
   tagline: string;
   description: string;
-  category: "source" | "workflow";
-  badge: "Free" | "Premium";
-  /** Not yet available — renders a "Coming Soon" badge and marks the app as unreleased. */
-  comingSoon?: boolean;
 }
 
-export const apps: App[] = [
+export const builtinApps: App[] = [
   {
     id: "web-crawler",
     icon: Globe,
@@ -26,18 +80,6 @@ export const apps: App[] = [
     tagline: "Built in: harvest the web into your graph",
     description:
       "Paste URLs or discover links from any page, and Cortex harvests them into clean markdown — then chunks, embeds, and runs entity extraction just like an upload. Built in and powered by crawl4ai.",
-    category: "source",
-    badge: "Free",
-  },
-  {
-    id: "chat-interface",
-    icon: MessageCircle,
-    name: "Cortex Chat",
-    tagline: "A multi-user chat app for your whole team",
-    description:
-      "The multi-tenant chat app for Cortex. As an admin, provision an account for each team member and assign them to a group scoped to the collections they should see. Every conversation is saved to their own history and follows them across devices, with answers grounded in your knowledge graph — deep research mode, streaming, and inline citations included. No agent to build.",
-    category: "workflow",
-    badge: "Free",
   },
   {
     id: "github-connector",
@@ -46,28 +88,21 @@ export const apps: App[] = [
     tagline: "Built in: sync your repos into the graph",
     description:
       "Connect GitHub, GitLab, or Gitea repositories as a living knowledge source. Cortex ingests your code, docs, and wikis and keeps the graph in sync as files change — and your research agent can act back on the repo by opening pull requests. Built in, with incremental sync.",
-    category: "source",
-    badge: "Free",
   },
+];
+
+/**
+ * Standalone apps — full applications that live OUTSIDE the Cortex instance
+ * (their own deployment, their own users) but connect to it seamlessly
+ * through the REST API with scoped keys.
+ */
+export const standaloneApps: App[] = [
   {
-    id: "youtube-importer",
-    icon: Youtube,
-    name: "Youtube Importer",
-    tagline: "Turn any channel into searchable knowledge",
+    id: "chat-interface",
+    icon: MessageCircle,
+    name: "Cortex Chat",
+    tagline: "A multi-user chat app for your whole team",
     description:
-      "Paste a YouTube channel URL and Cortex transcribes every video, converts them to structured markdown, and feeds them into your knowledge graph via API. Hours of video become queryable knowledge in minutes.",
-    category: "source",
-    badge: "Premium",
-    comingSoon: true,
-  },
-  {
-    id: "hermes-agent",
-    icon: Bot,
-    name: "Hermes Agent",
-    tagline: "The recommended agent harness for Cortex",
-    description:
-      "The open-source, self-improving agent harness by Nous Research \u2014 our recommended way to run agents on top of Cortex. Drop in the Cortex skill and Hermes gains your knowledge graph as memory, so it persists, learns, and grows across sessions.",
-    category: "workflow",
-    badge: "Free",
+      "The multi-tenant chat app for Cortex. As an admin, provision an account for each team member and assign them to a group scoped to the collections they should see. Every conversation is saved to their own history and follows them across devices, with answers grounded in your knowledge graph — deep research mode, streaming, and inline citations included. No agent to build.",
   },
 ];

@@ -31,7 +31,7 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 - Home — the memory layer for AI agents: https://cortex.eco
 - Features — knowledge graph, hybrid search, cited Q&A, skills, 60+ APIs: https://cortex.eco/features
 - Pricing — 7-day free trial, then upgrade to Individual $29/mo, Enthusiast $99/mo, Business $349/mo: https://cortex.eco/pricing
-- Apps — built-in Web Import and Git Integration, plus apps like the YouTube Importer and workflow apps like Hermes Agent: https://cortex.eco/apps
+- Apps — one-click installable apps from the open Cortex Registry (https://registry.cortex.eco): Dropbox Sync, Nextcloud Sync, Paperless Sync, YT Transcriber — all free and open source, running inside your own instance. Built-in Web Import and Git Integration, plus Hermes Agent as the recommended harness: https://cortex.eco/apps
 - About — mission and the Museum of Crypto Art ecosystem: https://cortex.eco/about
 - Contact — sales, support, and partnerships: https://cortex.eco/contact
 - Cortex vs RAG — knowledge graph vs retrieval-augmented generation: https://cortex.eco/compare/rag

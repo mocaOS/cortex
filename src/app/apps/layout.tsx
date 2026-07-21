@@ -5,20 +5,22 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Apps - Cortex",
   description:
-    "Browse apps that feed your Cortex knowledge graph. Web Import and Git Integration are built in; source apps ingest from platforms like YouTube, and workflow apps like Hermes Agent — the recommended agent harness, integrating Cortex via the Cortex skill — add better interfaces. Free and premium.",
+    "Install apps into your own Cortex with one click from the public registry at registry.cortex.eco — sync Dropbox, Nextcloud, and paperless-ngx folders or transcribe YouTube channels into your knowledge graph, free and open source. Web Import and Git Integration are built in; build your own app with AI via the builder skills.",
   path: "/apps",
   image: "/Background_04.jpg",
   imageAlt:
-    "Cortex apps — ingest from YouTube, the web, and GitHub, then put your knowledge graph to work across agents",
+    "Cortex apps — sync Dropbox, Nextcloud, YouTube, and document archives into your knowledge graph, installed from the open registry",
   ogDescription:
-    "Apps that feed your knowledge graph — ingest from YouTube, the web, and GitHub, then put it to work across your agents.",
+    "An app store for your knowledge graph — one-click installs from the open registry, running inside your own Cortex. Dropbox, Nextcloud, YouTube, paperless-ngx and more.",
   keywords: [
     "Cortex apps",
+    "Cortex registry",
     "knowledge graph ingestion",
-    "YouTube ingestion",
-    "GitHub ingestion",
+    "Dropbox sync",
+    "Nextcloud sync",
+    "YouTube transcription",
+    "paperless-ngx",
     "Hermes Agent",
-    "agent harness",
   ],
 });
 
