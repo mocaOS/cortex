@@ -161,7 +161,7 @@ export default function AppsPage() {
               Like an app store &mdash;
               <br />
               <span className="text-muted-foreground">
-                except everything stays yours
+                except everything is yours
               </span>
             </h2>
             <p className="text-muted-foreground text-lg">
