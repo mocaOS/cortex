@@ -71,14 +71,8 @@ export function Hero() {
               Register Now
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
-            <ButtonLink
-              href="http://docs.cortex.eco"
-              variant="ghost"
-              size="lg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Read the docs
+            <ButtonLink href="/ask" variant="ghost" size="lg">
+              Ask Cortex
             </ButtonLink>
           </motion.div>
         </div>
