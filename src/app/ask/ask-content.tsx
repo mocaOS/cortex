@@ -84,7 +84,11 @@ export function AskContent() {
   );
 
   return (
-    <div className="flex h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)]">
+    // Fixed under the sticky navbar instead of a 100dvh box in normal flow:
+    // with nothing for the body to scroll, the mobile browser can't leave the
+    // page scrolled (a black gap under the composer) after the on-screen
+    // keyboard pushed the focused input into view and closed again.
+    <div className="fixed inset-x-0 bottom-0 top-16 flex md:top-20">
       {/* Desktop history sidebar */}
       <aside className="hidden w-72 flex-shrink-0 flex-col border-r border-border lg:flex">
         {sessionList}
