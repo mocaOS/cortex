@@ -49,6 +49,12 @@ export function ChatInput({
     requestAnimationFrame(resize);
   };
 
+  // Re-measure when the placeholder changes with the mode, so a mode switch
+  // never leaves the empty composer at a stale two-row height.
+  useEffect(() => {
+    resize();
+  }, [mode, resize]);
+
   // Enter sends; Shift+Enter inserts a newline (multi-line questions).
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) {
@@ -128,9 +134,12 @@ export function ChatInput({
               resize();
             }}
             onKeyDown={handleKeyDown}
+            // Both placeholders must fit one line in the 400px widget —
+            // Chrome includes wrapped placeholder text in scrollHeight, so a
+            // long placeholder grows the empty composer to two rows.
             placeholder={
               mode === "deep-research"
-                ? "Describe your use case or ask a complex question…"
+                ? "Describe your use case…"
                 : "Ask anything about Cortex…"
             }
             className={cn(

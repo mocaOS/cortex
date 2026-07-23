@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Twitter, Github } from "lucide-react";
 
 const footerLinks: Record<
@@ -43,6 +44,12 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+
+  // /ask is a full-viewport chat — a footer below it only adds a confusing
+  // scroll beyond the conversation.
+  if (pathname === "/ask") return null;
+
   return (
     <footer className="border-t border-border bg-background">
       <div className="section-container py-16 md:py-20">
