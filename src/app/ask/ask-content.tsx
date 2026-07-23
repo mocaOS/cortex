@@ -1,0 +1,183 @@
+"use client";
+
+import { useState } from "react";
+import { History, Plus, Trash2, X } from "lucide-react";
+import { Source } from "@/types/chat";
+import { useCortexChat } from "@/lib/chat/use-cortex-chat";
+import { MessageList } from "@/components/chat/message-list";
+import { ChatInput } from "@/components/chat/chat-input";
+import { SourceModal } from "@/components/chat/source-modal";
+import { cn } from "@/lib/utils";
+
+const SUGGESTIONS = [
+  "Can Cortex give our support team a shared memory?",
+  "How would Cortex fit into an agency running client projects?",
+  "What makes Cortex different from a vector database?",
+  "Help me brainstorm how Cortex could power my AI agents",
+];
+
+export function AskContent() {
+  const chat = useCortexChat();
+  const [selectedSource, setSelectedSource] = useState<Source | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+
+  const sessionList = (
+    <>
+      <div className="flex items-center justify-between border-b border-border px-4 py-3">
+        <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+          Conversations
+        </span>
+        <button
+          onClick={() => {
+            chat.newChat();
+            setHistoryOpen(false);
+          }}
+          className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-accent transition-colors duration-150 hover:text-foreground"
+        >
+          <Plus className="h-3 w-3" strokeWidth={2} />
+          New chat
+        </button>
+      </div>
+      <div className="flex-1 overflow-y-auto">
+        {chat.sessions.length === 0 ? (
+          <p className="px-4 py-6 text-xs text-muted-foreground">
+            Your conversations are stored locally in this browser.
+          </p>
+        ) : (
+          chat.sessions.map((s) => (
+            <div
+              key={s.id}
+              className={cn(
+                "group flex items-center gap-2 border-b border-border/50 transition-colors duration-150",
+                s.id === chat.activeSessionId
+                  ? "border-l-2 border-l-accent bg-muted"
+                  : "border-l-2 border-l-transparent hover:bg-muted/50"
+              )}
+            >
+              <button
+                onClick={() => {
+                  chat.selectSession(s.id);
+                  setHistoryOpen(false);
+                }}
+                className="min-w-0 flex-1 px-4 py-3 text-left"
+              >
+                <p className="truncate text-[13px] text-foreground">
+                  {s.title || "Untitled chat"}
+                </p>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {new Date(s.updatedAt).toLocaleDateString()}
+                </p>
+              </button>
+              <button
+                onClick={() => chat.deleteSession(s.id)}
+                title="Delete conversation"
+                aria-label={`Delete conversation ${s.title || "Untitled chat"}`}
+                className="mr-2 flex h-7 w-7 flex-shrink-0 items-center justify-center text-muted-foreground opacity-0 transition-all duration-150 hover:bg-border hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100"
+              >
+                <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+    </>
+  );
+
+  return (
+    <div className="flex h-[calc(100dvh-4rem)] md:h-[calc(100dvh-5rem)]">
+      {/* Desktop history sidebar */}
+      <aside className="hidden w-72 flex-shrink-0 flex-col border-r border-border lg:flex">
+        {sessionList}
+      </aside>
+
+      {/* Mobile history drawer */}
+      {historyOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div
+            className="absolute inset-0 bg-background/80 backdrop-blur-sm"
+            onClick={() => setHistoryOpen(false)}
+          />
+          <div className="absolute inset-y-0 left-0 flex w-[min(20rem,85vw)] flex-col border-r border-border bg-background">
+            <div className="flex justify-end border-b border-border p-2">
+              <button
+                onClick={() => setHistoryOpen(false)}
+                aria-label="Close history"
+                className="flex h-8 w-8 items-center justify-center text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            </div>
+            {sessionList}
+          </div>
+        </div>
+      )}
+
+      {/* Chat column */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Slim toolbar (mobile history access) */}
+        <div className="flex items-center gap-3 border-b border-border px-4 py-2 lg:hidden">
+          <button
+            onClick={() => setHistoryOpen(true)}
+            className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground transition-colors duration-150 hover:text-foreground"
+          >
+            <History className="h-3.5 w-3.5" strokeWidth={1.5} />
+            History
+          </button>
+        </div>
+
+        <div className="min-h-0 flex-1">
+          <MessageList
+            messages={chat.messages}
+            onSourceClick={setSelectedSource}
+            emptyState={
+              <div className="flex h-full flex-col items-center justify-center overflow-y-auto px-6 text-center">
+                <p className="mb-4 font-mono text-xs uppercase tracking-widest text-accent">
+                  Ask Cortex
+                </p>
+                <h1 className="text-display-sm mb-4 max-w-3xl">
+                  Can Cortex solve your use&nbsp;case?
+                </h1>
+                <p className="mb-10 max-w-xl text-base leading-normal text-muted-foreground">
+                  Ask the question directly &mdash; this chat runs on our own
+                  Cortex, with the handbook and docs ingested. Validate your
+                  idea, brainstorm workflows, and get every answer with
+                  sources cited. Deep Research digs through the whole graph;
+                  Chat answers fast.
+                </p>
+                <div className="grid w-full max-w-2xl gap-3 sm:grid-cols-2">
+                  {SUGGESTIONS.map((q) => (
+                    <button
+                      key={q}
+                      onClick={() => chat.send(q)}
+                      className="border border-border bg-card px-4 py-3 text-left text-sm text-muted-foreground transition-colors duration-150 hover:border-border-hover hover:text-foreground"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            }
+          />
+        </div>
+
+        <div className="border-t border-border">
+          <ChatInput
+            onSend={chat.send}
+            onStop={chat.stop}
+            isLoading={chat.isLoading}
+            mode={chat.mode}
+            onModeChange={chat.setMode}
+            autoFocus
+          />
+        </div>
+      </div>
+
+      {selectedSource && (
+        <SourceModal
+          source={selectedSource}
+          onClose={() => setSelectedSource(null)}
+        />
+      )}
+    </div>
+  );
+}

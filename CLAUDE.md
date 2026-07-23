@@ -66,6 +66,14 @@ Design tokens are enforced through CSS variables, not Tailwind config:
 
 [src/components/ui/](src/components/ui/) holds the shared primitives (`Button`, `ButtonLink`, `Card`, `Input`, `PageTimestamp`). `Button` and `ButtonLink` are separate components (not `asChild`-based) — pick the right one for button-vs-anchor semantics. Variants: `primary | secondary | ghost | outline`; sizes: `sm | default | lg`.
 
+### Ask Cortex chat
+
+The site has a live chat against a real Cortex backend (the handbook + docs are ingested there): a floating widget mounted in the root layout ([src/components/chat/chat-widget.tsx](src/components/chat/chat-widget.tsx)) and its fullscreen home at `/ask`. Both share one hook ([src/lib/chat/use-cortex-chat.ts](src/lib/chat/use-cortex-chat.ts)) and the same localStorage history (`cortex-chats` + `cortex-active-chat` in [src/lib/chat/history.ts](src/lib/chat/history.ts)), so the widget's fullscreen button continues the same conversation on `/ask`.
+
+- Configure with `CORTEX_API_URL` + `CORTEX_API_KEY` (read-only key, see `.env.example`). The key stays server-side — the browser talks to the SSE proxy at [src/app/api/ask/stream/route.ts](src/app/api/ask/stream/route.ts), which injects `X-API-Key` and requests `Accept-Encoding: identity` so streaming isn't gzip-buffered.
+- Both modes stream over SSE; "Deep Research" (`use_agentic: true`) is the default, "Chat" secondary. The opaque `conversation_memory` blob is replayed verbatim each turn and replaced from the `memory_update` event — never construct it client-side.
+- `[src_N]` citation markers in answers reference the backend's conversation-stable `sid`s; resolution + square badge rendering lives in [src/components/chat/message-bubble.tsx](src/components/chat/message-bubble.tsx), chat CSS (`.chat-markdown`, `.chat-citation`, `.chat-live-dot`) in `globals.css`.
+
 ## Gotchas
 
 - **The waitlist form is simulated.** [src/components/forms/waitlist-form.tsx](src/components/forms/waitlist-form.tsx) fakes a 600ms delay — there is no `/api/waitlist` endpoint despite what the README implies. If wiring up a real endpoint, replace the `setTimeout` in `handleSubmit`.

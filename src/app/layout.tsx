@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/json-ld";
 import { pageMetadata, SITE_URL } from "@/lib/seo";
 import { RYBBIT_ENABLED, RYBBIT_SITE_ID } from "@/lib/rybbit";
@@ -73,6 +74,8 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </div>
+        {/* Floating Ask Cortex support chat (hidden on /ask, its fullscreen home) */}
+        <ChatWidget />
         {/* Subtle noise texture overlay */}
         <div
           className="pointer-events-none fixed inset-0 z-50 opacity-[0.015]"

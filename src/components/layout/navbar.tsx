@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/button";
 
 const navLinks = [
+  { href: "/ask", label: "Ask Cortex" },
   { href: "/apps", label: "Apps" },
   { href: "/pricing", label: "Pricing" },
   { href: "/features", label: "Features" },
