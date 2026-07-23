@@ -130,30 +130,35 @@ export function AskContent() {
             messages={chat.messages}
             onSourceClick={setSelectedSource}
             emptyState={
-              <div className="flex h-full flex-col items-center justify-center overflow-y-auto px-6 text-center">
-                <p className="mb-4 font-mono text-xs uppercase tracking-widest text-accent">
-                  Ask Cortex
-                </p>
-                <h1 className="text-display-sm mb-4 max-w-3xl">
-                  Can Cortex solve your use&nbsp;case?
-                </h1>
-                <p className="mb-10 max-w-xl text-base leading-normal text-muted-foreground">
-                  Ask the question directly &mdash; this chat runs on our own
-                  Cortex, with the handbook and docs ingested. Validate your
-                  idea, brainstorm workflows, and get every answer with
-                  sources cited. Deep Research digs through the whole graph;
-                  Chat answers fast.
-                </p>
-                <div className="grid w-full max-w-2xl gap-3 sm:grid-cols-2">
-                  {SUGGESTIONS.map((q) => (
-                    <button
-                      key={q}
-                      onClick={() => chat.send(q)}
-                      className="border border-border bg-card px-4 py-3 text-left text-sm text-muted-foreground transition-colors duration-150 hover:border-border-hover hover:text-foreground"
-                    >
-                      {q}
-                    </button>
-                  ))}
+              // min-h-full + justify-center (instead of centering the scroll
+              // container itself) keeps the top reachable when the content is
+              // taller than the viewport slice on phones.
+              <div className="h-full overflow-y-auto px-5 py-6 sm:px-6 sm:py-8">
+                <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center text-center">
+                  <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent sm:mb-4">
+                    Ask Cortex
+                  </p>
+                  <h1 className="text-display-sm mb-4 max-w-3xl">
+                    Can Cortex solve your use&nbsp;case?
+                  </h1>
+                  <p className="mb-6 max-w-xl text-sm leading-normal text-muted-foreground sm:mb-10 sm:text-base">
+                    Ask the question directly &mdash; this chat runs on our own
+                    Cortex, with the handbook and docs ingested. Validate your
+                    idea, brainstorm workflows, and get every answer with
+                    sources cited. Deep Research digs through the whole graph;
+                    Chat answers fast.
+                  </p>
+                  <div className="grid w-full gap-2.5 sm:grid-cols-2 sm:gap-3">
+                    {SUGGESTIONS.map((q) => (
+                      <button
+                        key={q}
+                        onClick={() => chat.send(q)}
+                        className="border border-border bg-card px-4 py-2.5 text-left text-sm text-muted-foreground transition-colors duration-150 hover:border-border-hover hover:text-foreground sm:py-3"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             }

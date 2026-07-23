@@ -84,7 +84,11 @@ export function ChatInput({
   const canSend = !!input.trim() && !isLoading;
 
   return (
-    <div className={compact ? "px-3 pb-3 pt-2" : "px-4 pb-5 pt-3"}>
+    <div
+      className={
+        compact ? "px-3 pb-3 pt-2" : "px-3 pb-3 pt-2 sm:px-4 sm:pb-5 sm:pt-3"
+      }
+    >
       <div className="mx-auto max-w-3xl space-y-2">
         {/* Mode toggle — sharp segmented control, mono eyebrow style */}
         <div className="flex items-center justify-between">
@@ -166,7 +170,7 @@ export function ChatInput({
         </div>
 
         {!compact && (
-          <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/60">
+          <p className="hidden font-mono text-[10px] uppercase tracking-wider text-muted-foreground/60 sm:block">
             Answers are generated from the Cortex handbook &amp; docs
             knowledge graph
           </p>

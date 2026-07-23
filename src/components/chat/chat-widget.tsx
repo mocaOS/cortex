@@ -41,7 +41,10 @@ export function ChatWidget() {
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.2, ease: [0.25, 0, 0, 1] }}
             className="fixed bottom-24 right-4 z-40 flex w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden border border-border bg-background shadow-2xl shadow-black/50 md:right-6"
-            style={{ height: "min(600px, calc(100dvh - 8rem))" }}
+            // Capped so the panel never slides under the sticky navbar
+            // (4rem) on short viewports: 4rem nav + 1rem gap + 6rem launcher
+            // clearance.
+            style={{ height: "min(600px, calc(100dvh - 11rem))" }}
             role="dialog"
             aria-label="Ask Cortex support chat"
           >
@@ -84,25 +87,28 @@ export function ChatWidget() {
                 onSourceClick={setSelectedSource}
                 compact
                 emptyState={
-                  <div className="flex h-full flex-col items-center justify-center px-5 text-center">
-                    <div className="accent-bar mb-5" />
-                    <h2 className="mb-1.5 text-lg font-bold tracking-tight">
-                      Questions? Ask Cortex.
-                    </h2>
-                    <p className="mb-6 text-[13px] leading-normal text-muted-foreground">
-                      Answers come straight from our own knowledge graph
-                      &mdash; the Cortex handbook and docs, with sources cited.
-                    </p>
-                    <div className="flex w-full flex-col gap-2">
-                      {SUGGESTIONS.map((q) => (
-                        <button
-                          key={q}
-                          onClick={() => chat.send(q)}
-                          className="border border-border px-3 py-2 text-left text-[13px] text-muted-foreground transition-colors duration-150 hover:border-border-hover hover:text-foreground"
-                        >
-                          {q}
-                        </button>
-                      ))}
+                  <div className="h-full overflow-y-auto px-5 py-5">
+                    <div className="flex min-h-full flex-col items-center justify-center text-center">
+                      <div className="accent-bar mb-5" />
+                      <h2 className="mb-1.5 text-lg font-bold tracking-tight">
+                        Questions? Ask Cortex.
+                      </h2>
+                      <p className="mb-6 text-[13px] leading-normal text-muted-foreground">
+                        Answers come straight from our own knowledge graph
+                        &mdash; the Cortex handbook and docs, with sources
+                        cited.
+                      </p>
+                      <div className="flex w-full flex-col gap-2">
+                        {SUGGESTIONS.map((q) => (
+                          <button
+                            key={q}
+                            onClick={() => chat.send(q)}
+                            className="border border-border px-3 py-2 text-left text-[13px] text-muted-foreground transition-colors duration-150 hover:border-border-hover hover:text-foreground"
+                          >
+                            {q}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 }
