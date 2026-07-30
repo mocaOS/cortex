@@ -4,19 +4,29 @@ import {
   ProductJsonLd,
   FAQJsonLd,
 } from "@/components/seo/json-ld";
+import { pageMetadata } from "@/lib/seo";
 import { pricingTiers, pricingFaqs } from "@/data/pricing";
 
-export const metadata: Metadata = {
-  title: "Pricing - Cortex",
+export const metadata: Metadata = pageMetadata({
+  title: "Pricing — Free Trial, Plans from $29/month - Cortex",
   description:
-    "Simple, transparent pricing that scales with you. Start with a 7-day free trial, then Individual at $29/month, Enthusiast at $99/month, and Business at $299/month — save 10% when you pay annually. The memory layer for your AI agents, with GraphRAG, hybrid search, and cited Q&A.",
-  openGraph: {
-    images: ["/social-prev.jpg"],
-    title: "Pricing - Cortex",
-    description:
-      "Simple, transparent pricing that scales with you. 7-day free trial — the memory layer for your AI agents.",
-  },
-};
+    "Simple, transparent pricing that scales with you. Start with a 7-day free trial, then Individual at $29/month, Enthusiast at $99/month, and Business at $349/month — save 10% when you pay annually. The memory layer for your AI agents, with GraphRAG, hybrid search, and cited Q&A.",
+  path: "/pricing",
+  image: "/Background_03.jpg",
+  imageAlt:
+    "Cortex pricing — 7-day free trial, then plans from $29/month for the agent memory layer",
+  ogTitle: "Pricing - Cortex",
+  ogDescription:
+    "Simple, transparent pricing that scales with you. 7-day free trial — the memory layer for your AI agents.",
+  keywords: [
+    "Cortex pricing",
+    "knowledge graph pricing",
+    "agent memory pricing",
+    "GraphRAG pricing",
+    "RAG as a service pricing",
+    "free trial",
+  ],
+});
 
 export default function PricingLayout({
   children,

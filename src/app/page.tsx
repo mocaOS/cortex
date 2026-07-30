@@ -11,13 +11,23 @@ import { ServeEveryone } from "@/components/sections/serve-everyone";
 import { Features } from "@/components/sections/features";
 import { FAQ } from "@/components/sections/faq";
 import { CTA } from "@/components/sections/cta";
-import { FAQJsonLd } from "@/components/seo/json-ld";
+import { FAQJsonLd, SoftwareApplicationJsonLd } from "@/components/seo/json-ld";
 import { faqs } from "@/data/faqs";
+import { pricingTiers } from "@/data/pricing";
 
 export default function Home() {
+  const offers = pricingTiers
+    .filter((tier) => tier.price !== "Custom")
+    .map((tier) => ({
+      name: `Cortex ${tier.name}`,
+      price: tier.price.replace("$", ""),
+      description: tier.description,
+    }));
+
   return (
     <>
       <FAQJsonLd faqs={faqs} />
+      <SoftwareApplicationJsonLd offers={offers} />
       <Hero />
       <WhyAgentStuck />
       <DogfoodingCallout />

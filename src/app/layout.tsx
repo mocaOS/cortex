@@ -50,6 +50,9 @@ export const metadata: Metadata = {
       "AI agents",
       "agent knowledge base",
       "LLM memory",
+      "open source knowledge graph",
+      "self-hosted agent memory",
+      "MCP server",
     ],
     ogTitle: "Cortex — Institutional Memory for the Agentic Era",
     ogDescription:

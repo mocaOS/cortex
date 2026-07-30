@@ -31,6 +31,16 @@ export function OrganizationJsonLd() {
     url: ORGANIZATION.url,
     description: ORGANIZATION.description,
     sameAs: ORGANIZATION.sameAs,
+    knowsAbout: [
+      "knowledge graphs",
+      "AI agent memory",
+      "GraphRAG",
+      "retrieval-augmented generation",
+      "hybrid search",
+      "agent skills",
+      "Model Context Protocol",
+      "self-hosted AI infrastructure",
+    ],
     logo: {
       "@type": "ImageObject",
       url: `${SITE_URL}/logo.png`,
@@ -103,10 +113,15 @@ export function SoftwareApplicationJsonLd({
     featureList: [
       "Knowledge graph construction (GraphRAG)",
       "Hybrid search (vector, keyword, graph traversal)",
-      "RAG Q&A with citations",
+      "RAG Q&A with citations and deep research mode",
+      "Persistent cross-session conversation memory",
       "Bi-directional skill system",
-      "60+ REST API endpoints",
+      "60+ REST API endpoints and a native MCP server",
+      "One-click app registry (Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, WebDAV, paperless-ngx, YouTube)",
+      "Multi-user team workspace with SSO (OpenID Connect) via Cortex Chat",
+      "Pay-per-query monetization via the open x402 standard",
       "Collections and granular access control",
+      "Open source (Apache-2.0) with one-command self-hosting",
     ],
   };
 

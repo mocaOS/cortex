@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 const baseUrl = "https://cortex.eco";
 
 // Last meaningful content/SEO refresh. Bump when pages change materially.
-const lastModified = new Date("2026-06-15");
+const lastModified = new Date("2026-07-30");
 
 type Entry = {
   path: string;
