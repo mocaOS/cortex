@@ -21,12 +21,17 @@ const faqs = [
   {
     question: "Can we migrate away from Cortex if we need to?",
     answer:
-      "Yes. Your documents remain yours. Cortex provides API endpoints to export your data, entities, and relationships. There is no vendor lock-in on your source content.",
+      "Yes. Your documents remain yours, and the platform itself is open source (Apache-2.0). Full instance export/import moves your entire knowledge graph — documents, entities, relationships — between deployments, and because the same software runs in our cloud and on your own servers, leaving the managed cloud doesn't mean leaving Cortex. There is no lock-in on your content or on the software.",
   },
   {
     question: "Does Cortex support on-premise deployment?",
     answer:
-      "Enterprise plans include the option for dedicated infrastructure and on-premise deployment. Contact our team to discuss your specific requirements.",
+      "Yes — and not just for Enterprise. Cortex is open source under Apache-2.0, and a single command (npx @mocaos/cortex) installs the full stack on your own infrastructure, with preflight checks, nightly verified backups, and automatic HTTPS; Coolify and Dokploy are supported out of the box. Enterprise plans add a managed option where our team sets Cortex up on your infrastructure and maintains it for you.",
+  },
+  {
+    question: "If Cortex is open source, why not just self-host it for free?",
+    answer:
+      "You can — that's the point of the Apache-2.0 license, and the one-command installer makes it genuinely easy. What the managed cloud adds is everything around the software: provisioning, updates, monitoring, backups verified on our side, and support. Many teams start in the cloud to validate the use case in a day, then move on-premises with full export/import once it matters. Both paths run the identical stack.",
   },
 ];
 
@@ -44,6 +49,8 @@ export const metadata: Metadata = pageMetadata({
     "build vs buy RAG",
     "AI infrastructure cost",
     "managed knowledge graph",
+    "open source knowledge graph",
+    "self-hosted RAG",
   ],
 });
 

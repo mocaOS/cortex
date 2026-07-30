@@ -28,6 +28,11 @@ const faqs = [
     answer:
       "Yes. Every Cortex retrieval result includes source citations with document references, chunk locations, and entity provenance. This is critical for AI agents that need to verify and attribute their responses.",
   },
+  {
+    question: "Is Cortex open source like Weaviate or Qdrant?",
+    answer:
+      "Yes. Cortex is open source under the Apache-2.0 license (github.com/mocaOS/cortex-app), and unlike a bare vector database, what you self-host is the complete knowledge platform — ingestion, entity extraction, graph, hybrid search, and cited Q&A. A single command (npx @mocaos/cortex) installs the full stack, and full export/import moves your knowledge graph between cloud and self-hosted deployments.",
+  },
 ];
 
 export const metadata: Metadata = pageMetadata({

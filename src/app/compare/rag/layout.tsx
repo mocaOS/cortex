@@ -26,7 +26,12 @@ const faqs = [
   {
     question: "Can I use Cortex with my existing LLM provider?",
     answer:
-      "Yes. Cortex is model-agnostic and supports OpenAI, Anthropic Claude, and any provider via LiteLLM integration. Cortex handles retrieval; you choose the generation model.",
+      "Yes. Cortex is model-agnostic and works with any OpenAI-compatible API — OpenAI, Anthropic Claude, Venice, OpenRouter, or local models via vLLM, Ollama, and LiteLLM. Q&A, extraction, vision, and embeddings each get an independently configurable model slot, and embeddings can even come from a different provider than chat. Cortex handles retrieval; you choose the generation model.",
+  },
+  {
+    question: "Does Cortex remember previous conversations, unlike stateless RAG?",
+    answer:
+      "Yes. Traditional RAG pipelines are stateless — every query starts cold. Cortex gives every conversation a durable memory: rolling summaries, durable facts, open questions, and a stable source ledger that carry across sessions, so agents compound what they learn instead of re-retrieving the same context.",
   },
 ];
 

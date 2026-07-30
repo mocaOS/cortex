@@ -32,7 +32,12 @@ const faqs = [
   {
     question: "Can I use Cortex with my existing LLM provider?",
     answer:
-      "Yes. Cortex is model-agnostic and supports OpenAI, Anthropic Claude, and any provider via LiteLLM integration. Cortex handles retrieval; you choose the generation model.",
+      "Yes. Cortex is model-agnostic and works with any OpenAI-compatible API — OpenAI, Anthropic Claude, Venice, OpenRouter, or local models via vLLM, Ollama, and LiteLLM. Q&A, extraction, vision, and embeddings each get an independently configurable model slot, and embeddings can even come from a different provider than chat. Cortex handles retrieval; you choose the generation model.",
+  },
+  {
+    question: "Does Cortex remember previous conversations, unlike stateless RAG?",
+    answer:
+      "Yes. Traditional RAG pipelines are stateless — every query starts cold. Cortex gives every conversation a durable memory: rolling summaries, durable facts, open questions, and a stable source ledger that carry across sessions, so agents compound what they learn instead of re-retrieving the same context.",
   },
 ];
 
@@ -68,6 +73,11 @@ const comparisonRows = [
     cortex: "Lower — grounded in entities and citations",
   },
   {
+    label: "Conversation Memory",
+    traditional: "Stateless — every query starts cold",
+    cortex: "Persistent cross-session memory with a stable source ledger",
+  },
+  {
     label: "Setup Complexity",
     traditional: "Moderate — requires chunking, embedding, vector DB",
     cortex: "Low — single API handles full pipeline",
@@ -75,7 +85,7 @@ const comparisonRows = [
   {
     label: "Maintenance",
     traditional: "Manual pipeline management",
-    cortex: "Managed platform with automatic updates",
+    cortex: "Managed platform — or self-host the open-source (Apache-2.0) stack",
   },
 ];
 
@@ -112,7 +122,7 @@ export default function CompareRagPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <PageTimestamp date="March 2026" />
+              <PageTimestamp date="July 2026" />
             </motion.div>
             <motion.span
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
