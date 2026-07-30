@@ -22,7 +22,7 @@ const appsFaqs = [
   {
     question: "Are apps free?",
     answer:
-      "Yes — every app in the registry today is free and open source, including the sync apps for Dropbox, Nextcloud, and paperless-ngx and the YT Transcriber. Each one links to its public source repository.",
+      "Yes — every app in the registry today is free and open source: all eight of them, from the sync apps for Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, WebDAV, and paperless-ngx to the YT Transcriber. Each one links to its public source repository.",
   },
   {
     question: "How do syncing apps work?",

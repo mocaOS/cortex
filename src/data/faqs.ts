@@ -7,7 +7,7 @@ export const faqs = [
   {
     question: "Can one Cortex instance serve my whole team — or my customers?",
     answer:
-      "Yes. A single Cortex instance is shared infrastructure for as many people as you need, in three ways. Admins can create an account for every employee in the companion Cortex Chat app, where each person gets their own login and saved conversation history. You can wire Cortex into the personal agents your team already runs — Claude Code, Cursor, Hermes, or your own — so every reply carries your company context. Or you can embed Cortex in the applications you ship to your own B2C customers via the 60+ REST APIs. Collections and granular API key permissions control who can access which knowledge.",
+      "Yes. A single Cortex instance is shared infrastructure for as many people as you need, in three ways. The companion Cortex Chat app gives every employee their own account — provisioned by an admin or signed in straight through your identity provider via single sign-on (OpenID Connect) — with saved conversation history, shared team projects where everyone watches answers stream in realtime, and portable AI personalities. You can wire Cortex into the personal agents your team already runs — Claude Code, Cursor, Hermes, or your own — so every reply carries your company context. Or you can embed Cortex in the applications you ship to your own B2C customers via the 60+ REST APIs. Collections and granular API key permissions control who can access which knowledge.",
   },
   {
     question: "How is Cortex different from a vector database?",
@@ -17,7 +17,7 @@ export const faqs = [
   {
     question: "What file formats do you support?",
     answer:
-      "Cortex supports PDF, DOCX (Word), PPTX (PowerPoint), TXT, and Markdown files, plus images inside documents via built-in vision analysis. Beyond uploads, built-in Web Import pulls in any web page, and Git Integration syncs code, docs, and wikis from GitHub, GitLab, and Gitea. Documents are automatically processed, chunked, and embedded.",
+      "Cortex ingests PDF, Word (DOCX), PowerPoint (PPTX), Excel (XLSX), EPUB ebooks, HTML, LaTeX, TXT, and Markdown, plus standalone images (with OCR) and audio files (with transcription) — and images inside documents are understood via built-in vision analysis. Beyond uploads, built-in Web Import pulls in any web page, and Git Integration syncs code, docs, and wikis from GitHub, GitLab, and Gitea. Documents are automatically processed, chunked, and embedded, and long ingests checkpoint and resume instead of starting over.",
   },
   {
     question: "Can I use Cortex with my existing LLM?",
@@ -32,12 +32,17 @@ export const faqs = [
   {
     question: "Am I locked into the Cortex cloud?",
     answer:
-      "No — and this is a deliberate difference from purely cloud-based tools that trap your data in their systems. Cortex is open-source (github.com/mocaOS/cortex-app), so the same software that runs your managed cloud instance also runs on your own infrastructure with Docker Compose — Coolify and Dokploy are supported out of the box. Start building in the Cortex cloud today, and if you later need everything on-premises, full export/import moves your entire knowledge graph to your own servers — no proprietary format, no re-ingestion from scratch. For teams that want a hand, we can turn this into a project-based engagement where our team sets Cortex up on your infrastructure and maintains it for you. The cloud is a convenience, not a cage.",
+      "No — and this is a deliberate difference from purely cloud-based tools that trap your data in their systems. Cortex is open source under the Apache-2.0 license (github.com/mocaOS/cortex-app), and a single command — npx @mocaos/cortex — installs the same stack that runs your managed cloud instance on your own infrastructure, with preflight checks, live credential validation, nightly verified backups, and automatic HTTPS. Coolify and Dokploy are supported out of the box too. Start building in the Cortex cloud today, and if you later need everything on-premises, full export/import moves your entire knowledge graph to your own servers — no proprietary format, no re-ingestion from scratch. For teams that want a hand, we can turn this into a project-based engagement where our team sets Cortex up on your infrastructure and maintains it for you. The cloud is a convenience, not a cage.",
+  },
+  {
+    question: "Does Cortex support single sign-on (SSO)?",
+    answer:
+      "Yes — through Cortex Chat, the companion workspace your team actually logs into. It speaks vendor-agnostic OpenID Connect, so it works with Entra ID (Azure AD), ADFS, Okta, Auth0, Google Workspace, Keycloak, Authentik, Zitadel, and any other OIDC identity provider. First-time users are provisioned automatically into a default group, and an OIDC-only mode disables password login entirely. The Cortex core itself stays deliberately simple: a single admin login plus scoped API keys for every programmatic consumer.",
   },
   {
     question: "What apps are available?",
     answer:
-      "Web Import and Git Integration are built into Cortex, so the web and your GitHub/GitLab/Gitea repos are first-class sources out of the box. Around that core is a growing library of apps in two categories: source apps that ingest from platforms like YouTube, and workflow apps — like the companion Cortex Chat — that provide better interfaces and integrations. Every app available today is free with your plan, and a tier of premium apps is on the way to give your Cortex instance additional leverage and reach. New apps are added continuously.",
+      "Web Import and Git Integration are built into Cortex, so the web and your GitHub/GitLab/Gitea repos are first-class sources out of the box. Around that core, the public Cortex Registry offers eight free, open-source apps that install into your instance with one click: scheduled sync for Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, any WebDAV server, and paperless-ngx archives, plus the YT Transcriber that turns YouTube videos and channels into searchable knowledge. Alongside them sits the companion Cortex Chat workspace for your whole team. Every app available today is free with your plan, and a tier of premium apps is on the way. New apps are added continuously.",
   },
   {
     question: "Can I request a custom app?",

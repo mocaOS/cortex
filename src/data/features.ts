@@ -4,6 +4,7 @@ import {
   MessageSquare,
   Shield,
   Code,
+  Coins,
   Puzzle,
   GitBranch,
   Brain,
@@ -42,7 +43,7 @@ export const features = [
     icon: Code,
     title: "API-First",
     description:
-      "60+ REST endpoints with full OpenAPI documentation. Connect any agent, any framework, any model.",
+      "60+ REST endpoints with full OpenAPI documentation, plus a native MCP server. Connect any agent, any framework, any model.",
     badge: null,
   },
   {
@@ -166,13 +167,34 @@ export const detailedFeatures = [
       "60+ REST API endpoints",
       "Full OpenAPI/Swagger documentation",
       "Streaming responses (SSE) for chat and deep research",
+      "MCP server for Claude Desktop, Claude Code, Cursor, Windsurf & VS Code",
       "Background task tracking and per-key usage analytics",
       "Full instance export/import for portability",
     ],
     metrics: [
       { label: "Endpoints", value: "60+" },
-      { label: "Auth methods", value: "2" },
+      { label: "Key scopes", value: "4" },
       { label: "Rate limiting", value: "Yes" },
+    ],
+  },
+  {
+    id: "monetize",
+    icon: Coins,
+    title: "Pay-Per-Query Monetization",
+    subtitle: "Your knowledge graph can earn — agents pay per query",
+    description:
+      "Turn curated knowledge into a product. Mint monetized public API keys and any AI agent on the internet can pay per query in stablecoins over the open x402 standard — no accounts, no invoicing, no key sales. Payment settles before the answer is served, and every transaction lands in your earnings dashboard with an on-chain receipt.",
+    capabilities: [
+      "Monetized public keys — read-only by construction, priced per query",
+      "Open x402 payment standard — vendor-agnostic, works with any compliant facilitator",
+      "Two-tier pricing: flat rate for search and quick asks, multiplier for deep research",
+      "Settle-before-serve with on-chain receipts — no unpaid queries",
+      "No SDK, no chain RPC, no private keys on your server; off by default",
+    ],
+    metrics: [
+      { label: "Payment", value: "Stablecoins" },
+      { label: "Standard", value: "x402" },
+      { label: "Server keys", value: "None" },
     ],
   },
   {
@@ -188,7 +210,7 @@ export const detailedFeatures = [
       "Every question screened by a prompt-injection classifier before it reaches retrieval",
       "Untrusted document, web, and tool content is fenced so planted instructions can't hijack the agent",
       "Ingested documents scanned and flagged for hidden injection attempts",
-      "API keys hashed and scoped to collections (read or manage); connector & skill secrets encrypted at rest",
+      "API keys hashed and scoped to collections (read, manage, or monetized public); connector & skill secrets encrypted at rest",
       "Per-key rate limiting, usage analytics, and key expiry / rotation",
     ],
     metrics: [

@@ -8,10 +8,10 @@ const surfaces = [
   {
     icon: MessagesSquare,
     label: "Bundled chat",
-    title: "Give your whole team accounts",
+    title: "Give your whole team a workspace",
     description:
-      "Cortex Chat is a companion multi-user chat app for your instance. As an admin, you provision an account for every employee — each person gets their own login and their conversations are saved to their history, all grounded in the same company knowledge graph. No agent to build, no code to write: your team is asking questions on day one.",
-    footnote: "One admin, an account for everyone.",
+      "Cortex Chat is the companion workspace for your instance. Provision an account for every employee — or let them sign in through your identity provider with single sign-on (OpenID Connect). Everyone chats over the same company knowledge graph, shared projects let teammates watch each other’s answers stream in realtime, and portable personalities tune the assistant per team. No agent to build, no code to write: your team is asking questions on day one.",
+    footnote: "SSO or provisioned accounts — everyone’s in on day one.",
   },
   {
     icon: Bot,

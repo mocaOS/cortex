@@ -9,6 +9,7 @@ const harnesses = [
   { name: "Cursor", status: "supported" },
   { name: "OpenClaw", status: "supported" },
   { name: "Hermes Agent", status: "supported" },
+  { name: "Any MCP client", status: "supported" },
   { name: "Your agent", status: "open" },
 ];
 
@@ -151,7 +152,9 @@ export function SkillIntegration() {
             <p className="text-sm text-muted-foreground leading-relaxed">
               Drop the Cortex skill file into any compatible agent and it instantly knows how
               to query your knowledge graph &mdash; no bespoke integration, no runtime
-              dependency. Copy it in, and your agent gains organizational memory.
+              dependency. Copy it in, and your agent gains organizational memory. Prefer MCP?
+              A native MCP server connects Claude Desktop, Cursor, Windsurf, and VS Code the
+              same way.
             </p>
             <SkillFile path="cortex/SKILL.md" snippet={outboundSnippet} />
 

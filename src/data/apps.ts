@@ -141,8 +141,8 @@ export const standaloneApps: App[] = [
     id: "chat-interface",
     icon: MessageCircle,
     name: "Cortex Chat",
-    tagline: "A multi-user chat app for your whole team",
+    tagline: "The collaborative AI workspace for your whole team",
     description:
-      "The multi-tenant chat app for Cortex. As an admin, provision an account for each team member and assign them to a group scoped to the collections they should see. Every conversation is saved to their own history and follows them across devices, with answers grounded in your knowledge graph — deep research mode, streaming, and inline citations included. No agent to build.",
+      "The multi-tenant workspace for Cortex. Team members sign in with their own account — provisioned by an admin or straight through your identity provider via single sign-on (OpenID Connect) — and every group is scoped to exactly the collections it should see. Shared projects turn research into teamwork: any member continues any thread, and questions and streaming answers appear live for everyone in the room. Portable SOUL.md personalities tune the assistant per team or project — including a generator that writes one from your own knowledge base — with voice dictation and read-aloud, deep research, and inline citations throughout. No agent to build.",
   },
 ];
