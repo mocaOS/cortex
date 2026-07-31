@@ -401,6 +401,31 @@ export default function AppsPage() {
                   <p className="text-muted-foreground leading-relaxed">
                     {app.description}
                   </p>
+
+                  {(app.repo || app.demo) && (
+                    <div className="mt-6 pt-4 border-t border-border flex flex-wrap gap-x-6 gap-y-2">
+                      {app.demo && (
+                        <a
+                          href={app.demo.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-mono uppercase tracking-wider text-accent hover:text-foreground transition-colors duration-150"
+                        >
+                          {app.demo.label} &rarr;
+                        </a>
+                      )}
+                      {app.repo && (
+                        <a
+                          href={app.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors duration-150"
+                        >
+                          Source on GitHub &rarr;
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}

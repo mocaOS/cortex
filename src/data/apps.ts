@@ -10,6 +10,7 @@ import {
   Landmark,
   Server,
   Triangle,
+  GraduationCap,
 } from "lucide-react";
 
 /**
@@ -110,6 +111,10 @@ export interface App {
   name: string;
   tagline: string;
   description: string;
+  /** Public source repository, when the app is open source. */
+  repo?: string;
+  /** Something to try or watch — rendered as a link beside the source. */
+  demo?: { href: string; label: string };
 }
 
 export const builtinApps: App[] = [
@@ -144,5 +149,20 @@ export const standaloneApps: App[] = [
     tagline: "The collaborative AI workspace for your whole team",
     description:
       "The multi-tenant workspace for Cortex. Team members sign in with their own account — provisioned by an admin or straight through your identity provider via single sign-on (OpenID Connect) — and every group is scoped to exactly the collections it should see. Shared projects turn research into teamwork: any member continues any thread, and questions and streaming answers appear live for everyone in the room. Portable SOUL.md personalities tune the assistant per team or project — including a generator that writes one from your own knowledge base — with voice dictation and read-aloud, deep research, and inline citations throughout. No agent to build.",
+    repo: "https://github.com/mocaOS/cortex-chat",
+  },
+  {
+    id: "cortex-trainings",
+    icon: GraduationCap,
+    name: "Cortex Trainings",
+    tagline: "Turn your knowledge base into interactive courses",
+    description:
+      "Describe a topic and an audience, and Cortex Trainings researches your own knowledge base to write a complete curriculum — levels, learning objectives, scripts, quizzes, and every source it used, cited. You review and approve that as a plain document; only then does production start. It generates cinematic AI video, a narrated voiceover in your language, beat-synced explainer animations, and gamified interactions, and delivers the finished course as a single HTML file that runs offline on double-click — shareable by mail, Drive, or your LMS. Onboarding, compliance, and product training built from what your company already knows, in about half an hour.",
+    repo: "https://github.com/mocaOS/cortex-trainings",
+    demo: {
+      // A real training, generated about Cortex itself from a Cortex instance.
+      href: "/demo/cortex-trainings.html",
+      label: "Try a real training",
+    },
   },
 ];
