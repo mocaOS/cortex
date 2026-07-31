@@ -13,9 +13,9 @@ interface Props {
   compact?: boolean;
 }
 
-// Within this distance (px) of the bottom the view counts as "pinned" and
-// follows the stream; further up, the user is reading and we never yank them.
-const PIN_THRESHOLD = 120;
+// Within this distance (px) of the bottom the view counts as "at the end";
+// further up, the jump-to-latest button is shown.
+const BOTTOM_THRESHOLD = 120;
 
 export function MessageList({
   messages,
@@ -24,35 +24,32 @@ export function MessageList({
   compact,
 }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const pinnedRef = useRef(true);
   const [showJump, setShowJump] = useState(false);
 
-  const handleScroll = useCallback(() => {
+  const updateJump = useCallback(() => {
     const el = scrollRef.current;
     if (!el) return;
-    const pinned =
-      el.scrollHeight - el.scrollTop - el.clientHeight < PIN_THRESHOLD;
-    pinnedRef.current = pinned;
-    setShowJump(!pinned);
+    setShowJump(
+      el.scrollHeight - el.scrollTop - el.clientHeight >= BOTTOM_THRESHOLD
+    );
   }, []);
 
   const scrollToBottom = useCallback((behavior: ScrollBehavior = "smooth") => {
     const el = scrollRef.current;
     if (!el) return;
     el.scrollTo({ top: el.scrollHeight, behavior });
-    pinnedRef.current = true;
     setShowJump(false);
   }, []);
 
-  // Follow the conversation only while pinned to the bottom — streaming tokens
-  // arrive as rapid message updates, and yanking a reader who scrolled up to
-  // study an earlier answer is the worst thing a chat view can do.
+  // Streaming never moves the view — the reader follows the answer at their
+  // own pace. Content growth only decides whether the jump button shows.
   const lastMessageId =
     messages.length > 0 ? messages[messages.length - 1].id : null;
   useEffect(() => {
-    if (pinnedRef.current) scrollToBottom("auto");
-  }, [messages, scrollToBottom]);
-  // A genuinely new message (user just sent) always re-pins.
+    updateJump();
+  }, [messages, updateJump]);
+  // A genuinely new message (user just sent) scrolls once to the start of
+  // the new turn.
   useEffect(() => {
     if (lastMessageId) scrollToBottom("smooth");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -86,7 +83,7 @@ export function MessageList({
     <div className="relative h-full">
       <div
         ref={scrollRef}
-        onScroll={handleScroll}
+        onScroll={updateJump}
         className={`h-full overflow-y-auto ${compact ? "px-3 py-4" : "px-4 py-6"}`}
       >
         <div className="mx-auto max-w-3xl space-y-4 pb-8">
