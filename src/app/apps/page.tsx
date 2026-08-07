@@ -35,6 +35,12 @@ const appsFaqs = [
       "Yes, and you don't need to be a developer in the classic sense: point an AI coding assistant at the builder skills on cortexskills.org and describe what you want. The skills teach the agent the whole process — scaffolding from the open template, declaring permissions, packaging, and publishing to the registry. Enterprise clients can also have custom apps built as part of their plan.",
   },
   {
+    question:
+      "How do I run the beta standalone apps (Cortex Trainings, Cortex Videogen)?",
+    answer:
+      "Both are open source and self-hosted while in beta — they're not launched on the Cortex cloud offering yet. The easiest path is to let an agent do it: tell your coding agent (Claude Code, Codex, opencode, Hermes, or any other) to spin up Cortex Trainings or Cortex Videogen and give it the URL cortexskills.org — it finds full context there and understands how to set everything up. The agent then helps you connect the app to your Cortex cloud instance with a scoped API key. The only thing you provide beyond that is a Venice.ai API key, which is used to access and pay for the media generation models (MiniMax H3 and others).",
+  },
+  {
     question: "What is the Cortex Registry?",
     answer:
       "The public app catalog at registry.cortex.eco. Every listed release is pinned by checksum and re-verified continuously, and your instance verifies the download again before anything is unpacked — so what you install is exactly what was reviewed and published. You can also browse it right inside Cortex under Settings → Apps.",
@@ -367,8 +373,28 @@ export default function AppsPage() {
               Not every app lives inside Cortex. Standalone apps are full
               applications with their own deployment and their own users
               &mdash; connected to your knowledge graph through the REST API
-              with scoped keys. Cortex Chat is the first; anything you can
-              build against 60+ API endpoints can be next.
+              with scoped keys. Cortex Chat leads the lineup; anything you
+              can build against 100+ API endpoints can be next.
+            </p>
+            <p className="text-sm text-muted-foreground mt-4 border-l border-accent/40 pl-4">
+              Cortex Trainings and Cortex Videogen are still in beta: open
+              source and ready to self-host today, but not yet launched on
+              the Cortex cloud offering. Spinning one up is an agent task,
+              not a DevOps project &mdash; tell your coding agent (Claude
+              Code, Codex, opencode, Hermes, &hellip;) to set it up and point
+              it at{" "}
+              <a
+                href="https://cortexskills.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                cortexskills.org
+              </a>
+              , where it gets full context. The agent walks you through
+              connecting the app to your Cortex cloud instance; the only
+              thing you bring is a Venice.ai API key, which pays for the
+              media generation models (MiniMax H3 and friends).
             </p>
           </div>
 
@@ -388,9 +414,16 @@ export default function AppsPage() {
                       className="h-8 w-8 md:h-10 md:w-10 text-accent"
                       strokeWidth={1.5}
                     />
-                    <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-foreground/5 text-muted-foreground">
-                      Standalone
-                    </span>
+                    <div className="flex gap-2">
+                      {app.beta && (
+                        <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-accent/10 text-accent">
+                          Beta
+                        </span>
+                      )}
+                      <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-foreground/5 text-muted-foreground">
+                        Standalone
+                      </span>
+                    </div>
                   </div>
 
                   {/* Content */}

@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Features — Knowledge Graph & Agent Memory - Cortex",
   description:
-    "The memory layer for AI agents: a shared knowledge graph, hybrid search, natural-language Q&A with citations, persistent conversation memory, a bi-directional skill system, pay-per-query monetization, an app ecosystem, and 60+ API endpoints plus a native MCP server.",
+    "The memory layer for AI agents: a shared knowledge graph, hybrid search, natural-language Q&A with citations, persistent conversation memory, a bi-directional skill system, pay-per-query monetization, an app ecosystem, and 100+ API endpoints plus a native MCP server.",
   path: "/features",
   image: "/Background_07.jpeg",
   imageAlt:

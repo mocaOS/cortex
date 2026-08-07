@@ -11,6 +11,7 @@ import {
   Server,
   Triangle,
   GraduationCap,
+  Clapperboard,
 } from "lucide-react";
 
 /**
@@ -115,6 +116,11 @@ export interface App {
   repo?: string;
   /** Something to try or watch — rendered as a link beside the source. */
   demo?: { href: string; label: string };
+  /**
+   * Still in beta: self-host today, not yet launched on the Cortex cloud
+   * (AaaS) offering. Rendered as a "Beta" badge.
+   */
+  beta?: boolean;
 }
 
 export const builtinApps: App[] = [
@@ -157,12 +163,28 @@ export const standaloneApps: App[] = [
     name: "Cortex Trainings",
     tagline: "Turn your knowledge base into interactive courses",
     description:
-      "Describe a topic and an audience, and Cortex Trainings researches your own knowledge base to write a complete curriculum — levels, learning objectives, scripts, quizzes, and every source it used, cited. You review and approve that as a plain document; only then does production start. It generates cinematic AI video, a narrated voiceover in your language, beat-synced explainer animations, and gamified interactions, and delivers the finished course as a single HTML file that runs offline on double-click — shareable by mail, Drive, or your LMS. Make it yours: upload reference images of your own character and of the look you want, and a vision model carries both through every scene, so the course is recognisably on-brand rather than generically AI. Onboarding, compliance, and product training built from what your company already knows, in about half an hour.",
+      "Describe a topic and an audience, and Cortex Trainings researches your knowledge base to write a complete curriculum — levels, scripts, quizzes, every source cited. You approve it as a plain document; only then does production generate cinematic AI video, narrated voiceover, and gamified interactions, delivered as a single HTML file that runs offline on double-click. Upload reference images and your own character and visual style carry through every scene — onboarding, compliance, and product training in about half an hour.",
     repo: "https://github.com/mocaOS/cortex-trainings",
     demo: {
       // A real training, generated about Cortex itself from a Cortex instance.
       href: "/demo/cortex-trainings.html",
       label: "Try a real training",
     },
+    beta: true,
+  },
+  {
+    id: "cortex-videogen",
+    icon: Clapperboard,
+    name: "Cortex Videogen",
+    tagline: "Marketing videos, grounded in your knowledge base",
+    description:
+      "Your knowledge base already holds the substance of a marketing video — Cortex Videogen adds the production. One form in, and it researches your instance for grounded claims, drafts a retention-first storyboard for your approval, then directs AI footage with gapless narration, karaoke subtitles, a color grade, and a CTA end card in your brand accent. Every dollar is quoted before it's spent — a 30-second video runs single-digit dollars — and the finished 16:9 or 9:16 MP4 arrives in about half an hour.",
+    repo: "https://github.com/mocaOS/cortex-videogen",
+    demo: {
+      // Thread of videos generated with Cortex Videogen.
+      href: "https://x.com/naturevrm/status/2085315287235092588",
+      label: "View a multi-gen video thread",
+    },
+    beta: true,
   },
 ];

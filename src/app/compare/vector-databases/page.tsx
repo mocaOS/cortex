@@ -80,7 +80,7 @@ const comparisonRows = [
   {
     label: "API Completeness",
     vectorDb: "CRUD for vectors, search queries",
-    cortex: "60+ endpoints plus a native MCP server: documents, entities, search, Q&A, collections",
+    cortex: "100+ endpoints plus a native MCP server: documents, entities, search, Q&A, collections",
   },
   {
     label: "Built For",
@@ -331,7 +331,7 @@ export default function CompareVectorDatabasesPage() {
                 },
                 {
                   title: "API-First Platform",
-                  desc: "60+ REST API endpoints covering documents, entities, search, Q&A, collections, and administration. A drop-in skill file connects any agent directly.",
+                  desc: "100+ REST API endpoints covering documents, entities, search, Q&A, collections, and administration. A drop-in skill file connects any agent directly.",
                 },
               ].map((item) => (
                 <motion.div

@@ -77,7 +77,7 @@ const comparisonRows = [
   {
     label: "API Endpoints",
     diy: "Build and document from scratch",
-    cortex: "60+ production-ready REST endpoints",
+    cortex: "100+ production-ready REST endpoints",
   },
   {
     label: "Access Control",
@@ -170,7 +170,7 @@ export default function CompareDiyPage() {
               and maintaining a document pipeline, embedding system, vector
               store, knowledge graph database, entity extraction service, search
               API, and access control layer. Cortex provides all of this as a
-              managed platform with 60+ REST API endpoints, so your team can
+              managed platform with 100+ REST API endpoints, so your team can
               focus on building agents instead of infrastructure. And buying
               doesn&apos;t mean a black box: Cortex is open source (Apache-2.0),
               so the identical stack runs managed in our cloud or on your own

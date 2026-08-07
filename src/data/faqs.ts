@@ -7,7 +7,7 @@ export const faqs = [
   {
     question: "Can one Cortex instance serve my whole team — or my customers?",
     answer:
-      "Yes. A single Cortex instance is shared infrastructure for as many people as you need, in three ways. The companion Cortex Chat app gives every employee their own account — provisioned by an admin or signed in straight through your identity provider via single sign-on (OpenID Connect) — with saved conversation history, shared team projects where everyone watches answers stream in realtime, and portable AI personalities. You can wire Cortex into the personal agents your team already runs — Claude Code, Cursor, Hermes, or your own — so every reply carries your company context. Or you can embed Cortex in the applications you ship to your own B2C customers via the 60+ REST APIs. Collections and granular API key permissions control who can access which knowledge.",
+      "Yes. A single Cortex instance is shared infrastructure for as many people as you need, in three ways. The companion Cortex Chat app gives every employee their own account — provisioned by an admin or signed in straight through your identity provider via single sign-on (OpenID Connect) — with saved conversation history, shared team projects where everyone watches answers stream in realtime, and portable AI personalities. You can wire Cortex into the personal agents your team already runs — Claude Code, Cursor, Hermes, or your own — so every reply carries your company context. Or you can embed Cortex in the applications you ship to your own B2C customers via the 100+ REST APIs. Collections and granular API key permissions control who can access which knowledge.",
   },
   {
     question: "How is Cortex different from a vector database?",

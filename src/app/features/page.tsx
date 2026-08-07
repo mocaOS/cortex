@@ -122,7 +122,7 @@ export default function FeaturesPage() {
               persists across sessions, living sources that ingest the web and
               your Git repos, a Skills Hub built on the agentskills.io open
               standard, a growing app ecosystem, an API-first architecture with
-              60+ REST endpoints, enterprise-grade security, and
+              100+ REST endpoints, enterprise-grade security, and
               natural-language Ask AI with source citations.
             </p>
           </motion.div>

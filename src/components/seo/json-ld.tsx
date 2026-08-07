@@ -116,7 +116,7 @@ export function SoftwareApplicationJsonLd({
       "RAG Q&A with citations and deep research mode",
       "Persistent cross-session conversation memory",
       "Bi-directional skill system",
-      "60+ REST API endpoints and a native MCP server",
+      "100+ REST API endpoints and a native MCP server",
       "One-click app registry (Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, WebDAV, paperless-ngx, YouTube)",
       "Multi-user team workspace with SSO (OpenID Connect) via Cortex Chat",
       "Pay-per-query monetization via the open x402 standard",

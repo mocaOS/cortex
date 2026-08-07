@@ -43,7 +43,7 @@ export const features = [
     icon: Code,
     title: "API-First",
     description:
-      "60+ REST endpoints with full OpenAPI documentation, plus a native MCP server. Connect any agent, any framework, any model.",
+      "100+ REST endpoints with full OpenAPI documentation, plus a native MCP server. Connect any agent, any framework, any model.",
     badge: null,
   },
   {
@@ -162,9 +162,9 @@ export const detailedFeatures = [
     title: "API-First Architecture",
     subtitle: "Connect any agent, any framework, any model",
     description:
-      "60+ REST endpoints with full OpenAPI documentation. Integrate Cortex into any agent framework, build custom interfaces, or wire it into existing pipelines. When you switch stacks, the knowledge graph comes with you — full instance export and import included.",
+      "100+ REST endpoints with full OpenAPI documentation. Integrate Cortex into any agent framework, build custom interfaces, or wire it into existing pipelines. When you switch stacks, the knowledge graph comes with you — full instance export and import included.",
     capabilities: [
-      "60+ REST API endpoints",
+      "100+ REST API endpoints",
       "Full OpenAPI/Swagger documentation",
       "Streaming responses (SSE) for chat and deep research",
       "MCP server for Claude Desktop, Claude Code, Cursor, Windsurf & VS Code",
@@ -172,7 +172,7 @@ export const detailedFeatures = [
       "Full instance export/import for portability",
     ],
     metrics: [
-      { label: "Endpoints", value: "60+" },
+      { label: "Endpoints", value: "100+" },
       { label: "Key scopes", value: "4" },
       { label: "Rate limiting", value: "Yes" },
     ],

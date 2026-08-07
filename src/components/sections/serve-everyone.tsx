@@ -26,7 +26,7 @@ const surfaces = [
     label: "Customer-facing",
     title: "Embed it in the product you ship",
     description:
-      "Already serving a B2C customer base? Integrate Cortex into the applications you sell. The 60+ REST APIs let you put grounded, cited answers straight inside your existing product, so your own customers get your organization’s knowledge without ever leaving your app.",
+      "Already serving a B2C customer base? Integrate Cortex into the applications you sell. The 100+ REST APIs let you put grounded, cited answers straight inside your existing product, so your own customers get your organization’s knowledge without ever leaving your app.",
     footnote: "Your knowledge graph, inside your product.",
   },
 ];
