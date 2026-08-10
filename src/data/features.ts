@@ -43,7 +43,7 @@ export const features = [
     icon: Code,
     title: "API-First",
     description:
-      "100+ REST endpoints with full OpenAPI documentation, plus a native MCP server. Connect any agent, any framework, any model.",
+      "100+ REST endpoints, an official TypeScript SDK, and a native MCP server — one npx away. Connect any agent, any framework, any model.",
     badge: null,
   },
   {
@@ -162,12 +162,13 @@ export const detailedFeatures = [
     title: "API-First Architecture",
     subtitle: "Connect any agent, any framework, any model",
     description:
-      "100+ REST endpoints with full OpenAPI documentation. Integrate Cortex into any agent framework, build custom interfaces, or wire it into existing pipelines. When you switch stacks, the knowledge graph comes with you — full instance export and import included.",
+      "100+ REST endpoints with full OpenAPI documentation, wrapped by an official TypeScript SDK that handles the hard parts for you — streaming, conversation memory, research depth. Integrate Cortex into any agent framework, build custom interfaces, or wire it into existing pipelines. When you switch stacks, the knowledge graph comes with you — full instance export and import included.",
     capabilities: [
-      "100+ REST API endpoints",
-      "Full OpenAPI/Swagger documentation",
+      "Official TypeScript SDK (@mocaos/cortex-client): typed streaming, conversation threads with server-curated memory, one depth dial from quick chat to deep research",
+      "MCP server for Claude Desktop, Claude Code, Cursor, Windsurf & VS Code — npx @mocaos/cortex-mcp",
+      "100+ REST API endpoints with full OpenAPI/Swagger documentation",
       "Streaming responses (SSE) for chat and deep research",
-      "MCP server for Claude Desktop, Claude Code, Cursor, Windsurf & VS Code",
+      "Webhooks for finished work (documents processed, tasks completed) — no polling",
       "Background task tracking and per-key usage analytics",
       "Full instance export/import for portability",
     ],

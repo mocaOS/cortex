@@ -153,8 +153,10 @@ export function SkillIntegration() {
               Drop the Cortex skill file into any compatible agent and it instantly knows how
               to query your knowledge graph &mdash; no bespoke integration, no runtime
               dependency. Copy it in, and your agent gains organizational memory. Prefer MCP?
-              A native MCP server connects Claude Desktop, Cursor, Windsurf, and VS Code the
-              same way.
+              One command &mdash; <code className="text-accent">npx @mocaos/cortex-mcp</code> &mdash;
+              connects Claude Desktop, Cursor, Windsurf, and VS Code the same way, with
+              multi-turn conversation threads built in. Building your own product? The
+              official TypeScript SDK (@mocaos/cortex-client) wraps the whole API.
             </p>
             <SkillFile path="cortex/SKILL.md" snippet={outboundSnippet} />
 

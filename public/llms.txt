@@ -12,7 +12,9 @@ Cortex is the institutional memory layer for AI agents. It transforms unstructur
 - Broad Ingestion: PDF, Word, PowerPoint, Excel, EPUB, HTML, LaTeX, TXT, Markdown, standalone images (OCR), and audio (transcription); images inside documents analyzed via built-in vision; long ingests checkpoint and resume
 - Living Sources: Built-in Web Import (any URL into clean markdown, powered by crawl4ai) and Git Integration (GitHub/GitLab/Gitea) — bidirectional: ingest code, docs, and wikis, and let the agent open pull requests
 - 100+ REST API Endpoints: Full programmatic access to documents, entities, relationships, search, and Q&A
-- MCP Server: Native Model Context Protocol server (in the cortex-skills repo) connecting Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, and any MCP client to your knowledge graph
+- Official TypeScript SDK: @mocaos/cortex-client on npm — typed client for the full API: unified ask (depth: fast|standard|deep), SSE streaming, conversation threads with server-curated memory, uploads, collections, webhooks; works across Cortex versions
+- MCP Server: Native Model Context Protocol server — `npx @mocaos/cortex-mcp` — connecting Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, and any MCP client to your knowledge graph, including multi-turn conversation threads
+- Webhooks: HMAC-signed push notifications for finished work (document processed/failed, task completed) so integrations stop polling; plus a one-call ingestion status endpoint
 - Open Source & Self-Hosting: Apache-2.0 licensed; `npx @mocaos/cortex` installs the full stack in one command (preflight checks, live credential validation, nightly verified backups, automatic HTTPS); Coolify and Dokploy supported out of the box
 - Portability: Full instance export/import — the knowledge graph travels with you across stacks
 - Skill System: Bi-directional, open skill format (agentskills.io) with a built-in http_request tool so skills take real actions on external APIs; a Setup Wizard handles config. Install skills into Cortex to extend it, or drop the Cortex skill into any agent so it gains your organization's memory. Discoverable via https://cortexskills.org

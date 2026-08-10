@@ -43,6 +43,7 @@ const audiences = [
     description:
       "You've tried vector stores, RAG pipelines, and agent frameworks — and rebuilt from scratch every time a better model drops. Memory persists. Infrastructure doesn't.",
     points: [
+      "Official TypeScript SDK — streaming, memory, and research depth handled for you",
       "100+ REST API endpoints with full OpenAPI docs",
       "Hybrid search: vector, keyword, and graph traversal in a single call",
       "Collections for per-agent, per-customer, per-use-case namespacing",
