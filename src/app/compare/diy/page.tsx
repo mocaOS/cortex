@@ -466,19 +466,21 @@ export default function CompareDiyPage() {
             Ship agents, not infrastructure
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Stop building plumbing and start building products. Try the live
-            demo or register now for early access.
+            Stop building plumbing and start building products. The Cortex
+            Chat demo is connected to the Cortex GitHub repo and knows
+            everything about it through the handbook and documentation &mdash;
+            ask it anything about Cortex, or register now for early access.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
-              href="https://museumofcryptoart.com/library"
+              href="https://chat-support.cortex.eco"
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"
               size="lg"
               className="border-background text-background hover:bg-background hover:text-foreground"
             >
-              Try Demo
+              Try Cortex Chat
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink

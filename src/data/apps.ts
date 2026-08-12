@@ -156,6 +156,12 @@ export const standaloneApps: App[] = [
     description:
       "The multi-tenant workspace for Cortex. Team members sign in with their own account — provisioned by an admin or straight through your identity provider via single sign-on (OpenID Connect) — and every group is scoped to exactly the collections it should see. Shared projects turn research into teamwork: any member continues any thread, and questions and streaming answers appear live for everyone in the room. Portable SOUL.md personalities tune the assistant per team or project — including a generator that writes one from your own knowledge base — with voice dictation and read-aloud, deep research, and inline citations throughout. No agent to build.",
     repo: "https://github.com/mocaOS/cortex-chat",
+    demo: {
+      // Public demo instance (shared demo login, chats stay in the browser),
+      // connected to the Cortex that indexes the handbook and docs.
+      href: "https://chat-support.cortex.eco",
+      label: "Try Cortex Chat",
+    },
   },
   {
     id: "cortex-trainings",

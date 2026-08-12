@@ -712,7 +712,10 @@ export default function AppsPage() {
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
             Register now and connect your first source &mdash; the registry
-            apps are free, open source, and a click away.
+            apps are free, open source, and a click away. Or try Cortex Chat:
+            the demo is connected to the Cortex GitHub repo and knows
+            everything about it through the handbook and documentation &mdash;
+            ask it anything about Cortex.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
@@ -725,14 +728,14 @@ export default function AppsPage() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink
-              href="https://museumofcryptoart.com/library"
+              href="https://chat-support.cortex.eco"
               target="_blank"
               rel="noopener noreferrer"
               variant="ghost"
               size="lg"
               className="text-background/70 hover:text-background"
             >
-              Try Demo
+              Try Cortex Chat
             </ButtonLink>
           </div>
         </div>
