@@ -12,6 +12,7 @@ import {
   Triangle,
   GraduationCap,
   Clapperboard,
+  Waypoints,
 } from "lucide-react";
 
 /**
@@ -161,6 +162,21 @@ export const standaloneApps: App[] = [
       // connected to the Cortex that indexes the handbook and docs.
       href: "https://chat-support.cortex.eco",
       label: "Try Cortex Chat",
+    },
+  },
+  {
+    id: "cortex-explorer",
+    icon: Waypoints,
+    name: "Cortex Explorer",
+    tagline: "Fly through your knowledge graph in 2D and 3D",
+    description:
+      "Every Cortex builds a knowledge graph — Cortex Explorer makes it something you can see and touch. Drop it in front of any instance with a read-only API key and you get a full-screen force-directed visualization of your entities and relationships: search for anything, click a node for its description, relations, and source documents, and expand outward hop by hop. Switch to 3D and fly through your knowledge with spaceship controls. It ships as a single static bundle that embeds in any iframe, and the whole palette rebrands off one accent color.",
+    repo: "https://github.com/mocaOS/cortex-explorer",
+    demo: {
+      // Live instance on the support Cortex — the same knowledge graph
+      // that answers questions on /ask.
+      href: "https://explorer.cortex.eco/",
+      label: "Try Cortex Explorer",
     },
   },
   {
