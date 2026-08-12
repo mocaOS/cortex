@@ -204,7 +204,7 @@ export const standaloneApps: App[] = [
     repo: "https://github.com/mocaOS/cortex-videogen",
     demo: {
       // Thread of videos generated with Cortex Videogen.
-      href: "https://x.com/naturevrm/status/2085315287235092588",
+      href: "https://x.com/reneil1337/status/2087501283594735644",
       label: "View a multi-gen video thread",
     },
     beta: true,
