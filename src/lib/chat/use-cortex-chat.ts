@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { ChatMessage, ChatSession, Mode, StreamStatus } from "@/types/chat";
 import { askQuestionStream, rateLimitMessage } from "@/lib/chat/api";
+import { isRefusalText } from "@/lib/chat/answer-flags";
 import {
   listChats,
   getChat,
@@ -262,12 +263,21 @@ export function useCortexChat() {
               });
             }
           },
-          onDone: () => {
+          onDone: (flags) => {
             doneSeen = true;
             setMessages((prev) => {
-              const updated = prev.map((m) =>
-                m.id === assistantId ? { ...m, isStreaming: false } : m
-              );
+              const updated = prev.map((m) => {
+                if (m.id !== assistantId) return m;
+                // Older backends send no flag — recognise the canned refusal
+                // text so the notice shows there too.
+                const refused = flags.refused || isRefusalText(m.content);
+                return {
+                  ...m,
+                  isStreaming: false,
+                  ...(refused ? { refused: true } : {}),
+                  ...(flags.truncated ? { truncated: true } : {}),
+                };
+              });
               finalize(updated);
               return updated;
             });

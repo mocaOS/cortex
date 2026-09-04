@@ -1,4 +1,5 @@
 import { AskRequest, Source, StreamStatus } from "@/types/chat";
+import type { AnswerFlags } from "@/lib/chat/answer-flags";
 
 // One id per user action, forwarded as X-Request-ID through the proxy so log
 // lines across the site and the Cortex backend share one id.
@@ -57,7 +58,9 @@ export interface StreamCallbacks {
   onRetrieval: (info: string) => void;
   onStatus: (status: StreamStatus) => void;
   onMemoryUpdate: (memory: unknown) => void;
-  onDone: () => void;
+  // Fired on the `done` frame with the answer-quality flags seen so far
+  // (`refused` / `truncated`, backend 2026-09-03+; both false on older ones).
+  onDone: (flags: AnswerFlags) => void;
   onError: (error: string) => void;
   // Burst rate limit (429). retryAfterSeconds from the Retry-After header.
   onRateLimited?: (retryAfterSeconds: number | null) => void;
@@ -123,6 +126,10 @@ export async function askQuestionStream(
     const decoder = new TextDecoder();
     let buffer = "";
     let shutdown = false;
+    // Answer-quality flags for this attempt — a shutdown-reconnect restarts
+    // the answer, so they reset with it.
+    let refused = false;
+    let truncated = false;
 
     readLoop: while (true) {
       const { done, value } = await reader.read();
@@ -187,12 +194,16 @@ export async function askQuestionStream(
           if (data.memory_update) {
             callbacks.onMemoryUpdate(data.memory_update);
           }
+          // A refusal stream flags its content AND done frames; a token-capped
+          // writer flags only done. Accumulate so onDone sees either.
+          if (data.refused === true) refused = true;
+          if (data.truncated === true) truncated = true;
           if (data.done) {
             // `done` is not necessarily the last frame: newer backends send
             // `done` first and `memory_update` a few seconds later (post-answer
             // compaction). Do NOT break/return here — keep reading until the
             // stream actually ends or memory continuity is silently lost.
-            callbacks.onDone();
+            callbacks.onDone({ refused, truncated });
           }
           if (data.error) {
             callbacks.onError(data.error);

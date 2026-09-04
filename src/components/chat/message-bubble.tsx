@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Copy,
   FileText,
+  Info,
   Loader2,
   Sparkles,
 } from "lucide-react";
@@ -344,6 +345,23 @@ export function MessageBubble({
                   </span>
                 </button>
               ))}
+            </div>
+          )}
+
+          {/* Answer-quality notice — the backend flags a canned safety refusal
+              (refused) or a token-capped answer (truncated) on its done frame;
+              without this both read exactly like a complete answer. */}
+          {!message.isStreaming && (message.refused || message.truncated) && (
+            <div className="mt-3 flex items-start gap-2 border-t border-border pt-3 text-xs leading-snug text-muted-foreground">
+              <Info
+                className="mt-0.5 h-3.5 w-3.5 flex-shrink-0"
+                aria-hidden="true"
+              />
+              <span>
+                {message.refused
+                  ? "This question was declined by the safety filter. Rephrase it as a plain question about the content."
+                  : "This answer was cut short at the length limit. Ask again or narrow the question."}
+              </span>
             </div>
           )}
         </div>

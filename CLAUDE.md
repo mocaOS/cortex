@@ -73,6 +73,7 @@ The site has a live chat against a real Cortex backend (the handbook + docs are 
 - Configure with `CORTEX_API_URL` + `CORTEX_API_KEY` (read-only key, see `.env.example`). The key stays server-side — the browser talks to the SSE proxy at [src/app/api/ask/stream/route.ts](src/app/api/ask/stream/route.ts), which injects `X-API-Key` and requests `Accept-Encoding: identity` so streaming isn't gzip-buffered.
 - Both modes stream over SSE; "Deep Research" (`use_agentic: true`) is the default, "Chat" secondary. The opaque `conversation_memory` blob is replayed verbatim each turn and replaced from the `memory_update` event — never construct it client-side.
 - `[src_N]` citation markers in answers reference the backend's conversation-stable `sid`s; resolution + square badge rendering lives in [src/components/chat/message-bubble.tsx](src/components/chat/message-bubble.tsx), chat CSS (`.chat-markdown`, `.chat-citation`, `.chat-live-dot`) in `globals.css`.
+- Answer-quality flags (Cortex 2026-09-03+): the `done` frame carries `refused: true` when the stream was the prompt-injection safe refusal and `truncated: true` when the writer hit its output-token cap. `askQuestionStream` folds them into `onDone(flags)`, the hook stamps `refused`/`truncated` on the message (persisted with the session), and the bubble shows a neutral notice under the answer. Older backends send no flag — `isRefusalText()` ([src/lib/chat/answer-flags.ts](src/lib/chat/answer-flags.ts)) matches the canned text as a fallback. Mirrors cortex-chat.
 
 ## Gotchas
 
