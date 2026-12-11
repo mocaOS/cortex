@@ -15,7 +15,7 @@ const valueProps = [
     icon: Cable,
     title: "Portable memory for a fast-moving stack",
     description:
-      "100+ REST endpoints, an official TypeScript SDK, and a native MCP server. Connect any agent, any framework, any model. When you switch frameworks next quarter, your knowledge graph comes with you \u2014 no rebuild required.",
+      "A native MCP server with eight composable tools, REST under /v1/*, and official TypeScript and Python SDKs. Connect any agent, any framework, any model. When you switch frameworks next quarter, the same SQLite file comes with you \u2014 no rebuild required.",
   },
   {
     icon: Store,

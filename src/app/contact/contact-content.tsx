@@ -37,7 +37,7 @@ const contactOptions = [
     icon: Building2,
     title: "Enterprise & Sales",
     description:
-      "Looking to deploy Cortex across your organization? Talk to us about enterprise plans, custom onboarding, and SLAs.",
+      "Deploying Cortex across an organization? Talk to us about support, custom connectors, and running the instance on your own infrastructure.",
     cta: "hey@cortex.eco",
     href: "mailto:hey@cortex.eco",
   },
@@ -45,7 +45,7 @@ const contactOptions = [
     icon: MessageSquare,
     title: "Product & Support",
     description:
-      "Questions about features, integrations, or how Cortex fits your stack? Our team is here to help.",
+      "Questions about features, connectors, or how Cortex fits your stack? Reach out, or open an issue on GitHub for a reproducible bug.",
     cta: "hey@cortex.eco",
     href: "mailto:hey@cortex.eco",
   },
@@ -53,7 +53,7 @@ const contactOptions = [
     icon: Mail,
     title: "Partnerships",
     description:
-      "Building on top of Cortex, integrating with our API, or exploring ecosystem collaboration? Let's talk.",
+      "Building on top of Cortex, integrating with the API, or exploring ecosystem collaboration? Let's talk.",
     cta: "hey@cortex.eco",
     href: "mailto:hey@cortex.eco",
   },
@@ -249,17 +249,17 @@ export function ContactContent() {
             Ready to get started?
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Register now and be the first to give your AI agents real
-            organizational memory.
+            Read the source, start a file, or ask us anything. Cortex is
+            Apache-2.0 and runs on your own infrastructure.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
-              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
+              href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
               variant="secondary"
               size="lg"
               className="border-background text-background hover:bg-background hover:text-foreground"
             >
-              Register Now
+              Get Cortex on GitHub
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink

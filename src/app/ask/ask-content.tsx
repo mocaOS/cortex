@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const SUGGESTIONS = [
   "Can Cortex give our support team a shared memory?",
-  "How would Cortex fit into an agency running client projects?",
+  "How do modular Tiers A to D work?",
   "Can I use Cortex with Hermes Agent or OpenClaw?",
   "Help me brainstorm how Cortex could power my AI agents",
 ];

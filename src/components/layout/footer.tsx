@@ -12,11 +12,12 @@ const footerLinks: Record<
 > = {
   product: [
     { href: "/apps", label: "Apps" },
-    { href: "/pricing", label: "Pricing" },
     { href: "/features", label: "Features" },
   ],
   resources: [
-    { href: "http://docs.cortex.eco", label: "Documentation", external: true },
+    { href: "https://docs.cortex.eco", label: "Documentation", external: true },
+    { href: "https://github.com/mocaOS/cortex-app", label: "GitHub", external: true },
+    { href: "https://cortexskills.org", label: "Cortex Skills", external: true },
     { href: "/compare/rag", label: "Cortex vs RAG" },
     { href: "/compare/vector-databases", label: "Cortex vs Vector DBs" },
     { href: "/compare/diy", label: "Cortex vs DIY" },
@@ -67,9 +68,9 @@ export function Footer() {
               />
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
-              The intelligence ecosystem for knowledge and memory. Build
-              knowledge graphs powered by apps that ingest, connect, and act on
-              everything your team knows.
+              The open-source institutional memory layer for AI agents. One
+              process, one SQLite file, an accountable knowledge graph any
+              agent can read, write, and reason over.
             </p>
             {/* Social Links */}
             <div className="mt-6 flex gap-4">

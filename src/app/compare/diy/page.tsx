@@ -12,97 +12,102 @@ const faqs = [
     question:
       "How long does it take to get started with Cortex vs building in-house?",
     answer:
-      "Most teams have Cortex ingesting documents and returning search results within a day. Building equivalent infrastructure in-house typically takes 3-6 months for an initial version, plus ongoing maintenance.",
+      "Two commands: npx @mocaos/cortex init and npx @mocaos/cortex serve. The instance is one process over one SQLite file, so there is no database to provision and no container stack to assemble. Building equivalent infrastructure in-house typically takes months for an initial version, plus ongoing maintenance.",
   },
   {
     question:
       "What if we already have some components built (e.g., a vector store)?",
     answer:
-      "Cortex can replace your entire retrieval stack or complement existing components. If you have documents already processed, you can re-ingest them into Cortex to gain knowledge graph, entity extraction, and hybrid search capabilities without rebuilding everything.",
+      "Cortex includes a vector index, FTS5 keyword search, a typed graph, and a provenance log in the same file, so you can replace the stack or complement it. Importers for COGX, Mem0, Letta, OpenClaw, and OKF bring existing memory across with authors and sources attached.",
   },
   {
     question:
       "Is Cortex cost-effective compared to hiring engineers to build this?",
     answer:
-      "A single senior ML engineer costs $200-350K/year fully loaded. Building and maintaining a knowledge graph pipeline requires at least 2-3 engineers. Cortex plans start at $29/month, and even enterprise plans cost a fraction of the engineering team required for DIY.",
+      "A senior ML engineer costs $200-350K/year fully loaded, and maintaining a memory stack usually takes more than one. Cortex is Apache-2.0 with no license fee and no account: the cost is the hardware you already run, plus the models you choose to enable in higher tiers.",
   },
   {
     question: "Can we migrate away from Cortex if we need to?",
     answer:
-      "Yes. Your documents remain yours, and the platform itself is open source (Apache-2.0). Full instance export/import moves your entire knowledge graph — documents, entities, relationships — between deployments, and because the same software runs in our cloud and on your own servers, leaving the managed cloud doesn't mean leaving Cortex. There is no lock-in on your content or on the software.",
+      "Yes. Everything lives in one SQLite file you can copy, inspect, back up, and move. The software is Apache-2.0, so there is no lock-in on the content or the engine.",
   },
   {
     question: "Does Cortex support on-premise deployment?",
     answer:
-      "Yes — and not just for Enterprise. Cortex is open source under Apache-2.0, and a single command (npx @mocaos/cortex) installs the full stack on your own infrastructure, with preflight checks, nightly verified backups, and automatic HTTPS; Coolify and Dokploy are supported out of the box. Enterprise plans add a managed option where our team sets Cortex up on your infrastructure and maintains it for you.",
+      "It is the default. Cortex runs wherever Node runs — a laptop, a server, or a container. Docker and Coolify work if you want them, but no container stack is required. Tier A needs zero keys and zero network access.",
   },
   {
-    question: "If Cortex is open source, why not just self-host it for free?",
+    question: "What does Cortex need to run?",
     answer:
-      "You can — that's the point of the Apache-2.0 license, and the one-command installer makes it genuinely easy. What the managed cloud adds is everything around the software: provisioning, updates, monitoring, backups verified on our side, and support. Many teams start in the cloud to validate the use case in a day, then move on-premises with full export/import once it matters. Both paths run the identical stack.",
+      "A Node runtime and a writable directory. Tier A uses a deterministic multilingual embedder, a built-in CPU reranker, FTS5, and Auto-KG with zero keys and zero network. The installed footprint is under 60 MB and a cold start is under 300 ms. Higher tiers add a GPU reranker, neural embeddings, or a parallel LLM graph through environment variables, with no re-indexing.",
   },
 ];
 
 const comparisonRows = [
   {
     label: "Time to First Query",
-    diy: "3-6 months",
-    cortex: "Less than 1 day",
+    diy: "Months for an initial version",
+    cortex: "Two commands — init and serve",
   },
   {
     label: "Ongoing Maintenance",
-    diy: "1-2 full-time engineers",
-    cortex: "Managed — zero maintenance",
+    diy: "One to two full-time engineers",
+    cortex: "One file and one process",
   },
   {
     label: "Entity Extraction",
     diy: "Build NER pipeline + LLM integration",
-    cortex: "Automatic, built into ingestion",
+    cortex: "Auto-KG at Tier A; LLM graph at Tier D",
   },
   {
     label: "Graph Database",
-    diy: "Deploy and manage Neo4j, ArangoDB, etc.",
-    cortex: "Included and managed",
+    diy: "Deploy and manage a graph database",
+    cortex: "Typed graph in the same SQLite file",
   },
   {
     label: "Vector Search",
     diy: "Deploy Pinecone, Weaviate, or pgvector",
-    cortex: "Included and managed",
+    cortex: "Built into the same file",
   },
   {
     label: "Hybrid Search",
     diy: "Build custom merging and re-ranking logic",
-    cortex: "Built-in with cross-encoder re-ranking",
+    cortex: "FTS5 + vector + graph with a built-in reranker",
   },
   {
     label: "API Endpoints",
     diy: "Build and document from scratch",
-    cortex: "100+ production-ready REST endpoints",
+    cortex: "REST /v1/*, a native MCP server, and two SDKs",
   },
   {
     label: "Access Control",
     diy: "Build auth, permissions, and API key management",
-    cortex: "Granular API keys and scoped collections",
+    cortex: "Scoped API keys",
   },
   {
     label: "Agent Integration",
     diy: "Build custom integration for every agent framework",
-    cortex: "Drop-in skill file plus a native MCP server",
+    cortex: "One-command harness wiring plus MCP",
   },
   {
     label: "Source Connectors",
-    diy: "Build and maintain a sync service per cloud",
-    cortex: "One-click apps: Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, WebDAV & more",
+    diy: "Build and maintain a sync service per provider",
+    cortex: "Thirteen built-in connectors plus incremental Git sync",
   },
   {
-    label: "Team Access & SSO",
-    diy: "Build user management and an SSO integration",
-    cortex: "Cortex Chat included — per-user accounts, OIDC SSO",
+    label: "Team Workspace",
+    diy: "Build user management and a chat UI",
+    cortex: "Companion Cortex Chat — shared projects and streaming answers",
+  },
+  {
+    label: "Audit & Provenance",
+    diy: "Design your own signatures and logs",
+    cortex: "Ed25519-signed evidence out of the box",
   },
   {
     label: "Total Cost of Ownership",
     diy: "$500K-1M+/year (engineering + infrastructure)",
-    cortex: "Starting at $29/month",
+    cortex: "Apache-2.0 — no license fee; run on hardware you already have",
   },
 ];
 
@@ -166,15 +171,14 @@ export default function CompareDiyPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Building AI agent memory infrastructure in-house means assembling
-              and maintaining a document pipeline, embedding system, vector
-              store, knowledge graph database, entity extraction service, search
-              API, and access control layer. Cortex provides all of this as a
-              managed platform with 100+ REST API endpoints, so your team can
-              focus on building agents instead of infrastructure. And buying
-              doesn&apos;t mean a black box: Cortex is open source (Apache-2.0),
-              so the identical stack runs managed in our cloud or on your own
-              hardware with a one-command installer.
+              Building agent memory in-house means assembling and maintaining a
+              document pipeline, embedding system, vector store, graph database,
+              entity extraction service, search API, and access control layer.
+              Cortex provides the same pieces in one process over one SQLite
+              file &mdash; FTS5, a vector index, a typed graph, an Ed25519
+              provenance log, REST and MCP, plus two SDKs &mdash; so your team
+              can focus on agents instead of infrastructure. It is Apache-2.0,
+              self-hosted, and two commands to start.
             </motion.p>
           </div>
         </div>
@@ -226,7 +230,7 @@ export default function CompareDiyPage() {
                 },
                 {
                   title: "Graph Database",
-                  desc: "Deploy Neo4j, ArangoDB, or similar. Schema design, query optimization, backup and recovery.",
+                  desc: "Deploy and manage a graph database. Schema design, query optimization, backup and recovery.",
                 },
                 {
                   title: "Entity Extraction",
@@ -345,9 +349,9 @@ export default function CompareDiyPage() {
               className="text-lg text-muted-foreground max-w-2xl mb-12"
               variants={itemVariants}
             >
-              Instead of building and maintaining ten components, integrate one
-              API. Cortex handles the full knowledge infrastructure stack as a
-              managed platform.
+              Instead of building and maintaining ten components, run one
+              process over one SQLite file. Cortex ships the full memory stack
+              and leaves the deployment surface at a single directory.
             </motion.p>
             <motion.div
               className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border"
@@ -355,8 +359,8 @@ export default function CompareDiyPage() {
             >
               {[
                 {
-                  title: "Managed Infrastructure",
-                  desc: "Document processing, chunking, embedding, vector storage, and graph database — all deployed, scaled, and maintained for you.",
+                  title: "One Process, One File",
+                  desc: "Document handling, chunking, embedding, vector search, and the typed graph live in one SQLite file. Nothing else to deploy.",
                 },
                 {
                   title: "Automatic Entity Extraction",
@@ -364,7 +368,7 @@ export default function CompareDiyPage() {
                 },
                 {
                   title: "Hybrid Search",
-                  desc: "Vector, keyword, and graph retrieval with cross-encoder re-ranking. One API call returns the best results from all three methods.",
+                  desc: "FTS5 keyword, vector, and graph retrieval with a built-in CPU cross-encoder or an optional GPU reranker. One process, no retrieval pipeline to maintain.",
                 },
                 {
                   title: "Citations & Provenance",
@@ -375,8 +379,8 @@ export default function CompareDiyPage() {
                   desc: "A portable, plain-text skill file gives any agent direct access to your knowledge graph. No custom adapter code needed.",
                 },
                 {
-                  title: "Collections & API Keys",
-                  desc: "Organize knowledge into scoped collections with granular API key permissions. Multi-tenant by design.",
+                  title: "Scoped API Keys",
+                  desc: "Issue keys scoped to exactly the knowledge an agent or application should reach, without a separate gateway.",
                 },
               ].map((item) => (
                 <motion.div
@@ -466,10 +470,9 @@ export default function CompareDiyPage() {
             Ship agents, not infrastructure
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Stop building plumbing and start building products. The Cortex
-            Chat demo is connected to the Cortex GitHub repo and knows
-            everything about it through the handbook and documentation &mdash;
-            ask it anything about Cortex, or register now for early access.
+            Stop building plumbing and start building products. The Cortex Chat
+            demo runs on our own instance, with the handbook and documentation
+            ingested &mdash; ask it anything about Cortex, or read the source.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
@@ -484,12 +487,12 @@ export default function CompareDiyPage() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink
-              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
+              href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
               variant="ghost"
               size="lg"
               className="text-background/70 hover:text-background"
             >
-              Register Now
+              Get Cortex on GitHub
             </ButtonLink>
           </div>
         </div>

@@ -32,7 +32,7 @@ export function Hero() {
             transition={{ duration: 0.5 }}
           >
             <span className="w-8 h-px bg-accent" />
-            Knowledge Graph &middot; Agent Memory &middot; Institutional Scale
+            Open Source &middot; Institutional Memory &middot; Apache-2.0
           </motion.span>
 
           {/* Headline */}
@@ -53,11 +53,14 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Cortex turns your organization&apos;s documents into a living{" "}
-            <span className="text-accent font-medium">knowledge graph</span> that every
-            agent, app, and teammate can read, write, and reason over &mdash; so your
-            collective knowledge compounds instead of walking out the door. Works with any
-            model and harness.
+            Cortex is the open-source institutional memory layer for AI agents
+            &mdash; a living, accountable{" "}
+            <span className="text-accent font-medium">knowledge graph</span> that
+            any agent, in any framework, can read, write, and reason over. One
+            process, one SQLite file, two commands:{" "}
+            <span className="font-mono text-foreground">npx @mocaos/cortex init</span>{" "}
+            and{" "}
+            <span className="font-mono text-foreground">npx @mocaos/cortex serve</span>.
           </motion.p>
 
           {/* CTAs */}
@@ -67,8 +70,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <ButtonLink href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">
-              Register Now
+            <ButtonLink href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer" variant="secondary" size="lg">
+              Get Cortex on GitHub
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink href="/ask" variant="ghost" size="lg">

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { registryApps } from "@/data/apps";
+import { connectors } from "@/data/apps";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -27,8 +27,8 @@ const itemVariants = {
 };
 
 export function AppsPreview() {
-  // Show the installable registry apps (registry.cortex.eco)
-  const previewApps = registryApps.slice(0, 4);
+  // Show the built-in connectors
+  const previewApps = connectors.slice(0, 4);
 
   return (
     <section className="border-t border-border bg-muted">
@@ -37,21 +37,21 @@ export function AppsPreview() {
         <div className="max-w-3xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
-            Knowledge Graph
+            Connectors
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Every app deepens
+            Every source feeds
             <br />
             <span className="text-accent">
-              the knowledge graph
+              the accountable graph
             </span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            The knowledge that matters to your organization doesn&apos;t only live in
-            uploaded documents — it lives in every channel where your team thinks,
-            talks, and creates. Each app is a new ingest vector: another channel
-            through which your organization&apos;s knowledge flows automatically into
-            the graph.
+            Institutional knowledge does not only live in uploaded documents. It
+            lives in archives, channels, issues, buckets, drives, and
+            repositories. Thirteen built-in connectors and incremental Git sync
+            bring it in with provenance attached &mdash; no plugin runtime, no
+            dependency tree, no sync service to deploy.
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export function AppsPreview() {
                     strokeWidth={1.5}
                   />
                   <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-foreground/5 text-muted-foreground">
-                    Free
+                    Built In
                   </span>
                 </div>
 
@@ -95,7 +95,7 @@ export function AppsPreview() {
                 {/* Category label */}
                 <div className="mt-6 pt-4 border-t border-border">
                   <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                    One-Click Install
+                    Zero dependencies
                   </span>
                 </div>
               </div>
@@ -114,18 +114,18 @@ export function AppsPreview() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
               <h4 className="text-lg font-semibold tracking-tight text-foreground mb-1">
-                Need something custom?
+                Missing a source?
               </h4>
               <p className="text-muted-foreground text-sm">
-                Describe the app you need and we build it for your team,
-                tailored to your knowledge graph.
+                Connectors are small, open source, and add no runtime
+                dependencies. Describe the system you need and we will scope it.
               </p>
             </div>
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent shrink-0 group"
             >
-              <span>Request a Custom App</span>
+              <span>Request a Connector</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
                 strokeWidth={1.5}
@@ -141,7 +141,7 @@ export function AppsPreview() {
             className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-accent group"
           >
             <span className="relative">
-              Browse All Apps
+              Browse All Connectors
               <span className="absolute bottom-0 left-0 h-0.5 w-full bg-accent transform origin-left transition-transform duration-150 group-hover:scale-x-110" />
             </span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.5} />

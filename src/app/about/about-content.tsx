@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Brain, Globe, Users, Zap } from "lucide-react";
+import { ArrowRight, Brain, Globe, Users, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { PageFAQ } from "@/components/sections/page-faq";
 
@@ -16,12 +16,12 @@ const aboutFaqs = [
   {
     question: "Is Cortex open source?",
     answer:
-      "Yes. Cortex is open source (github.com/mocaOS/cortex-app) and you can deploy it on your own infrastructure with Docker Compose. The cloud offering provides managed infrastructure, automatic updates, and premium support.",
+      "Yes. Cortex is Apache-2.0 and self-hosted: one process over one SQLite file. There is no account, no invoices, and no telemetry. Two commands start it — npx @mocaos/cortex init and npx @mocaos/cortex serve — and Docker or Coolify work if you want containers.",
   },
   {
     question: "How does Cortex relate to MOCA?",
     answer:
-      "MOCA (Museum of Crypto Art) is the parent organization. Cortex emerged from MOCA\u2019s need to manage institutional knowledge across a complex digital art ecosystem. It\u2019s now available as a standalone platform for any organization.",
+      "MOCA (Museum of Crypto Art) is the parent organization. Cortex emerged from MOCA\u2019s need to manage institutional knowledge across a complex digital art ecosystem. It is now an open-source memory layer any organization can run.",
   },
 ];
 
@@ -50,25 +50,25 @@ const values = [
     icon: Brain,
     title: "Memory is infrastructure",
     description:
-      "The gap between a useful agent and a dangerous one is not model size — it is what the agent knows about your world. We make organizational knowledge a first-class infrastructure layer.",
+      "The gap between a useful agent and a dangerous one is not model size — it is what the agent knows about your world. We make institutional knowledge a first-class infrastructure layer, small enough to run anywhere.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Accountability by default",
+    description:
+      "Every claim carries a signature, an author, and a source. Conflicting claims stay visible instead of being silently overwritten, and forgetting reaches every derived artifact. Memory should survive an audit.",
   },
   {
     icon: Globe,
     title: "Open ecosystem",
     description:
-      "Cortex is built on open standards and designed to work with any framework, any model, any agent. No vendor lock-in. Your knowledge graph, your rules.",
+      "Cortex is Apache-2.0 and built on open standards. Any framework, any model, any harness. No vendor lock-in, no external database, no telemetry. Your knowledge graph is a file you own.",
   },
   {
     icon: Users,
     title: "Built for teams",
     description:
-      "Every department — engineering, sales, support, legal — has institutional knowledge that agents need. Cortex surfaces it all through one queryable graph.",
-  },
-  {
-    icon: Zap,
-    title: "Agents that act",
-    description:
-      "We believe AI agents should do more than answer questions. With full organizational context, they can reason, decide, and execute on behalf of your team.",
+      "Every department — engineering, sales, support, legal — has institutional knowledge that agents need. Cortex surfaces it all through one accountable graph, with scoped access and visible provenance.",
   },
 ];
 
@@ -109,19 +109,21 @@ export function AboutContent() {
               </h1>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Cortex gives every AI agent in your organization a living,
-                traversable knowledge graph built from your own documents &mdash;
-                turning scattered institutional knowledge into a queryable asset.
+                accountable knowledge graph built from your own sources &mdash;
+                turning scattered institutional knowledge into an asset you can
+                query, cite, and audit.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Your AI agents know what the internet knows. They don&apos;t know
-                what your organization knows — your processes, your history, your
+                what your institution knows — your processes, your history, your
                 decisions, your people.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Cortex closes that gap. We ingest every document, wiki page, and
-                conversation your team produces, extract the entities and
-                relationships, and expose it all as a structured knowledge graph
-                any agent can traverse in real time.
+                Cortex closes that gap. Connectors, repositories, and direct
+                writes feed one typed graph with signed provenance. FTS5, vector,
+                and structural retrieval run in the same process, and modular
+                tiers add capability without re-indexing. The whole thing is one
+                SQLite file any agent can read, write, and reason over.
               </p>
             </motion.div>
             <motion.div variants={itemVariants}>
@@ -229,7 +231,7 @@ export function AboutContent() {
                 </h3>
                 <ul className="space-y-2">
                   {[
-                    { href: "https://v2.museumofcryptoart.com", label: "The Museum" },
+                    { href: "https://museumofcryptoart.com", label: "The Museum" },
                     { href: "https://codex.decc0s.com", label: "Art DeCC0s" },
                     { href: "https://vibe.museumofcryptoart.com", label: "Vibe Studio" },
                   ].map((link) => (
@@ -259,7 +261,6 @@ export function AboutContent() {
         title="About Cortex"
         subtitle="Background on the team and technology behind Cortex."
       />
-
       {/* CTA */}
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
@@ -267,17 +268,17 @@ export function AboutContent() {
             Ready to give your agents real memory?
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Start free and see what happens when AI agents actually understand
-            your organization.
+            Apache-2.0, self-hosted, zero telemetry. See what happens when agents
+            can cite your institution instead of guessing at it.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
-              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
+              href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
               variant="secondary"
               size="lg"
               className="border-background text-background hover:bg-background hover:text-foreground"
             >
-              Register Now
+              Get Cortex on GitHub
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink

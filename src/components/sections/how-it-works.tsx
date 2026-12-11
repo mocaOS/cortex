@@ -6,27 +6,27 @@ import { motion } from "framer-motion";
 const steps = [
   {
     number: "01",
-    title: "Upload Documents",
+    title: "Initialize",
     description:
-      "Drag and drop PDFs, Word docs, markdown, or text files. Cortex extracts text, chunks content, and generates embeddings automatically.",
+      "Run npx @mocaos/cortex init. Cortex creates one SQLite file containing FTS5 keyword search, the vector index, the typed graph, and the Ed25519 provenance log. No database server, no container stack, no keys.",
   },
   {
     number: "02",
-    title: "Build Knowledge Graph",
+    title: "Serve",
     description:
-      "GraphRAG extracts entities, relationships, and concepts. Your documents become a connected, traversable knowledge graph in Neo4j.",
+      "Run npx @mocaos/cortex serve. The REST API under /v1/*, the native MCP server, and the zero-build /ui Graph Explorer come up in the same process — under 60 MB, cold start under 300 ms.",
   },
   {
     number: "03",
-    title: "Query & Ask",
+    title: "Connect Sources",
     description:
-      "Search with hybrid retrieval or ask questions in natural language. Get accurate answers with source citations in milliseconds.",
+      "Use the thirteen built-in connectors, incremental GitHub, GitLab, and Gitea sync, the file parsers, or the importers. Every record keeps its source and author as signed evidence.",
   },
   {
     number: "04",
-    title: "Launch Apps",
+    title: "Choose a Tier",
     description:
-      "Browse the app library and launch integrations that extend your knowledge graph. Ingest from YouTube, the web, and more — or request a custom app built for your team.",
+      "Start at Tier A with zero keys and zero network. Switch on a GPU reranker, 2048-d neural embeddings, or the parallel LLM graph through environment variables — same engine, same file, no re-indexing.",
   },
 ];
 
@@ -61,9 +61,9 @@ export function HowItWorks() {
             How It Works
           </span>
           <h2 className="text-display-sm md:text-display text-foreground">
-            From documents to intelligence
+            From an empty directory
             <br />
-            <span className="text-muted-foreground">in four simple steps</span>
+            <span className="text-muted-foreground">to institutional memory</span>
           </h2>
         </div>
 

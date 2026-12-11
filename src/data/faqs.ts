@@ -2,51 +2,51 @@ export const faqs = [
   {
     question: "What is Cortex?",
     answer:
-      "Cortex gives every AI agent in your organization a living, traversable knowledge graph built from your documents, continuously updated, and accessible from any framework, any model, any pipeline. It's the memory backend that closes the gap between what the internet knows and what your organization knows. Around the core graph is a growing library of apps that ingest knowledge from more sources and unlock better workflows.",
+      "Cortex is the open-source institutional memory layer for AI agents: a living, accountable knowledge graph that any agent, in any framework, can read, write, and reason over. It runs as a single process over a single embedded SQLite file — full-text search, vector index, typed graph, and signed provenance together — with no external database server. Two commands start it: npx @mocaos/cortex init and npx @mocaos/cortex serve.",
   },
   {
-    question: "Can one Cortex instance serve my whole team — or my customers?",
+    question: "How does Cortex keep memory accountable?",
     answer:
-      "Yes. A single Cortex instance is shared infrastructure for as many people as you need, in three ways. The companion Cortex Chat app gives every employee their own account — provisioned by an admin or signed in straight through your identity provider via single sign-on (OpenID Connect) — with saved conversation history, shared team projects where everyone watches answers stream in realtime, and portable AI personalities. You can wire Cortex into the personal agents your team already runs — Claude Code, Cursor, Hermes, or your own — so every reply carries your company context. Or you can embed Cortex in the applications you ship to your own B2C customers via the 100+ REST APIs. Collections and granular API key permissions control who can access which knowledge.",
+      "Every claim is immutable Ed25519-signed evidence, and recorded_by stays distinct from asserted_by so the source and the claimant are never conflated. Beliefs are bi-temporal and carry one of six standings. When two sources disagree, both claims remain visible as contested, with both authors and verbatim quotes — Cortex does not silently overwrite one with the other. Forgetting is barrier-first and crypto-shredded: a durable value-keyed tombstone removes the belief from every derived relation, summary, vector, export, and synced replica, and re-feeding a deleted source is blocked.",
+  },
+  {
+    question: "What are the modular Tiers A to D?",
+    answer:
+      "The same engine over the same SQLite file, with capability added by environment variables and no re-indexing. Tier A needs zero keys and zero network: a deterministic multilingual embedder, a built-in CPU reranker, FTS5, and Auto-KG. Tier B adds a dedicated GPU cross-encoder reranker. Tier C adds 2048-d neural embeddings for dense semantic and cross-lingual recall, backfilling existing content through /v1/reembed. Tier D adds a parallel LLM graph: typed entities and relations, verbatim-quoted beliefs, community summaries, multi-hop traversal, and adaptive confidence routing. GET /health advertises the active capabilities so an agent harness can configure itself into the right tier.",
+  },
+  {
+    question: "What do I need to run it?",
+    answer:
+      "A Node runtime and a writable directory. Tier A runs with zero keys and zero network access, in under 60 MB, with a cold start under 300 ms. There is no external database, no Docker Compose requirement, and no telemetry. If you want containers anyway, Docker and Coolify work well. Higher tiers need the models you choose to enable — a local GPU or a hosted OpenAI-compatible endpoint.",
+  },
+  {
+    question: "How do agents connect to Cortex?",
+    answer:
+      "Three ways, all over the same graph. The native MCP server exposes eight composable tools over Streamable HTTP and stdio. The REST API under /v1/* covers ingestion, search, beliefs, graph traversal, forgetting, and re-embedding. The official SDKs — @mocaos/cortex-client for TypeScript and mocaos-cortex for Python — wrap both. Framework bridges for LangGraph, CrewAI, Pydantic AI, Vercel AI SDK, OpenAI Agents, and LiteLLM need no framework imports, and npx @mocaos/cortex install all wires Hermes, OpenClaw, Claude Code, OpenCode, and Pi in one command.",
+  },
+  {
+    question: "What sources can I ingest?",
+    answer:
+      "Thirteen built-in zero-dependency connectors: Paperless-ngx, Notion, Slack, Linear, S3/R2, WebDAV, Nextcloud, Dropbox, Google Drive, OneDrive, SharePoint, YouTube, and web crawl. Native incremental sync covers GitHub, GitLab, and Gitea repositories. Zero-dependency parsers handle PDF, DOCX/PPTX/EPUB, HTML, CSV, and JSON/YAML. Importers bring in COGX, Mem0, Letta, OpenClaw, and OKF data. Changed files update their existing record rather than creating duplicates.",
+  },
+  {
+    question: "Can I use local models instead of a hosted provider?",
+    answer:
+      "Yes, and Tier A needs no model provider at all. Higher tiers work with local open models on vLLM, SGLang, llama.cpp, or LiteLLM, including DGX Spark and local GPUs. Private zero-data-retention Venice.ai is first-class, with a built-in CPU rerank mode, and any OpenAI-compatible API works. Reranking, embeddings, and graph extraction each have their own configurable model slot.",
   },
   {
     question: "How is Cortex different from a vector database?",
     answer:
-      "Vector databases store embeddings for similarity search — but they can't traverse relationships, discover communities, or reason across multiple documents. Cortex builds a full knowledge graph with entities, relationships, and semantic structure. Our hybrid search combines vector, keyword, and graph traversal in a single call, with cross-encoder re-ranking. The graph accumulates value over time — entity relationships, community clusters, cross-document connections — that cannot be replicated by a raw vector store.",
+      "A vector database stores embeddings and returns similar text. Cortex stores FTS5 keyword search, a vector index, a typed knowledge graph, and an Ed25519 provenance log together, so retrieval can combine lexical, semantic, and structural evidence. More importantly, every result is accountable: it points to signed evidence with an author and a source, and contradictory claims stay visible instead of collapsing into one nearest neighbour.",
   },
   {
-    question: "What file formats do you support?",
+    question: "How does Cortex handle prompt injection and untrusted content?",
     answer:
-      "Cortex ingests PDF, Word (DOCX), PowerPoint (PPTX), Excel (XLSX), EPUB ebooks, HTML, LaTeX, TXT, and Markdown, plus standalone images (with OCR) and audio files (with transcription) — and images inside documents are understood via built-in vision analysis. Beyond uploads, built-in Web Import pulls in any web page, and Git Integration syncs code, docs, and wikis from GitHub, GitLab, and Gitea. Documents are automatically processed, chunked, and embedded, and long ingests checkpoint and resume instead of starting over.",
+      "Untrusted content is quarantined as untrusted_external at ingestion, and summarization can never upgrade its trust level. Planted instructions in web pages, connectors, or documents therefore cannot silently become trusted beliefs. When the graph has nothing to stand on, Cortex abstains with nothing_known rather than producing a plausible guess.",
   },
   {
-    question: "Can I use Cortex with my existing LLM?",
+    question: "Is Cortex open source?",
     answer:
-      "Yes. Cortex works with any OpenAI-compatible API — OpenAI, Anthropic Claude, Venice, or local models via vLLM/Ollama and LiteLLM. Bring your own API key or use our hosted inference. Q&A, extraction, relationships, vision, and embeddings each get an independently configurable model slot.",
-  },
-  {
-    question: "Is my data secure?",
-    answer:
-      "Yes — and it starts with isolation. Cortex is delivered as a managed agent service: every cloud customer runs in their own dedicated, dockerized instance on our servers, with its own knowledge graph and store, so your data is never pooled or co-mingled with anyone else's (and you can move that same instance to your own infrastructure at any time — see vendor lock-in below). On top of that, questions are screened by layered prompt-injection defenses — pattern detection plus a dedicated classifier model — before they ever reach your data, untrusted document and web content is fenced so planted instructions can't hijack the agent, and ingested documents are scanned for hidden injection attempts. API keys are hashed and scoped to collections with read or manage permissions, connector and skill secrets are encrypted at rest, and you bring your own LLM provider keys — nothing is sent anywhere you haven't configured.",
-  },
-  {
-    question: "Am I locked into the Cortex cloud?",
-    answer:
-      "No — and this is a deliberate difference from purely cloud-based tools that trap your data in their systems. Cortex is open source under the Apache-2.0 license (github.com/mocaOS/cortex-app), and a single command — npx @mocaos/cortex — installs the same stack that runs your managed cloud instance on your own infrastructure, with preflight checks, live credential validation, nightly verified backups, and automatic HTTPS. Coolify and Dokploy are supported out of the box too. Start building in the Cortex cloud today, and if you later need everything on-premises, full export/import moves your entire knowledge graph to your own servers — no proprietary format, no re-ingestion from scratch. For teams that want a hand, we can turn this into a project-based engagement where our team sets Cortex up on your infrastructure and maintains it for you. The cloud is a convenience, not a cage.",
-  },
-  {
-    question: "Does Cortex support single sign-on (SSO)?",
-    answer:
-      "Yes — through Cortex Chat, the companion workspace your team actually logs into. It speaks vendor-agnostic OpenID Connect, so it works with Entra ID (Azure AD), ADFS, Okta, Auth0, Google Workspace, Keycloak, Authentik, Zitadel, and any other OIDC identity provider. First-time users are provisioned automatically into a default group, and an OIDC-only mode disables password login entirely. The Cortex core itself stays deliberately simple: a single admin login plus scoped API keys for every programmatic consumer.",
-  },
-  {
-    question: "What apps are available?",
-    answer:
-      "Web Import and Git Integration are built into Cortex, so the web and your GitHub/GitLab/Gitea repos are first-class sources out of the box. Around that core, the public Cortex Registry offers eight free, open-source apps that install into your instance with one click: scheduled sync for Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, any WebDAV server, and paperless-ngx archives, plus the YT Transcriber that turns YouTube videos and channels into searchable knowledge. Alongside them sits the companion Cortex Chat workspace for your whole team. Every app available today is free with your plan, and a tier of premium apps is on the way. New apps are added continuously.",
-  },
-  {
-    question: "Can I request a custom app?",
-    answer:
-      "Yes. If you need an app tailored to your organization — whether it's a proprietary data source integration, a custom dashboard, or a bespoke workflow — you can submit a request describing what you need, and our team will scope it with you. Enterprise clients can also include custom app development as part of their plan.",
+      "Yes — Apache-2.0, with no account, no invoices, and no telemetry. The same binary runs on a laptop, a server, or inside a container. Everything it stores is in one SQLite file you can copy, back up, inspect, and move. Companion apps — Cortex Chat, Cortex Explorer, Cortex Trainings, and Cortex Videogen — are open source too and connect over REST or MCP.",
   },
 ];

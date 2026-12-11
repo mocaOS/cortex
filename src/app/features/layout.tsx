@@ -3,28 +3,29 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Features — Knowledge Graph & Agent Memory - Cortex",
+  title: "Features — Accountable Memory, Modular Tiers & Connectors - Cortex",
   description:
-    "The memory layer for AI agents: a shared knowledge graph, hybrid search, natural-language Q&A with citations, persistent conversation memory, a bi-directional skill system, pay-per-query monetization, an app ecosystem, and 100+ API endpoints plus a native MCP server.",
+    "Cortex is the open-source institutional memory layer for AI agents: Ed25519-signed evidence, bi-temporal beliefs, crypto-shred forgetting, modular Tiers A to D over one SQLite file, thirteen built-in connectors, a native MCP server, REST /v1/*, and TypeScript and Python SDKs.",
   path: "/features",
   image: "/Background_07.jpeg",
   imageAlt:
-    "Cortex features — knowledge graph, hybrid search, cited Q&A, and a growing app ecosystem for AI agents",
+    "Cortex features — accountable memory, modular tiers, connectors, MCP, and SDKs for AI agents",
   ogTitle: "Features - Cortex",
   ogDescription:
-    "The infrastructure behind agents that actually know. Knowledge graphs, hybrid search, and a growing app ecosystem.",
+    "Accountable institutional memory for AI agents. Signed evidence, bi-temporal beliefs, modular tiers, connectors, MCP, and SDKs — in one process over one SQLite file.",
   keywords: [
-    "AI agent features",
+    "AI agent memory",
+    "institutional memory",
     "knowledge graph",
-    "hybrid search",
-    "GraphRAG",
-    "RAG with citations",
-    "agent skill system",
-    "knowledge graph API",
-    "conversation memory",
+    "Ed25519 provenance",
+    "bi-temporal beliefs",
+    "crypto-shred forgetting",
+    "modular tiers",
+    "SQLite knowledge graph",
     "MCP server",
-    "monetize knowledge base",
-    "x402",
+    "agent connectors",
+    "Apache-2.0",
+    "self-hosted",
   ],
 });
 

@@ -14,7 +14,7 @@ import { SourceModal } from "./source-modal";
 const SUGGESTIONS = [
   "What is Cortex?",
   "How do AI agents connect to Cortex?",
-  "How does pricing work?",
+  "How do modular Tiers A to D work?",
 ];
 
 /**

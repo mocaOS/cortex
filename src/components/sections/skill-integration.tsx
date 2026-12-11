@@ -5,34 +5,42 @@ import { motion } from "framer-motion";
 import { ArrowLeftRight, Download, Upload } from "lucide-react";
 
 const harnesses = [
-  { name: "Claude Code", status: "supported" },
-  { name: "Cursor", status: "supported" },
+  { name: "Hermes", status: "supported" },
   { name: "OpenClaw", status: "supported" },
-  { name: "Hermes Agent", status: "supported" },
+  { name: "Claude Code", status: "supported" },
+  { name: "OpenCode", status: "supported" },
+  { name: "Pi", status: "supported" },
   { name: "Any MCP client", status: "supported" },
-  { name: "Your agent", status: "open" },
 ];
 
 // Direction 1 — drop the Cortex skill into any agent
 const outboundSnippet = `---
 name: cortex
 description: >
-  Query your organization's knowledge graph.
-  Use when answering questions about internal
-  processes, decisions, or institutional context.
+  Read, write, and reason over the institution's
+  accountable knowledge graph. Use for questions
+  about internal decisions, sources, or context.
 ---
 
 # Cortex Skill
 
-Your organization's knowledge lives in Cortex —
-a living knowledge graph built from your documents,
-channels, and team activity.
+Cortex is a single-process memory layer over one
+SQLite file: full-text and vector search, a typed
+graph, and Ed25519-signed provenance.
 
 ## When to use this skill
 
 - Any question about internal policy or process
 - Context about past decisions or projects
-- Entity lookups: people, teams, products, clients`;
+- Entity and relation lookups
+- Claims that need a citable source
+
+## How to use it
+
+- Discover capabilities at GET /health
+- Query through MCP or the REST API under /v1/*
+- Keep recorded_by and asserted_by distinct
+- Surface contested beliefs instead of picking one`;
 
 // Direction 2 — install a skill into Cortex to teach it new capabilities
 const inboundSnippet = `---
@@ -53,6 +61,19 @@ description: >
 ## Capabilities
 - Flag non-standard clauses
 - Check against regulatory frameworks`;
+
+// Direction 3 — every harness can wire itself in one command
+const installSnippet = `$ npx @mocaos/cortex install all
+
+  hermes        wired
+  openclaw      wired
+  claude-code   wired
+  opencode      wired
+  pi            wired
+
+  skills        cortexskills.org
+  check         GET /health
+  tier          A (zero keys, zero network)`;
 
 function SkillFile({ path, snippet }: { path: string; snippet: string }) {
   return (
@@ -128,8 +149,8 @@ export function SkillIntegration() {
             <span className="text-accent font-medium">skill</span> standard &mdash; plain-text
             instruction files, no glue code, no runtime dependency. That makes the system{" "}
             <span className="text-accent font-medium">bi-directional</span>: pull other skills{" "}
-            <em>into</em> Cortex to extend what it can do, or drop your Cortex skill{" "}
-            <em>into</em> any other agent so it gains your organization&apos;s memory.
+            <em>into</em> Cortex to extend what it can do, or drop the Cortex skill{" "}
+            <em>into</em> any other agent so it gains your institution&apos;s memory.
           </p>
         </div>
 
@@ -150,13 +171,23 @@ export function SkillIntegration() {
               </h3>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Drop the Cortex skill file into any compatible agent and it instantly knows how
-              to query your knowledge graph &mdash; no bespoke integration, no runtime
-              dependency. Copy it in, and your agent gains organizational memory. Prefer MCP?
-              One command &mdash; <code className="text-accent">npx @mocaos/cortex-mcp</code> &mdash;
-              connects Claude Desktop, Cursor, Windsurf, and VS Code the same way, with
-              multi-turn conversation threads built in. Building your own product? The
-              official TypeScript SDK (@mocaos/cortex-client) wraps the whole API.
+              Drop the Cortex skill file into any compatible agent and it knows how to
+              read, write, and reason over the graph &mdash; no bespoke integration, no
+              runtime dependency. The same graph is reachable through the native MCP
+              server with eight composable tools over Streamable HTTP and stdio, or the
+              REST API under /v1/*. Prefer one command?{" "}
+              <code className="text-accent">npx @mocaos/cortex install all</code> wires
+              Hermes, OpenClaw, Claude Code, OpenCode, and Pi, with skills published at{" "}
+              <a
+                href="https://cortexskills.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-semibold"
+              >
+                cortexskills.org
+              </a>
+              . Building your own product? The TypeScript SDK (@mocaos/cortex-client) and
+              the zero-dependency Python SDK (pip install mocaos-cortex) wrap the API.
             </p>
             <SkillFile path="cortex/SKILL.md" snippet={outboundSnippet} />
 
@@ -180,6 +211,7 @@ export function SkillIntegration() {
                 ))}
               </div>
             </div>
+            <SkillFile path="npx @mocaos/cortex install all" snippet={installSnippet} />
           </motion.div>
 
           {/* Direction 2 — skills into Cortex */}
@@ -198,17 +230,17 @@ export function SkillIntegration() {
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Each skill teaches Cortex a new capability &mdash; legal review, compliance
-              checks, data analysis. Install from{" "}
+              checks, data analysis. Browse the skills published at{" "}
               <a
-                href="https://skills.sh"
+                href="https://cortexskills.org"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline font-semibold"
               >
-                skills.sh
+                cortexskills.org
               </a>{" "}
-              &mdash; the open registry with thousands of community-built skills &mdash; or
-              author your own in minutes. Skills load on demand, so there&apos;s no bloat.
+              &mdash; the open hub built on agentskills.io &mdash; or author your own in
+              minutes. Skills load on demand, so there is no bloat.
             </p>
             <SkillFile path="skills/legal-review/SKILL.md" snippet={inboundSnippet} />
           </motion.div>

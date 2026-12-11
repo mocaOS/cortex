@@ -4,7 +4,7 @@ const ORGANIZATION = {
   name: "Cortex",
   url: SITE_URL,
   description:
-    "Cortex is the memory layer for AI agents — a shared knowledge graph that ingests your documents, channels, and repositories so any agent can read, write, and reason over what your organization knows.",
+    "Cortex is the open-source institutional memory layer for AI agents — a living, accountable knowledge graph that any agent, in any framework, can read, write, and reason over, served from a single process over a single SQLite file.",
   sameAs: [
     "https://twitter.com/museumofcrypto",
     "https://github.com/mocaOS",
@@ -32,11 +32,13 @@ export function OrganizationJsonLd() {
     description: ORGANIZATION.description,
     sameAs: ORGANIZATION.sameAs,
     knowsAbout: [
-      "knowledge graphs",
+      "institutional memory",
       "AI agent memory",
-      "GraphRAG",
-      "retrieval-augmented generation",
-      "hybrid search",
+      "knowledge graphs",
+      "bi-temporal beliefs",
+      "Ed25519 provenance",
+      "BM25 and vector search",
+      "SQLite",
       "agent skills",
       "Model Context Protocol",
       "self-hosted AI infrastructure",
@@ -80,16 +82,7 @@ export function WebSiteJsonLd() {
   return <JsonLdScript data={data} />;
 }
 
-export function SoftwareApplicationJsonLd({
-  offers,
-}: {
-  offers: Array<{
-    name: string;
-    price: string;
-    priceCurrency?: string;
-    description: string;
-  }>;
-}) {
+export function SoftwareApplicationJsonLd() {
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -98,31 +91,33 @@ export function SoftwareApplicationJsonLd({
     description: ORGANIZATION.description,
     url: ORGANIZATION.url,
     applicationCategory: "DeveloperApplication",
-    operatingSystem: "Web, API",
-    offers: offers.map((offer) => ({
+    operatingSystem: "Linux, macOS, Windows",
+    isAccessibleForFree: true,
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    sameAs: "https://github.com/mocaOS/cortex-app",
+    offers: {
       "@type": "Offer",
-      name: offer.name,
-      price: offer.price,
-      priceCurrency: offer.priceCurrency || "USD",
-      description: offer.description,
-      url: `${SITE_URL}/pricing`,
-    })),
+      price: "0",
+      priceCurrency: "USD",
+      description:
+        "Open source under Apache-2.0. Self-hosted, no account, no invoices.",
+    },
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
     featureList: [
-      "Knowledge graph construction (GraphRAG)",
-      "Hybrid search (vector, keyword, graph traversal)",
-      "RAG Q&A with citations and deep research mode",
-      "Persistent cross-session conversation memory",
-      "Bi-directional skill system",
-      "100+ REST API endpoints, an official TypeScript SDK (@mocaos/cortex-client), and a native MCP server (npx @mocaos/cortex-mcp)",
-      "Outbound webhooks for document and task lifecycle events",
-      "One-click app registry (Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, WebDAV, paperless-ngx, YouTube)",
-      "Multi-user team workspace with SSO (OpenID Connect) via Cortex Chat",
-      "Pay-per-query monetization via the open x402 standard",
-      "Collections and granular access control",
-      "Open source (Apache-2.0) with one-command self-hosting",
+      "Accountable knowledge graph with Ed25519-signed immutable evidence",
+      "Bi-temporal beliefs with six standings and visible contested claims",
+      "Barrier-first crypto-shred forgetting with value-keyed tombstones",
+      "Poisoning and prompt-injection defense with untrusted_external quarantine",
+      "Modular Tiers A to D over the same SQLite file with no re-indexing",
+      "FTS5 Porter BM25, binary/int8/float32 vector index, and typed graph in one process",
+      "Native MCP server with eight composable tools over Streamable HTTP and stdio",
+      "REST API under /v1/* with TypeScript and Python SDKs",
+      "Zero-build /ui Graph Explorer and Curator Workbench",
+      "Thirteen built-in zero-dependency connectors plus GitHub, GitLab, and Gitea sync",
+      "One-command wiring for Hermes, OpenClaw, Claude Code, OpenCode, and Pi",
+      "Open source (Apache-2.0), zero telemetry, no external database server",
     ],
   };
 
@@ -144,42 +139,6 @@ export function FAQJsonLd({
         "@type": "Answer",
         text: faq.answer,
       },
-    })),
-  };
-
-  return <JsonLdScript data={data} />;
-}
-
-export function ProductJsonLd({
-  name,
-  description,
-  offers,
-}: {
-  name: string;
-  description: string;
-  offers: Array<{
-    name: string;
-    price: string;
-    priceCurrency?: string;
-    description: string;
-  }>;
-}) {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name,
-    description,
-    brand: {
-      "@type": "Organization",
-      name: ORGANIZATION.name,
-    },
-    offers: offers.map((offer) => ({
-      "@type": "Offer",
-      name: offer.name,
-      price: offer.price,
-      priceCurrency: offer.priceCurrency || "USD",
-      description: offer.description,
-      url: `${SITE_URL}/pricing`,
     })),
   };
 

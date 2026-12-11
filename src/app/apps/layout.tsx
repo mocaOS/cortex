@@ -3,28 +3,32 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Apps — Sync Your Clouds into the Knowledge Graph - Cortex",
+  title: "Apps & Connectors — Sources for the Accountable Graph - Cortex",
   description:
-    "Install apps into your own Cortex with one click from the public registry at registry.cortex.eco — sync Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, any WebDAV server, and paperless-ngx archives, or transcribe YouTube channels into your knowledge graph, free and open source. Web Import and Git Integration are built in; build your own app with AI via the builder skills.",
+    "Thirteen built-in zero-dependency connectors ship inside Cortex — Paperless-ngx, Notion, Slack, Linear, S3/R2, WebDAV, Nextcloud, Dropbox, Google Drive, OneDrive, SharePoint, YouTube, and web crawl — plus incremental GitHub, GitLab, and Gitea sync, file parsers, and memory importers. Companion apps connect over REST and MCP.",
   path: "/apps",
   image: "/Background_04.jpg",
   imageAlt:
-    "Cortex apps — sync Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, YouTube, and document archives into your knowledge graph, installed from the open registry",
-  ogTitle: "Apps - Cortex",
+    "Cortex apps and connectors — thirteen built-in sources feeding one accountable knowledge graph",
+  ogTitle: "Apps & Connectors - Cortex",
   ogDescription:
-    "An app store for your knowledge graph — one-click installs from the open registry, running inside your own Cortex. Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, WebDAV, YouTube, paperless-ngx and more.",
+    "Thirteen built-in zero-dependency connectors, incremental Git sync, file parsers, and memory importers — plus companion apps connected over REST and MCP.",
   keywords: [
-    "Cortex apps",
-    "Cortex registry",
+    "Cortex connectors",
     "knowledge graph ingestion",
-    "Google Drive sync",
-    "OneDrive sync",
-    "SharePoint sync",
-    "Dropbox sync",
-    "Nextcloud sync",
-    "WebDAV sync",
-    "YouTube transcription",
-    "paperless-ngx",
+    "Paperless-ngx",
+    "Notion",
+    "Slack",
+    "Linear",
+    "S3 R2",
+    "WebDAV",
+    "Nextcloud",
+    "Dropbox",
+    "Google Drive",
+    "OneDrive",
+    "SharePoint",
+    "YouTube",
+    "GitHub sync",
     "Hermes Agent",
   ],
 });

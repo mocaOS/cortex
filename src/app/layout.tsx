@@ -31,11 +31,11 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Cortex — Institutional Memory for the Agentic Era",
     description:
-      "Cortex is institutional memory for the agentic era — a living knowledge graph built from your organization’s documents that every agent, app, and teammate can read, write, and reason over. Works with any model and harness. Start free — no credit card.",
+      "Cortex is the open-source institutional memory layer for AI agents — a living, accountable knowledge graph any agent, in any framework, can read, write, and reason over. One process, one SQLite file, two commands. Apache-2.0, zero telemetry.",
     path: "/",
     image: "/background_01.jpg",
     imageAlt:
-      "Cortex — institutional memory for the agentic era: a shared knowledge graph every agent, app, and teammate can draw on",
+      "Cortex — the open-source institutional memory layer for AI agents: one accountable knowledge graph in a single SQLite file",
     keywords: [
       "institutional memory",
       "organizational memory",
@@ -43,20 +43,18 @@ export const metadata: Metadata = {
       "AI agent memory",
       "knowledge graph",
       "agent memory",
-      "shared agent memory",
-      "GraphRAG",
-      "RAG",
-      "knowledge graph for AI",
-      "AI agents",
-      "agent knowledge base",
-      "LLM memory",
+      "accountable memory",
+      "Ed25519 provenance",
+      "bi-temporal beliefs",
+      "SQLite knowledge graph",
       "open source knowledge graph",
       "self-hosted agent memory",
       "MCP server",
+      "Apache-2.0",
     ],
     ogTitle: "Cortex — Institutional Memory for the Agentic Era",
     ogDescription:
-      "A living knowledge graph built from your organization\u2019s documents that every agent, app, and teammate can read, write, and reason over \u2014 across any model and harness. Free to start.",
+      "The open-source institutional memory layer for AI agents. One process, one SQLite file, an accountable knowledge graph any agent can read, write, and reason over.",
   }),
 };
 

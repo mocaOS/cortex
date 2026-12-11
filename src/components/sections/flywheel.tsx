@@ -5,27 +5,29 @@ import { motion } from "framer-motion";
 
 const flywheelSteps = [
   {
-    label: "More knowledge ingested",
-    detail: "Documents, apps, and integrations feed the graph continuously",
+    label: "More sources connected",
+    detail:
+      "Connectors, repositories, and direct writes feed one signed graph",
   },
   {
-    label: "Richer knowledge graph",
+    label: "Richer institutional memory",
     detail:
-      "Entity relationships, community clusters, and cross-document connections compound",
+      "Typed entities, relations, and verbatim-quoted beliefs accumulate with provenance",
   },
   {
-    label: "Better agent answers",
+    label: "Agent answers you can defend",
     detail:
-      "Agents give answers grounded in your organization, not the internet",
+      "Every answer resolves to signed evidence, so it can be audited, not just trusted",
   },
   {
     label: "More teams adopt Cortex",
     detail:
-      "Value spreads as every team sees agents that actually know their world",
+      "Value spreads as each team sees agents that know the institution and show their sources",
   },
   {
-    label: "More integrations connected",
-    detail: "Apps and pipelines pull in knowledge from every channel",
+    label: "Memory compounds, tier by tier",
+    detail:
+      "From CPU-only retrieval to a parallel LLM graph, capability grows over the same file",
   },
 ];
 
@@ -66,19 +68,19 @@ export function Flywheel() {
               <span className="text-accent">your knowledge</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-              Your organizational knowledge accumulates value over time — entity
-              relationships, community clusters, cross-document connections. The
-              longer you use Cortex, the more your{" "}
-              <span className="text-accent font-medium">knowledge graph</span> reflects your
-              specific organizational reality.
+              Institutional knowledge accumulates value over time &mdash; typed
+              entities, verbatim-quoted beliefs, cross-document relations. The
+              longer you use Cortex, the more the{" "}
+              <span className="text-accent font-medium">graph</span> reflects your
+              institution, and the more of it an agent can cite.
             </p>
             <div className="p-6 border border-accent/30 bg-accent/5">
               <p className="text-foreground text-sm leading-relaxed">
-                <span className="text-accent font-semibold">First insight</span>{" "}
-                — the moment the graph knows enough about your organization that
-                an agent gives you an answer you couldn&apos;t have gotten from a
-                generic model. That&apos;s the activation event that converts trial
-                to retention.
+                <span className="text-accent font-semibold">First defensible answer</span>{" "}
+                &mdash; the moment the graph knows enough that an agent answers a
+                question and every claim resolves to a signed source, with
+                contested claims still visible. That is the point where memory
+                stops being a demo.
               </p>
             </div>
           </div>

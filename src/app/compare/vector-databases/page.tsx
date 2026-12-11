@@ -37,7 +37,7 @@ const faqs = [
   {
     question: "Is Cortex open source like Weaviate or Qdrant?",
     answer:
-      "Yes. Cortex is open source under the Apache-2.0 license (github.com/mocaOS/cortex-app), and unlike a bare vector database, what you self-host is the complete knowledge platform — ingestion, entity extraction, graph, hybrid search, and cited Q&A. A single command (npx @mocaos/cortex) installs the full stack, and full export/import moves your knowledge graph between cloud and self-hosted deployments.",
+      "Yes. Cortex is open source under the Apache-2.0 license (github.com/mocaOS/cortex-app), and unlike a bare vector database, what you self-host is the complete memory layer — FTS5 keyword search, a vector index, a typed knowledge graph, and an Ed25519 provenance log in one SQLite file. Two commands start it — npx @mocaos/cortex init and npx @mocaos/cortex serve — and the file moves with you.",
   },
 ];
 
@@ -75,17 +75,17 @@ const comparisonRows = [
   {
     label: "Q&A Layer",
     vectorDb: "None — retrieval only, you build generation",
-    cortex: "Cited answers with streaming, deep research, and conversation memory",
+    cortex: "Cited answers grounded in signed evidence, with durable bi-temporal memory",
   },
   {
     label: "API Completeness",
     vectorDb: "CRUD for vectors, search queries",
-    cortex: "100+ endpoints plus a native MCP server: documents, entities, search, Q&A, collections",
+    cortex: "REST /v1/*, a native MCP server with 8 tools, and TypeScript and Python SDKs",
   },
   {
     label: "Built For",
     vectorDb: "General-purpose similarity search",
-    cortex: "AI agent memory and organizational knowledge",
+    cortex: "Institutional memory and accountable agent knowledge",
   },
 ];
 
@@ -150,11 +150,11 @@ export default function CompareVectorDatabasesPage() {
               transition={{ duration: 0.5, delay: 0.2 }}
             >
               Vector databases like Pinecone, Weaviate, and Qdrant store
-              embeddings and return results by similarity. Cortex builds a
-              knowledge graph that extracts entities, maps relationships, and
-              discovers communities from your documents — then combines graph
-              traversal with vector search in a single query. Vector DBs find
-              similar text; Cortex finds connected knowledge.
+              embeddings and return results by similarity. Cortex keeps a vector
+              index, FTS5 keyword search, a typed knowledge graph, and an Ed25519
+              provenance log in one SQLite file &mdash; then combines lexical,
+              semantic, and structural evidence. Vector databases find similar
+              text; Cortex finds connected, citable knowledge.
             </motion.p>
           </div>
         </div>
@@ -300,9 +300,9 @@ export default function CompareVectorDatabasesPage() {
               className="text-lg text-muted-foreground max-w-2xl mb-12"
               variants={itemVariants}
             >
-              Cortex is not a vector database replacement — it is a knowledge
-              platform that includes vector search as one component of a much
-              richer retrieval system.
+              Cortex is not a vector database replacement &mdash; it is an
+              accountable memory layer that includes a vector index as one
+              component of a richer retrieval system.
             </motion.p>
             <motion.div
               className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border"
@@ -314,8 +314,8 @@ export default function CompareVectorDatabasesPage() {
                   desc: "Entities and relationships extracted automatically from every document, forming a traversable graph of organizational knowledge.",
                 },
                 {
-                  title: "GraphRAG",
-                  desc: "Community detection and graph-based retrieval that surfaces context traditional search misses — multi-hop reasoning across entity boundaries.",
+                  title: "Graph Reasoning",
+                  desc: "Typed relations and community summaries at Tier D surface context similarity search misses — multi-hop reasoning across entity boundaries, in the same file.",
                 },
                 {
                   title: "Hybrid Search",
@@ -331,7 +331,7 @@ export default function CompareVectorDatabasesPage() {
                 },
                 {
                   title: "API-First Platform",
-                  desc: "100+ REST API endpoints covering documents, entities, search, Q&A, collections, and administration. A drop-in skill file connects any agent directly.",
+                  desc: "REST under /v1/*, a native MCP server with eight composable tools, a zero-build /ui, and official TypeScript and Python SDKs. A drop-in skill file connects any harness.",
                 },
               ].map((item) => (
                 <motion.div
@@ -421,11 +421,10 @@ export default function CompareVectorDatabasesPage() {
             More than similarity search
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Give your AI agents knowledge that understands relationships, not
-            just resemblance. The Cortex Chat demo is connected to the Cortex
-            GitHub repo and knows everything about it through the handbook and
-            documentation &mdash; ask it anything about Cortex, or register
-            now.
+            Give your agents knowledge that understands relationships, not just
+            resemblance. The Cortex Chat demo runs on our own instance with the
+            handbook and documentation ingested &mdash; ask it anything, or read
+            the source.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
@@ -440,12 +439,12 @@ export default function CompareVectorDatabasesPage() {
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink
-              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
+              href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
               variant="ghost"
               size="lg"
               className="text-background/70 hover:text-background"
             >
-              Register Now
+              Get Cortex on GitHub
             </ButtonLink>
           </div>
         </div>

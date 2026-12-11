@@ -37,11 +37,12 @@ export function Features() {
             Features
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Everything your agents need <br /><span className="text-muted-foreground">to remember your world</span>
+            Everything an institution needs <br /><span className="text-muted-foreground">to be remembered</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            From document ingestion to agent-ready retrieval, Cortex handles the
-            entire knowledge pipeline.
+            From signed evidence and modular tiers to connectors, MCP, SDKs, and
+            the workbench, Cortex covers the memory layer end to end &mdash; in
+            one process.
           </p>
         </div>
 

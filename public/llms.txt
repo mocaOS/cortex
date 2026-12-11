@@ -1,55 +1,51 @@
 # Cortex
 
-> Cortex is a knowledge graph platform that gives AI agents queryable access to your organization's institutional knowledge. It ingests documents, extracts entities and relationships, and exposes them via 100+ REST API endpoints.
+> Cortex is the open-source (Apache-2.0) institutional memory layer for AI agents: a living, accountable knowledge graph that any agent, in any framework, can read, write, and reason over. It runs as a single process over a single embedded SQLite file with no external database server and no telemetry.
 
-Cortex is the institutional memory layer for AI agents. It transforms unstructured documents into a living, traversable knowledge graph — enabling any AI agent, from any framework, to understand who your organization is, what it knows, and how it operates.
+Cortex replaces the usual pile of retrieval services with one file. FTS5 Porter BM25, a binary/int8/float32 vector index, a typed knowledge graph, and an Ed25519 provenance log live together, so lexical, semantic, and structural retrieval happen in the same process. The installed footprint is under 60 MB, a cold start is under 300 ms, and the quickstart is two commands: `npx @mocaos/cortex init` and `npx @mocaos/cortex serve`.
 
 ## Key Capabilities
-- Knowledge Graph & GraphRAG: Automated entity extraction, relationship mapping, and community detection from documents
-- Hybrid Search: Combines vector similarity, keyword matching, and graph traversal with cross-encoder re-ranking
-- RAG Q&A with Citations: Context-aware answers grounded in your documents with source attribution, in Chat or Deep Research mode
-- Conversation Memory: Persistent, cross-session memory — a context curator (rolling summaries, durable facts, open questions, stable source ledger) so agents compound knowledge instead of restarting cold
-- Broad Ingestion: PDF, Word, PowerPoint, Excel, EPUB, HTML, LaTeX, TXT, Markdown, standalone images (OCR), and audio (transcription); images inside documents analyzed via built-in vision; long ingests checkpoint and resume
-- Living Sources: Built-in Web Import (any URL into clean markdown, powered by crawl4ai) and Git Integration (GitHub/GitLab/Gitea) — bidirectional: ingest code, docs, and wikis, and let the agent open pull requests
-- 100+ REST API Endpoints: Full programmatic access to documents, entities, relationships, search, and Q&A
-- Official TypeScript SDK: @mocaos/cortex-client on npm — typed client for the full API: unified ask (depth: fast|standard|deep), SSE streaming, conversation threads with server-curated memory, uploads, collections, webhooks; works across Cortex versions
-- MCP Server: Native Model Context Protocol server — `npx @mocaos/cortex-mcp` — connecting Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, and any MCP client to your knowledge graph, including multi-turn conversation threads
-- Webhooks: HMAC-signed push notifications for finished work (document processed/failed, task completed) so integrations stop polling; plus a one-call ingestion status endpoint
-- Open Source & Self-Hosting: Apache-2.0 licensed; `npx @mocaos/cortex` installs the full stack in one command (preflight checks, live credential validation, nightly verified backups, automatic HTTPS); Coolify and Dokploy supported out of the box
-- Portability: Full instance export/import — the knowledge graph travels with you across stacks
-- Skill System: Bi-directional, open skill format (agentskills.io) with a built-in http_request tool so skills take real actions on external APIs; a Setup Wizard handles config. Install skills into Cortex to extend it, or drop the Cortex skill into any agent so it gains your organization's memory. Discoverable via https://cortexskills.org
-- Hermes Agent: The recommended open-source agent harness (by Nous Research, https://hermes-agent.nousresearch.com/) for running agents on top of Cortex. Install the open-standard Cortex skill and Hermes gains your knowledge graph as long-term memory, persisting and improving across sessions.
-- Multi-User by Design: A single Cortex instance serves many people three ways — (1) Cortex Chat, the companion multi-tenant workspace (a separate frontend that connects to your instance via REST): per-employee accounts or single sign-on via OpenID Connect (Entra ID, Okta, Auth0, Google Workspace, Keycloak, and any OIDC IdP), shared team projects with realtime multi-user conversations, portable SOUL.md personalities incl. a generator grounded in your own knowledge base, voice dictation and read-aloud, per-user history; (2) wiring Cortex into the personal agents your team already runs so every reply carries company context; (3) embedding Cortex in applications you ship to your own B2C customers via the REST APIs
-- Pay-Per-Query Monetization: Mint monetized public API keys and any agent can pay per query in stablecoins via the open x402 standard — settle-before-serve, on-chain receipts, earnings dashboard, off by default
-- Collections & Access Control: Organize knowledge into scoped collections with granular API key permissions (read, manage, monetized public)
-- Security: Self-hosted (your infrastructure, your keys, your data), built-in prompt injection protection, hashed API keys with collection scoping, encrypted connector and skill secrets, per-key rate limiting and usage tracking
+
+- Institutional Memory & Accountability: Ed25519-signed immutable evidence, with `recorded_by` kept distinct from `asserted_by`. Beliefs are bi-temporal with six standings. Conflicting claims remain visible as `contested`, with both authors and verbatim quotes, instead of being silently overwritten.
+- Forgetting: barrier-first crypto-shred `forget()` with durable value-keyed tombstones across every derived belief, relation, summary, vector, export, and synced replica. Re-feeding a deleted source is blocked.
+- Trust: built-in poisoning and prompt-injection defense. Untrusted content is quarantined as `untrusted_external` and never upgraded by summarization. When the graph has no grounded answer, Cortex abstains with `nothing_known`.
+- Modular Tiers A to D: the same engine over the same SQLite file, upgraded through environment variables with zero re-indexing. Tier A runs with zero keys and zero network: deterministic multilingual embedder, built-in CPU reranker, FTS5, and Auto-KG. Tier B adds a dedicated GPU cross-encoder reranker. Tier C adds 2048-d neural embeddings for dense semantic and cross-lingual recall, backfilling through `/v1/reembed`. Tier D adds a parallel LLM graph: typed entities and relations, verbatim-quoted beliefs, community summaries, multi-hop traversal, and adaptive confidence routing.
+- Agent self-setup: `GET /health` advertises the instance's capabilities so any agent harness can install Cortex and configure itself into the tier that matches the models available to it. Skills are published at https://cortexskills.org.
+- Surfaces: native MCP server (protocol 2026-07-28) with eight composable tools over Streamable HTTP and stdio; REST API under `/v1/*`; built-in zero-build `/ui` Graph Explorer and Curator Workbench.
+- SDKs: official TypeScript SDK (`@mocaos/cortex-client`) and zero-dependency Python SDK (`pip install mocaos-cortex`).
+- Connectors: thirteen built-in zero-dependency connectors — Paperless-ngx, Notion, Slack, Linear, S3/R2, WebDAV, Nextcloud, Dropbox, Google Drive, OneDrive, SharePoint, YouTube, and web crawl. Native incremental repository sync for GitHub, GitLab, and Gitea. Zero-dependency parsers for PDF, DOCX/PPTX/EPUB, HTML, CSV, and JSON/YAML. Importers for COGX, Mem0, Letta, OpenClaw, and OKF.
+- Harnesses: one-command wiring with `npx @mocaos/cortex install all` for Hermes (Nous Research, recommended), OpenClaw, Claude Code, OpenCode, and Pi. Framework-agnostic bridges for LangGraph, CrewAI, Pydantic AI, Vercel AI SDK, OpenAI Agents, and LiteLLM require no framework imports.
+- Inference: vendor-agnostic. Local open models on vLLM, SGLang, llama.cpp, or LiteLLM; DGX Spark and local GPUs; private zero-data-retention Venice.ai with a built-in CPU rerank mode; or any OpenAI-compatible API. Tier A needs no model provider at all.
+- Companion apps: open-source Cortex Chat (shared team workspace), Cortex Explorer (2D/3D graph visualization), Cortex Trainings (interactive courses, beta), and Cortex Videogen (short marketing videos, beta). All connect over REST or MCP with scoped keys.
 
 ## Use Cases
-- AI agent memory infrastructure
-- Organizational knowledge management
-- Incident response knowledge bases (SRE)
-- Sales enablement and battlecards
-- Support documentation sync
-- Legal contract analysis
-- Platform engineering compliance
+
+- Institutional and organizational memory for AI agents
+- Accountable knowledge bases for regulated teams
+- Incident response and postmortem memory
+- Sales enablement and support documentation
+- Engineering decision history and repository context
+- Community and DAO knowledge curation
+- Customer-facing grounded answers inside a product
 
 ## Pages
-- Home — the memory layer for AI agents: https://cortex.eco
-- Features — knowledge graph, hybrid search, cited Q&A, skills, 100+ APIs: https://cortex.eco/features
-- Pricing — 7-day free trial, then upgrade to Individual $29/mo, Enthusiast $99/mo, Business $349/mo: https://cortex.eco/pricing
-- Apps — eight one-click installable apps from the open Cortex Registry (https://registry.cortex.eco): Google Drive Sync, OneDrive Sync, SharePoint Sync, Dropbox Sync, Nextcloud Sync, WebDAV Sync, Paperless Sync, YT Transcriber — all free and open source, running inside your own instance. Built-in Web Import and Git Integration, plus Hermes Agent as the recommended harness. Standalone apps run outside the instance and connect via REST with scoped keys: Cortex Chat (multi-tenant team workspace), Cortex Explorer (open-source 2D/3D knowledge graph visualizer — entity search, click-to-expand neighborhood traversal, details with source documents, spaceship-style 3D flight; iframe-ready static bundle for any instance with a read-only API key; live demo on the support Cortex — the same graph behind cortex.eco/ask — at https://explorer.cortex.eco; source: https://github.com/mocaOS/cortex-explorer), Cortex Trainings (beta — turns your knowledge base into interactive courses: researched curriculum, approval gate, then AI video, voiceover, animations and quizzes delivered as one offline HTML file; upload reference images of your own character and visual style and they carry through every scene; https://github.com/mocaOS/cortex-trainings), and Cortex Videogen (beta — turns your knowledge base into 15–120s marketing videos, 16:9 or 9:16: agentic research for grounded claims, retention-first storyboard with approval gate, cost quote before any generation, AI footage with gapless narration, karaoke subtitles, color grade and CTA end card; https://github.com/mocaOS/cortex-videogen). Trainings and Videogen are still in beta — open source to self-host, not yet launched on the Cortex cloud offering. To run one today, instruct any coding agent (Claude Code, Codex, opencode, Hermes, …) to spin it up and give it https://cortexskills.org for full setup context; the agent then helps connect the app to your Cortex cloud instance — the only extra thing you provide is a Venice.ai API key, which accesses and pays for the media generation models (MiniMax H3 and others): https://cortex.eco/apps
-- Ask Cortex — live chat against our own knowledge graph (handbook + docs ingested): validate your use case, brainstorm workflows, answers with citations, Chat or Deep Research mode: https://cortex.eco/ask
+
+- Home — the open-source institutional memory layer for AI agents: https://cortex.eco
+- Features — accountable memory, modular Tiers A to D, one SQLite file, MCP and SDKs, connectors, harnesses, inference: https://cortex.eco/features
+- Apps — thirteen built-in connectors, incremental Git sync, parsers, importers, and companion apps: https://cortex.eco/apps
+- Ask Cortex — live chat against our own instance, with the handbook and docs ingested: https://cortex.eco/ask
 - About — mission and the Museum of Crypto Art ecosystem: https://cortex.eco/about
-- Contact — sales, support, and partnerships: https://cortex.eco/contact
-- Cortex vs RAG — knowledge graph vs retrieval-augmented generation: https://cortex.eco/compare/rag
+- Contact — enterprise support, product questions, and partnerships: https://cortex.eco/contact
+- Cortex vs RAG — accountable graph retrieval vs traditional RAG pipelines: https://cortex.eco/compare/rag
 - Cortex vs Vector Databases — vs Pinecone, Weaviate, Qdrant: https://cortex.eco/compare/vector-databases
 - Cortex vs Building In-House — buy vs build for agent memory: https://cortex.eco/compare/diy
 
 ## Links
+
 - Website: https://cortex.eco
+- Source code: https://github.com/mocaOS/cortex-app
 - Documentation: https://docs.cortex.eco
 - Full documentation for LLMs: https://docs.cortex.eco/llms-full.txt
 - Skills Hub: https://cortexskills.org
-- App Registry: https://registry.cortex.eco
-- GitHub: https://github.com/mocaOS
+- Companion Explorer demo: https://explorer.cortex.eco
 - Blog: https://museumofcrypto.substack.com/

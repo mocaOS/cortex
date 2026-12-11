@@ -4,46 +4,40 @@ import * as React from "react";
 import Image from "next/image";
 import { ArrowRight, Download, ShieldCheck, RefreshCw, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
-import { builtinApps, registryApps, standaloneApps } from "@/data/apps";
+import { builtinSources, companionApps, connectors } from "@/data/apps";
 import { ButtonLink } from "@/components/ui/button";
 import { PageFAQ } from "@/components/sections/page-faq";
 
 const appsFaqs = [
   {
-    question: "What are Cortex apps?",
+    question: "What ships with Cortex?",
     answer:
-      "Small applications that install into your own Cortex instance with one click — the same way you'd install an app on your phone. Most of them connect a place where your knowledge already lives (Dropbox, Nextcloud, YouTube, a document archive) and keep it flowing into your knowledge graph automatically. Web Import and Git Integration are built into the platform itself; the installable apps come from the public Cortex Registry.",
+      "Thirteen built-in zero-dependency connectors: Paperless-ngx, Notion, Slack, Linear, S3/R2, WebDAV, Nextcloud, Dropbox, Google Drive, OneDrive, SharePoint, YouTube, and web crawl. Native incremental repository sync for GitHub, GitLab, and Gitea, zero-dependency parsers for PDF, DOCX/PPTX/EPUB, HTML, CSV, and JSON/YAML, and importers for COGX, Mem0, Letta, OpenClaw, and OKF are built in as well.",
   },
   {
-    question: "Where do apps run, and what happens with my data?",
+    question: "Do connectors need extra services or dependencies?",
     answer:
-      "Apps run inside your own Cortex instance — not on someone else's servers. Your documents and credentials never leave your deployment. Every app declares up front exactly what it may touch (which API areas, which external services), and your admin sees that declaration before installing. An app can never reach beyond what it declared.",
+      "No. Each connector runs inside the Cortex process and talks to the source directly. There is no plugin runtime, no Python or Java sidecar, no separate sync worker, and no dependency tree to maintain. The whole instance is still one process over one SQLite file.",
   },
   {
-    question: "Are apps free?",
+    question: "Where does the data go?",
     answer:
-      "Yes — every app in the registry today is free and open source: all eight of them, from the sync apps for Google Drive, OneDrive, SharePoint, Dropbox, Nextcloud, WebDAV, and paperless-ngx to the YT Transcriber. Each one links to its public source repository.",
+      "Into the same accountable graph, with provenance attached. Connector content enters as untrusted_external until its trust is established, so a planted instruction in a web page or a shared drive cannot silently become a trusted belief. Forget a source and the tombstone reaches every derived relation, summary, vector, export, and synced replica.",
   },
   {
-    question: "How do syncing apps work?",
+    question: "How does incremental sync work?",
     answer:
-      "You pick folders (or channels, or an archive), choose a schedule — hourly, every 6 hours, daily — and the sync runs inside Cortex from then on. Close the browser, shut the laptop: new and edited files still arrive in your knowledge graph, and updated files replace their previous version instead of creating duplicates.",
+      "Repositories and connectors keep their place between runs. Dropbox, OneDrive, and SharePoint use their own change feeds; Git sync compares revisions; WebDAV and S3-style stores compare object metadata. Changed files update the existing record instead of creating duplicates, and a re-run never re-ingests the whole corpus.",
   },
   {
-    question: "Can I build my own app?",
+    question: "What are the companion apps?",
     answer:
-      "Yes, and you don't need to be a developer in the classic sense: point an AI coding assistant at the builder skills on cortexskills.org and describe what you want. The skills teach the agent the whole process — scaffolding from the open template, declaring permissions, packaging, and publishing to the registry. Enterprise clients can also have custom apps built as part of their plan.",
+      "Cortex Chat, Cortex Explorer, Cortex Trainings, and Cortex Videogen are separate open-source deployments that connect to the instance over REST or MCP with scoped keys. They are not installed into the graph and never write to it unless granted a key that allows it. Chat adds a shared team workspace with streaming answers; Explorer visualizes the graph in 2D and 3D; Trainings and Videogen turn the knowledge base into courses and videos, both still in beta.",
   },
   {
-    question:
-      "How do I run the beta standalone apps (Cortex Trainings, Cortex Videogen)?",
+    question: "Can I write a connector for my own system?",
     answer:
-      "Both are open source and self-hosted while in beta — they're not launched on the Cortex cloud offering yet. The easiest path is to let an agent do it: tell your coding agent (Claude Code, Codex, opencode, Hermes, or any other) to spin up Cortex Trainings or Cortex Videogen and give it the URL cortexskills.org — it finds full context there and understands how to set everything up. The agent then helps you connect the app to your Cortex cloud instance with a scoped API key. The only thing you provide beyond that is a Venice.ai API key, which is used to access and pay for the media generation models (MiniMax H3 and others).",
-  },
-  {
-    question: "What is the Cortex Registry?",
-    answer:
-      "The public app catalog at registry.cortex.eco. Every listed release is pinned by checksum and re-verified continuously, and your instance verifies the download again before anything is unpacked — so what you install is exactly what was reviewed and published. You can also browse it right inside Cortex under Settings → Apps.",
+      "Yes. The repository is open source under Apache-2.0, and connectors are deliberately small. Tell a coding agent to follow the connector pattern in the repository, or describe the system you need and we will scope it with you. There is no registry account, no manifest review queue, and no separate runtime to publish.",
   },
 ];
 
@@ -67,21 +61,21 @@ const itemVariants = {
   },
 };
 
-const registryPillars = [
+const connectorPillars = [
   {
     icon: Download,
-    title: "One-click install",
-    text: "Browse the registry inside Cortex (Settings → Apps) or on the web, hit install, done. Updates show up in the same place and never lose your settings.",
+    title: "Zero dependencies",
+    text: "Connectors are part of the binary. No plugin runtime, no sidecar service, no dependency tree — adding a source never turns into an operations project.",
   },
   {
     icon: ShieldCheck,
-    title: "Your instance, your data",
-    text: "Apps run inside your own Cortex — documents and credentials never leave it. Each app declares exactly what it may access, visible before you install, enforced after.",
+    title: "Provenance attached",
+    text: "Every record keeps its source and author as signed evidence. Untrusted content stays quarantined as untrusted_external until its trust is established.",
   },
   {
     icon: RefreshCw,
-    title: "Set it, forget it",
-    text: "Sync apps keep working with the browser closed: pick folders, pick a schedule, and new or edited files keep flowing into your knowledge graph on their own.",
+    title: "Incremental by default",
+    text: "Change feeds and revision checks mean re-runs process what changed. Edited files update their existing record instead of piling up duplicates.",
   },
 ];
 
@@ -92,7 +86,7 @@ export default function AppsPage() {
       <section className="relative overflow-hidden border-b border-border">
         <Image
           src="/Background_04.jpg"
-          alt="Abstract Cortex visual for the apps that feed your knowledge graph"
+          alt="Abstract Cortex visual for the connectors that feed the accountable knowledge graph"
           fill
           priority
           sizes="100vw"
@@ -109,7 +103,7 @@ export default function AppsPage() {
               transition={{ duration: 0.5 }}
             >
               <span className="w-8 h-px bg-accent" />
-              App Ecosystem
+              Connectors &amp; Apps
             </motion.span>
             <motion.h1
               className="text-display-sm md:text-display lg:text-display-lg text-foreground mb-6"
@@ -117,10 +111,10 @@ export default function AppsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              An app store for
+              Every source,
               <br />
               <span className="text-accent">
-                your knowledge graph
+                one accountable graph
               </span>
             </motion.h1>
             <motion.p
@@ -129,10 +123,11 @@ export default function AppsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Install apps into your own Cortex with one click. Connect the
-              places where your knowledge already lives &mdash; cloud drives,
-              archives, YouTube &mdash; and it flows into your graph
-              automatically, on your schedule, on your infrastructure.
+              Thirteen connectors ship inside Cortex, alongside incremental Git
+              sync, file parsers, and memory importers. Connect the places where
+              knowledge already lives &mdash; archives, channels, issues, drives,
+              buckets, repositories &mdash; and it lands in the graph with
+              provenance attached.
             </motion.p>
             <motion.div
               className="mt-8 flex flex-col sm:flex-row gap-4"
@@ -141,13 +136,13 @@ export default function AppsPage() {
               transition={{ duration: 0.5, delay: 0.3 }}
             >
               <ButtonLink
-                href="https://registry.cortex.eco"
+                href="https://github.com/mocaOS/cortex-app"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="primary"
                 size="lg"
               >
-                Browse the Registry
+                Get Cortex on GitHub
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </ButtonLink>
             </motion.div>
@@ -155,26 +150,25 @@ export default function AppsPage() {
         </div>
       </section>
 
-      {/* How the app system works */}
+      {/* How the connector system works */}
       <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
           <div className="max-w-3xl mb-16">
             <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
               <span className="w-8 h-px bg-accent" />
-              The App System
+              The Connector System
             </span>
             <h2 className="text-display-sm md:text-display text-foreground mb-4">
-              Like an app store &mdash;
+              Sources, not
               <br />
               <span className="text-muted-foreground">
-                except everything is yours
+                integration projects
               </span>
             </h2>
             <p className="text-muted-foreground text-lg">
-              Cortex apps don&apos;t run in someone else&apos;s cloud. They
-              install from the public registry into your own instance and work
-              there &mdash; sandboxed, permission-scoped, and checksum-verified
-              from publication to install.
+              Cortex connectors are small, built in, and boring in the best way.
+              They read from a system, write into the same accountable graph, and
+              keep their place on the next run.
             </p>
           </div>
 
@@ -185,7 +179,7 @@ export default function AppsPage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
           >
-            {registryPillars.map((pillar) => (
+            {connectorPillars.map((pillar) => (
               <motion.div key={pillar.title} variants={itemVariants}>
                 <div className="border border-border p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
                   <pillar.icon
@@ -205,102 +199,8 @@ export default function AppsPage() {
         </div>
       </section>
 
-      {/* Registry Apps */}
+      {/* Connectors */}
       <section className="border-b border-border bg-muted">
-        <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl mb-16">
-            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-              <span className="w-8 h-px bg-accent" />
-              In the Registry
-            </span>
-            <h2 className="text-display-sm md:text-display text-foreground mb-4">
-              Available today.
-              <br />
-              <span className="text-muted-foreground">Free and open source.</span>
-            </h2>
-            <p className="text-muted-foreground text-lg">
-              Every app links to its public source repository, and each listing
-              shows exactly what the app may access before you install it.
-            </p>
-          </div>
-
-          <motion.div
-            className="grid sm:grid-cols-2 gap-6"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            {registryApps.map((app) => (
-              <motion.div key={app.id} variants={itemVariants}>
-                <div className="border border-border bg-background p-6 md:p-8 hover:border-border-hover transition-colors duration-150 h-full flex flex-col">
-                  {/* Header */}
-                  <div className="flex items-start justify-between mb-6">
-                    <app.icon
-                      className="h-8 w-8 md:h-10 md:w-10 text-accent"
-                      strokeWidth={1.5}
-                    />
-                    <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-foreground/5 text-muted-foreground">
-                      Free &amp; Open Source
-                    </span>
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
-                    {app.name}
-                  </h3>
-                  <p className="text-sm text-accent mb-4">{app.tagline}</p>
-                  <p className="text-muted-foreground leading-relaxed flex-1">
-                    {app.description}
-                  </p>
-
-                  <div className="mt-6 pt-4 border-t border-border">
-                    <a
-                      href={app.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors duration-150"
-                    >
-                      Source on GitHub &rarr;
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          <motion.div
-            className="mt-10 flex flex-col sm:flex-row gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <ButtonLink
-              href="https://registry.cortex.eco"
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              size="lg"
-            >
-              Browse the Registry
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </ButtonLink>
-            <ButtonLink
-              href="https://docs.cortex.eco/features/apps"
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="ghost"
-              size="lg"
-            >
-              How installing works
-            </ButtonLink>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Built in */}
-      <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
           <div className="max-w-3xl mb-16">
             <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
@@ -308,13 +208,13 @@ export default function AppsPage() {
               Built In
             </span>
             <h2 className="text-display-sm md:text-display text-foreground mb-4">
-              Already part of
+              Thirteen connectors.
               <br />
-              <span className="text-muted-foreground">every Cortex</span>
+              <span className="text-muted-foreground">No installation step.</span>
             </h2>
             <p className="text-muted-foreground text-lg">
-              Some ingestion paths ship with the platform itself &mdash;
-              nothing to install, just connect and go.
+              Each one is part of the binary and writes into the same graph, with
+              the source kept as evidence.
             </p>
           </div>
 
@@ -325,7 +225,68 @@ export default function AppsPage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
           >
-            {builtinApps.map((app) => (
+            {connectors.map((connector) => (
+              <motion.div key={connector.id} variants={itemVariants}>
+                <div className="border border-border bg-background p-6 md:p-8 hover:border-border-hover transition-colors duration-150 h-full flex flex-col">
+                  {/* Header */}
+                  <div className="flex items-start justify-between mb-6">
+                    <connector.icon
+                      className="h-8 w-8 md:h-10 md:w-10 text-accent"
+                      strokeWidth={1.5}
+                    />
+                    <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-foreground/5 text-muted-foreground">
+                      Built In
+                    </span>
+                  </div>
+
+                  {/* Content */}
+                  <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
+                    {connector.name}
+                  </h3>
+                  <p className="text-sm text-accent mb-4">{connector.tagline}</p>
+                  <p className="text-muted-foreground leading-relaxed flex-1">
+                    {connector.description}
+                  </p>
+
+                  <div className="mt-6 pt-4 border-t border-border">
+                    <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                      Zero dependencies
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Built-in ingestion paths */}
+      <section className="border-b border-border">
+        <div className="section-container py-20 md:py-28">
+          <div className="max-w-3xl mb-16">
+            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+              <span className="w-8 h-px bg-accent" />
+              Ingestion
+            </span>
+            <h2 className="text-display-sm md:text-display text-foreground mb-4">
+              Repositories, files,
+              <br />
+              <span className="text-muted-foreground">and existing memory</span>
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              Some paths do not need a connector at all &mdash; they are part of
+              the engine.
+            </p>
+          </div>
+
+          <motion.div
+            className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+          >
+            {builtinSources.map((app) => (
               <motion.div key={app.id} variants={itemVariants}>
                 <div className="border border-border p-6 md:p-8 hover:border-border-hover transition-colors duration-150 h-full">
                   {/* Header */}
@@ -354,35 +315,31 @@ export default function AppsPage() {
         </div>
       </section>
 
-      {/* Standalone apps */}
-      <section className="border-b border-border">
+      {/* Companion apps */}
+      <section className="border-b border-border bg-muted">
         <div className="section-container py-20 md:py-28">
           <div className="max-w-3xl mb-16">
             <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
               <span className="w-8 h-px bg-accent" />
-              Standalone Apps
+              Companion Apps
             </span>
             <h2 className="text-display-sm md:text-display text-foreground mb-4">
               Apps beyond the instance.
               <br />
               <span className="text-muted-foreground">
-                Seamlessly connected.
+                Connected over REST and MCP.
               </span>
             </h2>
             <p className="text-muted-foreground text-lg">
-              Not every app lives inside Cortex. Standalone apps are full
-              applications with their own deployment and their own users
-              &mdash; connected to your knowledge graph through the REST API
-              with scoped keys. Cortex Chat leads the lineup; anything you
-              can build against 100+ API endpoints can be next.
+              Not every app lives inside Cortex. The companion apps are separate
+              open-source deployments with their own users &mdash; connected to
+              your graph through the API with scoped keys.
             </p>
             <p className="text-sm text-muted-foreground mt-4 border-l border-accent/40 pl-4">
-              Cortex Trainings and Cortex Videogen are still in beta: open
-              source and ready to self-host today, but not yet launched on
-              the Cortex cloud offering. Spinning one up is an agent task,
-              not a DevOps project &mdash; tell your coding agent (Claude
-              Code, Codex, opencode, Hermes, &hellip;) to set it up and point
-              it at{" "}
+              Cortex Trainings and Cortex Videogen are still in beta: open source
+              and ready to self-host. Spinning one up is an agent task, not a
+              DevOps project &mdash; tell your coding agent (Claude Code, Codex,
+              opencode, Hermes, &hellip;) to set it up and point it at{" "}
               <a
                 href="https://cortexskills.org"
                 target="_blank"
@@ -391,10 +348,7 @@ export default function AppsPage() {
               >
                 cortexskills.org
               </a>
-              , where it gets full context. The agent walks you through
-              connecting the app to your Cortex cloud instance; the only
-              thing you bring is a Venice.ai API key, which pays for the
-              media generation models (MiniMax H3 and friends).
+              , where it gets full context.
             </p>
           </div>
 
@@ -405,9 +359,9 @@ export default function AppsPage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
           >
-            {standaloneApps.map((app) => (
+            {companionApps.map((app) => (
               <motion.div key={app.id} variants={itemVariants}>
-                <div className="border border-border p-6 md:p-8 hover:border-border-hover transition-colors duration-150 h-full">
+                <div className="border border-border bg-background p-6 md:p-8 hover:border-border-hover transition-colors duration-150 h-full">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-6">
                     <app.icon
@@ -466,8 +420,8 @@ export default function AppsPage() {
         </div>
       </section>
 
-      {/* Build your own */}
-      <section className="border-b border-border bg-muted">
+      {/* Write your own */}
+      <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
           <div className="max-w-3xl mb-12">
             <motion.span
@@ -478,7 +432,7 @@ export default function AppsPage() {
               transition={{ duration: 0.5 }}
             >
               <span className="w-8 h-px bg-accent" />
-              Build Your Own
+              Write Your Own
             </motion.span>
             <motion.h2
               className="text-display-sm md:text-display text-foreground mb-4"
@@ -487,10 +441,10 @@ export default function AppsPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              Describe an app.
+              Describe a source.
               <br />
               <span className="text-muted-foreground">
-                Your AI assistant builds it.
+                Your agent writes the connector.
               </span>
             </motion.h2>
             <motion.p
@@ -500,21 +454,11 @@ export default function AppsPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              The whole app system is open. Point any AI coding assistant at
-              the{" "}
-              <a
-                href="https://cortexskills.org/builder/SKILL.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline font-semibold"
-              >
-                builder skills
-              </a>{" "}
-              and describe what you want &mdash; the skills teach it to
-              scaffold from the open template, declare the right permissions,
-              and package a working app for your instance. Publishing to the
-              public registry is one pull request away. Every app on this page
-              was built exactly this way.
+              Point any coding agent at the repository and describe the system you
+              need. Connectors are small, dependency-free, and follow one pattern
+              &mdash; read from the source, attach provenance, write to the same
+              graph. No registry account, no manifest review queue, no separate
+              runtime to publish.
             </motion.p>
           </div>
 
@@ -527,32 +471,31 @@ export default function AppsPage() {
           >
             <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed border-l border-accent/40 pl-4">
               <Sparkles className="inline h-4 w-4 text-accent mr-2" strokeWidth={1.5} />
-              Prefer to have it done for you? Describe the app you need &mdash;
-              a proprietary data source, a custom dashboard, a bespoke workflow
-              &mdash; and we build it for your team. Enterprise plans can
-              include custom app development.
+              Prefer to have it done for you? Describe the source &mdash; a
+              proprietary system, an internal API, a bespoke archive &mdash; and
+              we will scope the connector with you.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <ButtonLink href="/contact" variant="secondary" size="lg">
-                Request a Custom App
+                Request a Connector
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </ButtonLink>
               <ButtonLink
-                href="https://github.com/mocaOS/cortex-app-template"
+                href="https://github.com/mocaOS/cortex-app"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="ghost"
                 size="lg"
               >
-                Explore the Template
+                Browse the Source
               </ButtonLink>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Hermes Agent — recommended harness, integrates Cortex via the Cortex skill */}
-      <section className="border-b border-border">
+      {/* Hermes Agent — recommended harness */}
+      <section className="border-b border-border bg-muted">
         <div className="section-container py-20 md:py-28">
           <div className="max-w-3xl mb-12">
             <motion.span
@@ -563,7 +506,7 @@ export default function AppsPage() {
               transition={{ duration: 0.5 }}
             >
               <span className="w-8 h-px bg-accent" />
-              Long-Term Alignment
+              Harnesses
             </motion.span>
             <motion.h2
               className="text-display-sm md:text-display text-foreground mb-4"
@@ -575,7 +518,7 @@ export default function AppsPage() {
               Hermes Agent &amp; Cortex.
               <br />
               <span className="text-muted-foreground">
-                The recommended harness, with real memory.
+                The recommended pairing, wired in one command.
               </span>
             </motion.h2>
             <motion.p
@@ -593,11 +536,10 @@ export default function AppsPage() {
               >
                 Hermes Agent
               </a>{" "}
-              is Nous Research&apos;s open-source, self-improving agent harness
-              &mdash; our recommended way to run agents on top of Cortex.
-              Install the Cortex skill and Hermes gains your organization&apos;s
-              knowledge graph as long-term memory, so it persists, learns, and
-              grows across sessions instead of starting cold.
+              is Nous Research&apos;s open-source, self-improving harness &mdash;
+              our recommended way to run agents on top of Cortex. The same{" "}
+              <code className="text-accent">npx @mocaos/cortex install all</code>{" "}
+              also wires OpenClaw, Claude Code, OpenCode, and Pi.
             </motion.p>
           </div>
 
@@ -609,7 +551,7 @@ export default function AppsPage() {
             viewport={{ once: true, margin: "-50px" }}
           >
             <motion.div variants={itemVariants}>
-              <div className="border border-border p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
+              <div className="border border-border bg-background p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
                 <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
                   The Harness
                 </p>
@@ -620,12 +562,12 @@ export default function AppsPage() {
                   Nous Research&apos;s open-source, self-improving agent. A
                   closed learning loop &mdash; persistent memory, autonomous
                   skill creation, and a deepening model of who you are across
-                  sessions. Built to last decades, not demo cycles.
+                  sessions.
                 </p>
               </div>
             </motion.div>
             <motion.div variants={itemVariants}>
-              <div className="border border-border p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
+              <div className="border border-border bg-background p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
                 <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
                   The Memory
                 </p>
@@ -633,27 +575,24 @@ export default function AppsPage() {
                   Cortex Knowledge Graph
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Your organization&apos;s documents become a living,
-                  traversable knowledge graph. Hermes queries it for grounded
-                  context and writes back what it learns &mdash; the memory
-                  layer that lets the agent genuinely understand your world
-                  instead of running stateless.
+                  One SQLite file with signed evidence, bi-temporal beliefs, and
+                  a typed graph. Hermes reads grounded context and writes back
+                  what it learns, with the author and source recorded.
                 </p>
               </div>
             </motion.div>
             <motion.div variants={itemVariants}>
-              <div className="border border-border p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
+              <div className="border border-border bg-background p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
                 <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
-                  The Integration
+                  The Wiring
                 </p>
                 <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
-                  Cortex Skill
+                  One Command
                 </h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Drop the open-standard Cortex skill into Hermes and the
-                  connection is instant &mdash; no custom glue. The agent reads
-                  from and writes to your graph through a single portable
-                  SKILL.md, available from the Skills Hub.
+                  npx @mocaos/cortex install all configures every supported
+                  harness against the same instance. Skills at cortexskills.org
+                  teach each one how to use the graph.
                 </p>
               </div>
             </motion.div>
@@ -667,7 +606,7 @@ export default function AppsPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed border-l border-accent/40 pl-4">
-              An open-source harness and an open memory layer &mdash; together,
+              An open-source harness and an open-source memory layer &mdash;
               agents that remember, learn, and compound what they know across
               sessions, on a stack you control.
             </p>
@@ -700,31 +639,29 @@ export default function AppsPage() {
       <PageFAQ
         faqs={appsFaqs}
         sectionLabel="Apps FAQ"
-        title="App questions"
-        subtitle="Everything about the Cortex app ecosystem."
+        title="Connector questions"
+        subtitle="Everything about sources, connectors, and companion apps."
       />
 
       {/* Bottom CTA */}
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
           <h2 className="text-display-sm text-background mb-6 max-w-2xl mx-auto">
-            Ready to extend your knowledge graph?
+            Connect your first source
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Register now and connect your first source &mdash; the registry
-            apps are free, open source, and a click away. Or try Cortex Chat:
-            the demo is connected to the Cortex GitHub repo and knows
-            everything about it through the handbook and documentation &mdash;
-            ask it anything about Cortex.
+            Connectors ship with the binary, so there is nothing to install and
+            nothing to license. Or try Cortex Chat: the demo runs on our own
+            instance, with the handbook and documentation ingested.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
-              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
+              href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
               variant="secondary"
               size="lg"
               className="border-background text-background hover:bg-background hover:text-foreground"
             >
-              Register Now
+              Get Cortex on GitHub
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink

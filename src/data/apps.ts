@@ -13,99 +13,135 @@ import {
   GraduationCap,
   Clapperboard,
   Waypoints,
+  Database,
+  FileText,
+  MessageSquare,
+  ListChecks,
+  Import,
 } from "lucide-react";
 
 /**
- * Installable apps from the public Cortex Registry (registry.cortex.eco).
- * These install into a Cortex instance with one click and run inside it —
- * sandboxed, with only the access they declare in their manifest.
+ * Built-in connectors that ship with Cortex. Zero dependencies, no plugin
+ * runtime — each one reads from the source and writes into the same
+ * accountable graph with provenance attached.
  */
-export interface RegistryApp {
+export interface Connector {
   id: string;
   icon: typeof Youtube;
   name: string;
   tagline: string;
   description: string;
-  repo: string;
 }
 
-export const registryApps: RegistryApp[] = [
+export const connectors: Connector[] = [
   {
-    id: "nextcloud-sync",
-    icon: Cloud,
-    name: "Nextcloud Sync",
-    tagline: "Your Nextcloud folders, always in the graph",
-    description:
-      "Pick folders in your Nextcloud and Cortex keeps them in sync — new and edited files flow into your knowledge graph on a schedule, fully automatic, even with the browser closed. Edited files update their existing entry instead of piling up duplicates.",
-    repo: "https://github.com/mocaOS/cortex-app-nextcloud",
-  },
-  {
-    id: "dropbox-sync",
-    icon: Box,
-    name: "Dropbox Sync",
-    tagline: "Selected Dropbox folders, synced on a schedule",
-    description:
-      "Connect your Dropbox account in a minute — no app secret, no server setup — choose folders, and Cortex tracks exactly what changed through Dropbox's own change feed. New and updated documents land in your knowledge graph automatically.",
-    repo: "https://github.com/mocaOS/cortex-app-dropbox",
-  },
-  {
-    id: "gdrive-sync",
-    icon: Triangle,
-    name: "Google Drive Sync",
-    tagline: "Share a folder, and it's in the graph",
-    description:
-      "No OAuth consent screens, no app verification: your instance gets its own service account, and anyone — Workspace or personal Gmail — simply shares Drive folders with its email address, like sharing with a colleague. Regular files sync as-is; Docs, Sheets, and Slides arrive as PDFs.",
-    repo: "https://github.com/mocaOS/cortex-app-gdrive",
-  },
-  {
-    id: "onedrive-sync",
-    icon: HardDrive,
-    name: "OneDrive Sync",
-    tagline: "Your OneDrive folders, tracked by change feed",
-    description:
-      "Connect with a simple device code — no client secret, no redirect servers — and Microsoft Graph's own change feed tells Cortex exactly what changed. New and edited files land in your knowledge graph on a schedule; updated files replace their previous version.",
-    repo: "https://github.com/mocaOS/cortex-app-onedrive",
-  },
-  {
-    id: "sharepoint-sync",
-    icon: Landmark,
-    name: "SharePoint Sync",
-    tagline: "Team libraries, without the sign-in circus",
-    description:
-      "Sync SharePoint document libraries with app-only access to exactly the sites your admin grants — no user sign-in, no consent screens, no tenant-wide permissions. Microsoft Graph's change feeds keep selected libraries and folders flowing into the knowledge graph on a schedule.",
-    repo: "https://github.com/mocaOS/cortex-app-sharepoint",
-  },
-  {
-    id: "webdav-sync",
-    icon: Server,
-    name: "WebDAV Sync",
-    tagline: "One app for a whole world of storage",
-    description:
-      "Sync folders from anything that speaks WebDAV: Nextcloud, ownCloud, Synology and QNAP NAS boxes, Koofr, pCloud, GMX & WEB.DE, Telekom MagentaCLOUD, HiDrive, Infomaniak kDrive, Fastmail, Yandex Disk, Hetzner, Seafile — plus self-hosted servers like rclone and dufs. One protocol, dozens of providers.",
-    repo: "https://github.com/mocaOS/cortex-app-webdav",
-  },
-  {
-    id: "paperless-sync",
+    id: "paperless-ngx",
     icon: Archive,
-    name: "Paperless Sync",
+    name: "Paperless-ngx",
     tagline: "Your document archive becomes living knowledge",
     description:
-      "Connect your paperless-ngx archive and every scanned invoice, contract, and letter flows into the knowledge graph — on demand or on a schedule. Cortex ingests the full original documents, so the graph sees layout, tables, and images, not just the OCR text.",
-    repo: "https://github.com/mocaOS/cortex-app-paperless",
+      "Every scanned invoice, contract, and letter flows into the graph with its original document attached, so the graph sees layout, tables, and images — not only OCR text.",
   },
   {
-    id: "yt-transcriber",
+    id: "notion",
+    icon: FileText,
+    name: "Notion",
+    tagline: "Workspaces and databases, kept current",
+    description:
+      "Pages and databases arrive as structured markdown with their properties intact. Edits update the existing record instead of creating a second copy.",
+  },
+  {
+    id: "slack",
+    icon: MessageSquare,
+    name: "Slack",
+    tagline: "The decisions that only exist in channels",
+    description:
+      "Selected channels become a searchable record of what the team actually decided, with authorship preserved as asserted_by evidence.",
+  },
+  {
+    id: "linear",
+    icon: ListChecks,
+    name: "Linear",
+    tagline: "Issues, projects, and the reasoning around them",
+    description:
+      "Issues, comments, and project updates sync as typed records, so agents can trace why a piece of work exists and who asked for it.",
+  },
+  {
+    id: "s3",
+    icon: Database,
+    name: "S3 / R2",
+    tagline: "Object storage as a knowledge source",
+    description:
+      "Point Cortex at a bucket or prefix and new objects are parsed on arrival. Works with S3-compatible stores including Cloudflare R2.",
+  },
+  {
+    id: "webdav",
+    icon: Server,
+    name: "WebDAV",
+    tagline: "One protocol, dozens of storage providers",
+    description:
+      "Sync from Nextcloud, ownCloud, Synology, QNAP, Koofr, pCloud, HiDrive, Fastmail, Hetzner, Seafile, rclone, and any other WebDAV server.",
+  },
+  {
+    id: "nextcloud",
+    icon: Cloud,
+    name: "Nextcloud",
+    tagline: "Your Nextcloud folders, always in the graph",
+    description:
+      "Pick folders and Cortex keeps them in sync on a schedule — new and edited files flow in even with the browser closed.",
+  },
+  {
+    id: "dropbox",
+    icon: Box,
+    name: "Dropbox",
+    tagline: "Selected folders, tracked by change feed",
+    description:
+      "Connect an account, choose folders, and Dropbox's own change feed tells Cortex exactly what changed since the last run.",
+  },
+  {
+    id: "google-drive",
+    icon: Triangle,
+    name: "Google Drive",
+    tagline: "Share a folder, and it is in the graph",
+    description:
+      "No OAuth consent screens: the instance gets its own service account and folders are shared with it like a colleague. Docs, Sheets, and Slides arrive as PDFs.",
+  },
+  {
+    id: "onedrive",
+    icon: HardDrive,
+    name: "OneDrive",
+    tagline: "OneDrive folders, tracked by change feed",
+    description:
+      "Device-code connection, no client secret. Microsoft Graph change feeds keep new and edited files flowing into the graph.",
+  },
+  {
+    id: "sharepoint",
+    icon: Landmark,
+    name: "SharePoint",
+    tagline: "Team libraries without the sign-in circus",
+    description:
+      "App-only access to exactly the sites an admin grants. No user sign-in, no tenant-wide permissions, no consent screens.",
+  },
+  {
+    id: "youtube",
     icon: Youtube,
-    name: "YT Transcriber",
+    name: "YouTube",
     tagline: "Videos and whole channels, as searchable text",
     description:
-      "Paste a video or channel URL and Cortex transcribes, cleans up, and files every video into your knowledge graph. Hours of talks, tutorials, and interviews become queryable knowledge you can ask questions about.",
-    repo: "https://github.com/mocaOS/cortex-app-youtube-transcriber",
+      "Paste a video or channel URL and Cortex transcribes, cleans, and files it. Hours of talks and interviews become queryable knowledge.",
+  },
+  {
+    id: "web-crawl",
+    icon: Globe,
+    name: "Web crawl",
+    tagline: "Harvest the web into the graph",
+    description:
+      "Paste URLs or discover links from a page, and Cortex converts them into clean content with the source URL kept as evidence.",
   },
 ];
 
 /**
- * Ingestion paths built into the platform itself — no installation needed.
+ * Ingestion paths built into the platform itself — no connector to configure.
  */
 export interface App {
   id: string;
@@ -118,48 +154,55 @@ export interface App {
   /** Something to try or watch — rendered as a link beside the source. */
   demo?: { href: string; label: string };
   /**
-   * Still in beta: self-host today, not yet launched on the Cortex cloud
-   * (AaaS) offering. Rendered as a "Beta" badge.
+   * Still in beta: self-host today, with no separate cloud release.
+   * Rendered as a "Beta" badge.
    */
   beta?: boolean;
 }
 
-export const builtinApps: App[] = [
+export const builtinSources: App[] = [
   {
-    id: "web-crawler",
-    icon: Globe,
-    name: "Web Import",
-    tagline: "Built in: harvest the web into your graph",
+    id: "repository-sync",
+    icon: Github,
+    name: "Repository Sync",
+    tagline: "GitHub, GitLab, and Gitea — incremental by default",
     description:
-      "Paste URLs or discover links from any page, and Cortex harvests them into clean markdown — then chunks, embeds, and runs entity extraction just like an upload. Built in and powered by crawl4ai.",
+      "Add a repository as a living source. Cortex ingests code, docs, and wikis, then keeps its place between runs so only changed files are processed. Native to the instance, no connector process to deploy.",
   },
   {
-    id: "github-connector",
-    icon: Github,
-    name: "Git Integration",
-    tagline: "Built in: sync your repos into the graph",
+    id: "file-parsers",
+    icon: FileText,
+    name: "File Parsers",
+    tagline: "PDF, Office, EPUB, HTML, CSV, JSON/YAML — zero dependencies",
     description:
-      "Connect GitHub, GitLab, or Gitea repositories as a living knowledge source. Cortex ingests your code, docs, and wikis and keeps the graph in sync as files change — and your research agent can act back on the repo by opening pull requests. Built in, with incremental sync.",
+      "Parsers ship inside the binary. Drop documents in through the API, a connector, or the /ui workbench and Cortex extracts structure, text, and metadata without a Python or Java sidecar.",
+  },
+  {
+    id: "importers",
+    icon: Import,
+    name: "Memory Importers",
+    tagline: "Bring existing memory with you",
+    description:
+      "Import from COGX, Mem0, Letta, OpenClaw, and OKF. Existing beliefs arrive with their authors and sources attached, so accountability survives the move.",
   },
 ];
 
 /**
- * Standalone apps — full applications that live OUTSIDE the Cortex instance
- * (their own deployment, their own users) but connect to it seamlessly
- * through the REST API with scoped keys.
+ * Companion applications — separate open-source deployments that connect to a
+ * Cortex instance over REST or MCP with scoped keys.
  */
-export const standaloneApps: App[] = [
+export const companionApps: App[] = [
   {
-    id: "chat-interface",
+    id: "cortex-chat",
     icon: MessageCircle,
     name: "Cortex Chat",
-    tagline: "The collaborative AI workspace for your whole team",
+    tagline: "A collaborative workspace over your graph",
     description:
-      "The multi-tenant workspace for Cortex. Team members sign in with their own account — provisioned by an admin or straight through your identity provider via single sign-on (OpenID Connect) — and every group is scoped to exactly the collections it should see. Shared projects turn research into teamwork: any member continues any thread, and questions and streaming answers appear live for everyone in the room. Portable SOUL.md personalities tune the assistant per team or project — including a generator that writes one from your own knowledge base — with voice dictation and read-aloud, deep research, and inline citations throughout. No agent to build.",
+      "A team workspace over the graph. Shared projects stream answers live, and portable personalities tune the assistant per team. It connects to your instance over REST with a scoped key — no agent to build.",
     repo: "https://github.com/mocaOS/cortex-chat",
     demo: {
-      // Public demo instance (shared demo login, chats stay in the browser),
-      // connected to the Cortex that indexes the handbook and docs.
+      // Public demo instance, connected to the Cortex that indexes the
+      // handbook and documentation.
       href: "https://chat-support.cortex.eco",
       label: "Try Cortex Chat",
     },
@@ -170,11 +213,10 @@ export const standaloneApps: App[] = [
     name: "Cortex Explorer",
     tagline: "Fly through your knowledge graph in 2D and 3D",
     description:
-      "Every Cortex builds a knowledge graph — Cortex Explorer makes it something you can see and touch. Drop it in front of any instance with a read-only API key and you get a full-screen force-directed visualization of your entities and relationships: search for anything, click a node for its description, relations, and source documents, and expand outward hop by hop. Switch to 3D and fly through your knowledge with spaceship controls. It ships as a single static bundle that embeds in any iframe, and the whole palette rebrands off one accent color.",
+      "A full-screen force-directed view of the graph. Search for anything, click a node for its description, relations, and source documents, and expand outward hop by hop. Switch to 3D and fly through it. Ships as a single static bundle that embeds in any iframe and rebrands off one accent color.",
     repo: "https://github.com/mocaOS/cortex-explorer",
     demo: {
-      // Live instance on the support Cortex — the same knowledge graph
-      // that answers questions on /ask.
+      // Live instance on the support Cortex — the same graph behind /ask.
       href: "https://explorer.cortex.eco/",
       label: "Try Cortex Explorer",
     },
@@ -185,7 +227,7 @@ export const standaloneApps: App[] = [
     name: "Cortex Trainings",
     tagline: "Turn your knowledge base into interactive courses",
     description:
-      "Describe a topic and an audience, and Cortex Trainings researches your knowledge base to write a complete curriculum — levels, scripts, quizzes, every source cited. You approve it as a plain document; only then does production generate cinematic AI video, narrated voiceover, and gamified interactions, delivered as a single HTML file that runs offline on double-click. Upload reference images and your own character and visual style carry through every scene — onboarding, compliance, and product training in about half an hour.",
+      "Describe a topic and an audience, and Cortex Trainings researches your graph to write a complete curriculum — levels, scripts, quizzes, every source cited. You approve it as a plain document; only then does production generate AI video, voiceover, and gamified interactions, delivered as one HTML file that runs offline.",
     repo: "https://github.com/mocaOS/cortex-trainings",
     demo: {
       // A real training, generated about Cortex itself from a Cortex instance.
@@ -200,7 +242,7 @@ export const standaloneApps: App[] = [
     name: "Cortex Videogen",
     tagline: "Marketing videos, grounded in your knowledge base",
     description:
-      "Your knowledge base already holds the substance of a marketing video — Cortex Videogen adds the production. One form in, and it researches your instance for grounded claims, drafts a retention-first storyboard for your approval, then directs AI footage with gapless narration, karaoke subtitles, a color grade, and a CTA end card in your brand accent. Every dollar is quoted before it's spent — a 30-second video runs single-digit dollars — and the finished 16:9 or 9:16 MP4 arrives in about half an hour.",
+      "One form in: it researches the instance for grounded claims, drafts a retention-first storyboard for approval, then directs AI footage with gapless narration, karaoke subtitles, a color grade, and a CTA end card in your brand accent. Every dollar is quoted before it is spent, and the finished 16:9 or 9:16 MP4 lands in about half an hour.",
     repo: "https://github.com/mocaOS/cortex-videogen",
     demo: {
       // Thread of videos generated with Cortex Videogen.

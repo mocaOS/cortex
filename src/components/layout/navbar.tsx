@@ -11,7 +11,6 @@ import { ButtonLink } from "@/components/ui/button";
 const navLinks = [
   { href: "/ask", label: "Ask Cortex" },
   { href: "/apps", label: "Apps" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/features", label: "Features" },
   { href: "/about", label: "About" },
 ];
@@ -64,7 +63,7 @@ export function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-6">
           <Link
-            href="http://docs.cortex.eco"
+            href="https://docs.cortex.eco"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-150 ghost-underline outline-none focus:outline-none focus-visible:outline-none"
@@ -72,10 +71,10 @@ export function Navbar() {
             Docs
           </Link>
           <Link
-            href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
+            href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
             className="text-sm font-medium text-accent transition-colors duration-150 ghost-underline ghost-underline-accent outline-none focus:outline-none focus-visible:outline-none"
           >
-            Register Now
+            GitHub
           </Link>
         </div>
 
@@ -117,7 +116,7 @@ export function Navbar() {
             </Link>
           ))}
           <Link
-            href="http://docs.cortex.eco"
+            href="https://docs.cortex.eco"
             target="_blank"
             rel="noopener noreferrer"
             className="text-base text-muted-foreground hover:text-foreground transition-colors py-2 outline-none focus:outline-none focus-visible:outline-none"
@@ -127,13 +126,13 @@ export function Navbar() {
           </Link>
           <div className="pt-4 border-t border-border">
             <ButtonLink
-              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
+              href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
               variant="secondary"
               size="default"
               className="w-full justify-center"
               onClick={() => setIsOpen(false)}
             >
-              Register Now
+              Get Cortex
             </ButtonLink>
           </div>
         </div>

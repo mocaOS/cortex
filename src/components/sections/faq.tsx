@@ -3,7 +3,6 @@
 import * as React from "react";
 import { Plus, Minus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
 import { faqs } from "@/data/faqs";
 
 export function FAQ() {

@@ -6,49 +6,49 @@ const faqs = [
   {
     question: "Can Cortex replace my existing RAG pipeline?",
     answer:
-      "Yes. Cortex provides a complete retrieval pipeline out of the box — document ingestion, chunking, embedding, entity extraction, knowledge graph construction, and hybrid search. You can replace a traditional RAG stack with a single Cortex API integration.",
+      "Yes. Cortex covers ingestion, FTS5 keyword search, a binary/int8/float32 vector index, a typed knowledge graph, and cited retrieval in one process over one SQLite file. There is no vector database or graph database to run alongside it, and agents reach it through MCP, REST under /v1/*, or the TypeScript and Python SDKs.",
   },
   {
     question: "Does Cortex still use vector search?",
     answer:
-      "Yes. Cortex combines vector similarity search with keyword search and knowledge graph traversal in a single hybrid query. You get the benefits of semantic search plus the structural understanding of a knowledge graph.",
+      "Yes. The vector index lives in the same SQLite file as the FTS5 index and the typed graph, and retrieval combines lexical, semantic, and structural evidence. Node and relation lookups do not require a separate database hop.",
   },
   {
     question: "How does Cortex handle hallucination compared to traditional RAG?",
     answer:
-      "Cortex reduces hallucination risk by providing entity-aware context with citations. Instead of returning loosely similar text chunks, Cortex retrieves verified entities and their documented relationships, giving the LLM more precise and grounded context.",
+      "Cortex grounds answers in signed evidence rather than loosely similar chunks. Every claim carries an author and a source, conflicting claims remain visible as contested, untrusted content stays quarantined as untrusted_external, and the graph abstains with nothing_known when it has no grounded answer.",
   },
   {
     question: "Is Cortex slower than traditional RAG because of graph traversal?",
     answer:
-      "Graph traversal adds minimal latency. Cortex's hybrid search is optimized to run vector, keyword, and graph queries in parallel, then merge and re-rank results. For most queries, the difference is negligible — and the improvement in context quality is significant.",
+      "Retrieval modes share one process and one file, so there is no network hop between vector, keyword, and graph lookups. Tier A runs entirely on CPU with a deterministic embedder and a built-in reranker, and a cold start is under 300 ms.",
   },
   {
     question: "Can I use Cortex with my existing LLM provider?",
     answer:
-      "Yes. Cortex is model-agnostic and works with any OpenAI-compatible API — OpenAI, Anthropic Claude, Venice, OpenRouter, or local models via vLLM, Ollama, and LiteLLM. Q&A, extraction, vision, and embeddings each get an independently configurable model slot, and embeddings can even come from a different provider than chat. Cortex handles retrieval; you choose the generation model.",
+      "Yes. Tier A needs no model provider at all. Higher tiers work with any OpenAI-compatible API — local models on vLLM, SGLang, llama.cpp, or LiteLLM, DGX Spark and local GPUs, private zero-data-retention Venice.ai, or a hosted provider. Rerank, embed, and extraction each have their own model slot.",
   },
   {
     question: "Does Cortex remember previous conversations, unlike stateless RAG?",
     answer:
-      "Yes. Traditional RAG pipelines are stateless — every query starts cold. Cortex gives every conversation a durable memory: rolling summaries, durable facts, open questions, and a stable source ledger that carry across sessions, so agents compound what they learn instead of re-retrieving the same context.",
+      "Yes. Traditional RAG is stateless: every query starts cold. Cortex stores beliefs, relations, and their provenance as durable, bi-temporal records, so an agent compounds what it learns across sessions and can show which source a claim came from.",
   },
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cortex vs RAG: Knowledge Graph vs Retrieval-Augmented Generation",
+  title: "Cortex vs RAG: Accountable Knowledge Graph vs Retrieval-Augmented Generation",
   description:
-    "Compare Cortex's knowledge graph approach to traditional RAG pipelines. Learn why graph-based retrieval with entity relationships outperforms vector-only search for AI agent memory.",
+    "Compare Cortex to traditional RAG pipelines. Cortex combines FTS5 keyword search, a vector index, a typed knowledge graph, and Ed25519-signed provenance in one SQLite file, so retrieval is grounded and auditable.",
   path: "/compare/rag",
   image: "/Background_07.jpeg",
   imageAlt:
-    "Cortex vs RAG — knowledge graph retrieval with entity relationships compared to vector-only RAG pipelines",
+    "Cortex vs RAG — accountable knowledge graph retrieval compared to vector-only RAG pipelines",
   keywords: [
     "Cortex vs RAG",
     "knowledge graph vs RAG",
-    "GraphRAG vs RAG",
+    "accountable retrieval",
     "retrieval augmented generation",
-    "entity relationships",
+    "signed provenance",
     "hybrid search",
   ],
 });

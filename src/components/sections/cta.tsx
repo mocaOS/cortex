@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/button";
 
 export function CTA() {
   return (
-    <section id="register" className="bg-foreground text-background">
+    <section id="get-cortex" className="bg-foreground text-background">
       <div className="section-container py-20 md:py-28 lg:py-40">
         <div className="max-w-3xl mx-auto text-center">
           {/* Headline */}
@@ -18,9 +18,9 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            Find your first insight
+            Put your agents
             <br />
-            in under an hour
+            on the record
           </motion.h2>
 
           {/* Subheadline */}
@@ -31,11 +31,11 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Start free — no credit card required. Your competitors have AI.
-            You&apos;ll have AI that actually knows your business.
+            Apache-2.0, self-hosted, zero telemetry. Initialize a file, serve
+            it, and connect the harness your team already runs.
           </motion.p>
 
-          {/* Register CTA */}
+          {/* Get Cortex CTA */}
           <motion.div
             className="flex flex-col sm:flex-row gap-4 justify-center"
             initial={{ opacity: 0, y: 20 }}
@@ -44,13 +44,23 @@ export function CTA() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <ButtonLink
-              href="https://app.cortex.eco/register" target="_blank" rel="noopener noreferrer"
+              href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
               variant="secondary"
               size="lg"
               className="border-background text-background hover:bg-background hover:text-foreground"
             >
-              Register Now
+              Get Cortex on GitHub
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </ButtonLink>
+            <ButtonLink
+              href="https://docs.cortex.eco"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="ghost"
+              size="lg"
+              className="text-background/70 hover:text-background"
+            >
+              Read the Docs
             </ButtonLink>
           </motion.div>
 
@@ -62,7 +72,7 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            Start with a 7-day free trial. No credit card required.
+            No account. No credit card. No telemetry.
           </motion.p>
         </div>
       </div>

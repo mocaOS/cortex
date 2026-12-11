@@ -21,7 +21,7 @@ const failureModes = [
     icon: Dices,
     title: "Retrieval is a gamble",
     description:
-      "Without a structured graph, every lookup is a coin flip on a vector DB you didn’t want to run — close-enough chunks, no real understanding of how things actually connect.",
+      "Without a typed graph, every lookup is a coin flip on a vector index — close-enough chunks, no record of who asserted what, and no way to show why one claim beat another.",
   },
 ];
 
@@ -65,7 +65,7 @@ export function WhyAgentStuck() {
             <span className="text-accent font-medium">none of yours</span>. The models are
             brilliant &mdash; they just have no idea who your customers are, what your team
             decided last quarter, or how your product actually works. Without{" "}
-            <span className="text-accent font-medium">shared institutional memory</span>,
+            <span className="text-accent font-medium">accountable institutional memory</span>,
             that gap shows up the same three ways, every single time.
           </p>
         </div>
@@ -105,8 +105,8 @@ export function WhyAgentStuck() {
         >
           <p className="text-foreground text-sm leading-relaxed">
             <span className="text-accent font-semibold">The fix isn&apos;t a smarter model &mdash; it&apos;s a memory layer.</span>{" "}
-            A shared knowledge graph your agents read, write, and reason over, so what&apos;s
-            learned once stays learned.
+            An accountable graph your agents read, write, and reason over, so
+            what is learned once stays learned &mdash; with the evidence attached.
           </p>
         </motion.div>
       </div>

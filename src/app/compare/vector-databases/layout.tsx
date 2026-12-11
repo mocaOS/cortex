@@ -31,26 +31,26 @@ const faqs = [
   {
     question: "Is Cortex open source like Weaviate or Qdrant?",
     answer:
-      "Yes. Cortex is open source under the Apache-2.0 license (github.com/mocaOS/cortex-app), and unlike a bare vector database, what you self-host is the complete knowledge platform — ingestion, entity extraction, graph, hybrid search, and cited Q&A. A single command (npx @mocaos/cortex) installs the full stack, and full export/import moves your knowledge graph between cloud and self-hosted deployments.",
+      "Yes. Cortex is open source under the Apache-2.0 license (github.com/mocaOS/cortex-app), and unlike a bare vector database, what you self-host is the complete memory layer — FTS5 keyword search, a vector index, a typed knowledge graph, and an Ed25519 provenance log in one SQLite file. Two commands start it — npx @mocaos/cortex init and npx @mocaos/cortex serve — and the file moves with you.",
   },
 ];
 
 export const metadata: Metadata = pageMetadata({
   title:
-    "Cortex vs Vector Databases: Knowledge Graph vs Pinecone, Weaviate, Qdrant",
+    "Cortex vs Vector Databases: Accountable Memory vs Pinecone, Weaviate, Qdrant",
   description:
-    "Compare Cortex's knowledge graph platform to vector databases like Pinecone and Weaviate. Understand why AI agents need more than similarity search for organizational memory.",
+    "Compare Cortex to vector databases like Pinecone and Weaviate. Cortex keeps FTS5 keyword search, a vector index, a typed knowledge graph, and signed provenance in one SQLite file, so agents get connected, citable knowledge rather than nearest neighbours alone.",
   path: "/compare/vector-databases",
   image: "/Background_06.jpg",
   imageAlt:
-    "Cortex vs vector databases — knowledge graph platform compared to Pinecone, Weaviate, and Qdrant",
+    "Cortex vs vector databases — accountable memory layer compared to Pinecone, Weaviate, and Qdrant",
   keywords: [
     "Cortex vs Pinecone",
     "Cortex vs Weaviate",
     "knowledge graph vs vector database",
     "Qdrant alternative",
     "vector search vs hybrid search",
-    "organizational memory",
+    "accountable memory",
   ],
 });
 
