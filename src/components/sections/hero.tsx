@@ -48,7 +48,7 @@ export function Hero() {
 
           {/* Subheadline */}
           <motion.p
-            className="text-lg md:text-xl text-muted-foreground max-w-3xl mb-10 leading-relaxed"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mb-5 leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -56,8 +56,17 @@ export function Hero() {
             Cortex is the open-source institutional memory layer for AI agents
             &mdash; a living, accountable{" "}
             <span className="text-accent font-medium">knowledge graph</span> that
-            any agent, in any framework, can read, write, and reason over. One
-            process, one SQLite file, two commands:{" "}
+            any agent, in any framework, can read, write, and reason over.
+          </motion.p>
+
+          {/* Quickstart callout */}
+          <motion.p
+            className="text-base md:text-lg text-muted-foreground max-w-3xl mb-10 leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+          >
+            One process, one SQLite file, two commands:{" "}
             <span className="font-mono text-foreground">npx @mocaos/cortex init</span>{" "}
             and{" "}
             <span className="font-mono text-foreground">npx @mocaos/cortex serve</span>.
