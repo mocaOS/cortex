@@ -47,6 +47,6 @@ export const faqs = [
   {
     question: "Is Cortex open source?",
     answer:
-      "Yes — Apache-2.0, with no account, no invoices, and no telemetry. The same binary runs on a laptop, a server, or inside a container. Everything it stores is in one SQLite file you can copy, back up, inspect, and move. Companion apps — Cortex Chat, Cortex Explorer, Cortex Trainings, and Cortex Videogen — are open source too and connect over REST or MCP.",
+      "Yes — Apache-2.0, with no account, no invoices, and no telemetry. The same binary runs on a laptop, a server, or inside a container. Everything it stores is in one SQLite file you can copy, back up, inspect, and move. The companion Cortex Chat app is open source too and connects over REST or MCP.",
   },
 ];

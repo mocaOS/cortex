@@ -73,7 +73,7 @@ src/
 ├── app/                         # Next.js App Router pages & API routes
 │   ├── page.tsx                 # Landing page
 │   ├── features/                # Capabilities & architecture
-│   ├── apps/                    # Companion apps & ecosystem
+│   ├── apps/                    # Connectors, ingestion & ecosystem
 │   ├── ask/                     # Ask Cortex live chat
 │   ├── about/                   # Mission, MOCA origin & history timeline
 │   ├── contact/                 # Community & contact

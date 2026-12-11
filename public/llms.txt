@@ -16,7 +16,7 @@ Cortex replaces the usual pile of retrieval services with one file. FTS5 Porter 
 - Connectors: thirteen built-in zero-dependency connectors — Paperless-ngx, Notion, Slack, Linear, S3/R2, WebDAV, Nextcloud, Dropbox, Google Drive, OneDrive, SharePoint, YouTube, and web crawl. Native incremental repository sync for GitHub, GitLab, and Gitea. Zero-dependency parsers for PDF, DOCX/PPTX/EPUB, HTML, CSV, and JSON/YAML. Importers for COGX, Mem0, Letta, OpenClaw, and OKF.
 - Harnesses: one-command wiring with `npx @mocaos/cortex install all` for Hermes (Nous Research, recommended), OpenClaw, Claude Code, OpenCode, and Pi. Framework-agnostic bridges for LangGraph, CrewAI, Pydantic AI, Vercel AI SDK, OpenAI Agents, and LiteLLM require no framework imports.
 - Inference: vendor-agnostic. Local open models on vLLM, SGLang, llama.cpp, or LiteLLM; DGX Spark and local GPUs; private zero-data-retention Venice.ai with a built-in CPU rerank mode; or any OpenAI-compatible API. Tier A needs no model provider at all.
-- Companion apps: open-source Cortex Chat (shared team workspace), Cortex Explorer (2D/3D graph visualization), Cortex Trainings (interactive courses, beta), and Cortex Videogen (short marketing videos, beta). All connect over REST or MCP with scoped keys.
+- Companion app: open-source Cortex Chat (shared team workspace) connects over REST or MCP with scoped keys.
 
 ## Use Cases
 
@@ -32,7 +32,7 @@ Cortex replaces the usual pile of retrieval services with one file. FTS5 Porter 
 
 - Home — the open-source institutional memory layer for AI agents: https://cortex.eco
 - Features — accountable memory, modular Tiers A to D, one SQLite file, MCP and SDKs, connectors, harnesses, inference: https://cortex.eco/features
-- Apps — thirteen built-in connectors, incremental Git sync, parsers, importers, and companion apps: https://cortex.eco/apps
+- Apps — thirteen built-in connectors, incremental Git sync, parsers, and importers: https://cortex.eco/apps
 - Ask Cortex — live chat against our own instance, with the handbook and docs ingested: https://cortex.eco/ask
 - About — mission and the Museum of Crypto Art ecosystem: https://cortex.eco/about
 - Contact — enterprise support, product questions, and partnerships: https://cortex.eco/contact
@@ -47,5 +47,4 @@ Cortex replaces the usual pile of retrieval services with one file. FTS5 Porter 
 - Documentation: https://docs.cortex.eco
 - Full documentation for LLMs: https://docs.cortex.eco/llms-full.txt
 - Skills Hub: https://cortexskills.org
-- Companion Explorer demo: https://explorer.cortex.eco
 - Blog: https://museumofcrypto.substack.com/

@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { ArrowRight, Download, ShieldCheck, RefreshCw, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
-import { builtinSources, companionApps, connectors } from "@/data/apps";
+import { builtinSources, connectors } from "@/data/apps";
 import { ButtonLink } from "@/components/ui/button";
 import { PageFAQ } from "@/components/sections/page-faq";
 
@@ -28,11 +28,6 @@ const appsFaqs = [
     question: "How does incremental sync work?",
     answer:
       "Repositories and connectors keep their place between runs. Dropbox, OneDrive, and SharePoint use their own change feeds; Git sync compares revisions; WebDAV and S3-style stores compare object metadata. Changed files update the existing record instead of creating duplicates, and a re-run never re-ingests the whole corpus.",
-  },
-  {
-    question: "What are the companion apps?",
-    answer:
-      "Cortex Chat, Cortex Explorer, Cortex Trainings, and Cortex Videogen are separate open-source deployments that connect to the instance over REST or MCP with scoped keys. They are not installed into the graph and never write to it unless granted a key that allows it. Chat adds a shared team workspace with streaming answers; Explorer visualizes the graph in 2D and 3D; Trainings and Videogen turn the knowledge base into courses and videos, both still in beta.",
   },
   {
     question: "Can I write a connector for my own system?",
@@ -315,111 +310,6 @@ export default function AppsPage() {
         </div>
       </section>
 
-      {/* Companion apps */}
-      <section className="border-b border-border bg-muted">
-        <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl mb-16">
-            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-              <span className="w-8 h-px bg-accent" />
-              Companion Apps
-            </span>
-            <h2 className="text-display-sm md:text-display text-foreground mb-4">
-              Apps beyond the instance.
-              <br />
-              <span className="text-muted-foreground">
-                Connected over REST and MCP.
-              </span>
-            </h2>
-            <p className="text-muted-foreground text-lg">
-              Not every app lives inside Cortex. The companion apps are separate
-              open-source deployments with their own users &mdash; connected to
-              your graph through the API with scoped keys.
-            </p>
-            <p className="text-sm text-muted-foreground mt-4 border-l border-accent/40 pl-4">
-              Cortex Trainings and Cortex Videogen are still in beta: open source
-              and ready to self-host. Spinning one up is an agent task, not a
-              DevOps project &mdash; tell your coding agent (Claude Code, Codex,
-              opencode, Hermes, &hellip;) to set it up and point it at{" "}
-              <a
-                href="https://cortexskills.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline"
-              >
-                cortexskills.org
-              </a>
-              , where it gets full context.
-            </p>
-          </div>
-
-          <motion.div
-            className="grid sm:grid-cols-2 gap-6"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            {companionApps.map((app) => (
-              <motion.div key={app.id} variants={itemVariants}>
-                <div className="border border-border bg-background p-6 md:p-8 hover:border-border-hover transition-colors duration-150 h-full">
-                  {/* Header */}
-                  <div className="flex items-start justify-between mb-6">
-                    <app.icon
-                      className="h-8 w-8 md:h-10 md:w-10 text-accent"
-                      strokeWidth={1.5}
-                    />
-                    <div className="flex gap-2">
-                      {app.beta && (
-                        <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-accent/10 text-accent">
-                          Beta
-                        </span>
-                      )}
-                      <span className="text-xs font-mono uppercase tracking-wider px-2 py-1 bg-foreground/5 text-muted-foreground">
-                        Standalone
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
-                    {app.name}
-                  </h3>
-                  <p className="text-sm text-accent mb-4">{app.tagline}</p>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {app.description}
-                  </p>
-
-                  {(app.repo || app.demo) && (
-                    <div className="mt-6 pt-4 border-t border-border flex flex-wrap gap-x-6 gap-y-2">
-                      {app.demo && (
-                        <a
-                          href={app.demo.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-mono uppercase tracking-wider text-accent hover:text-foreground transition-colors duration-150"
-                        >
-                          {app.demo.label} &rarr;
-                        </a>
-                      )}
-                      {app.repo && (
-                        <a
-                          href={app.repo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-accent transition-colors duration-150"
-                        >
-                          Source on GitHub &rarr;
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
       {/* Write your own */}
       <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
@@ -640,7 +530,7 @@ export default function AppsPage() {
         faqs={appsFaqs}
         sectionLabel="Apps FAQ"
         title="Connector questions"
-        subtitle="Everything about sources, connectors, and companion apps."
+        subtitle="Everything about sources and connectors."
       />
 
       {/* Bottom CTA */}
