@@ -3,7 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Brain, Globe, Users, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Brain, Globe, Users, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { PageFAQ } from "@/components/sections/page-faq";
 
@@ -69,6 +69,39 @@ const values = [
     title: "Built for teams",
     description:
       "Every department — engineering, sales, support, legal — has institutional knowledge that agents need. Cortex surfaces it all through one accountable graph, with scoped access and visible provenance.",
+  },
+];
+
+const historyMilestones = [
+  {
+    date: "2025",
+    title: "MOCA launches The Library",
+    description:
+      "The Museum of Crypto Art originally launched The Library in 2025 on R2R to make years of crypto art history, exhibitions, essays, and community archives searchable in one place.",
+    href: "https://museumofcrypto.substack.com/p/moca-proudly-introduces-the-library",
+    linkLabel: "Read the original Substack announcement",
+  },
+  {
+    date: "Late 2025",
+    title: "Starting our own knowledge graph stack",
+    description:
+      "Running The Library in production made the limits of conventional document search obvious. Later in 2025, MOCA began building Cortex — an open-source knowledge graph stack engineered specifically for structured institutional memory.",
+  },
+  {
+    date: "July 2026",
+    title: "Cortex launches",
+    description:
+      "MOCA publicly launched Cortex in July 2026, proving that builders and teams wanted an open, self-hosted knowledge graph they actually owned rather than another black-box retrieval service.",
+    href: "https://x.com/MuseumofCrypto/status/2077391777489641733",
+    linkLabel: "View the July 2026 launch post",
+  },
+  {
+    date: "December 2026",
+    title: "Cortex v2",
+    description:
+      "Rebuilt from the ground up into a single process over one embedded SQLite file (< 60 MB RAM, < 300 ms cold start). Cortex v2 introduced Ed25519 signed provenance, bi-temporal contested beliefs, crypto-shred forgetting, poisoning defense, honest abstention, keyless-to-full-stack modular Tiers A–D with automatic agent self-setup, native MCP and SDKs, and 13 zero-dependency connectors.",
+    href: "https://github.com/mocaOS/cortex-app",
+    linkLabel: "Explore the repository on GitHub",
   },
 ];
 
@@ -250,6 +283,70 @@ export function AboutContent() {
                 </ul>
               </div>
             </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* History */}
+      <section className="border-b border-border bg-muted">
+        <div className="section-container py-20 md:py-28">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={containerVariants}
+          >
+            <motion.div variants={itemVariants} className="mb-16 max-w-2xl">
+              <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4 block">
+                Our History
+              </span>
+              <h2 className="text-display-sm text-foreground mb-4">
+                From MOCA&apos;s Library to an open memory layer
+              </h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Cortex grew out of real production archives &mdash; evolving from
+                an R2R-powered museum library into a compact, accountable
+                knowledge graph built for the agentic era.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {historyMilestones.map((milestone) => (
+                <motion.div
+                  key={milestone.date}
+                  variants={itemVariants}
+                  className="border border-border p-8 bg-background flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="text-xs font-mono uppercase tracking-widest text-accent">
+                        {milestone.date}
+                      </span>
+                      <div className="h-px flex-1 bg-border" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-foreground mb-3">
+                      {milestone.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {milestone.description}
+                    </p>
+                  </div>
+                  {milestone.href && milestone.linkLabel && (
+                    <div className="mt-6 pt-4 border-t border-border">
+                      <a
+                        href={milestone.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-foreground hover:text-accent transition-colors"
+                      >
+                        {milestone.linkLabel}
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </a>
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
