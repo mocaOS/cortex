@@ -1,77 +1,53 @@
 # Cortex
 
-**The memory layer for Agents and Applications**
+**The institutional memory layer for AI agents.**
 
-Cortex is a managed, API-first Knowledge Graph System that transforms your documents into intelligent, queryable knowledge. Powered by GraphRAG, Hybrid Search, and built for enterprises.
+This repository contains the marketing website and public **Ask Cortex** chat for [Cortex](https://cortex.eco) — the open-source (Apache-2.0), self-hosted knowledge graph built by the [Museum of Crypto Art (MOCA)](https://museumofcryptoart.com).
 
 ## What is Cortex?
 
-Build AI agents that remember. Cortex ingests your documents—PDFs, Word docs, markdown, text files—and automatically extracts entities, relationships, and concepts to build a traversable knowledge graph. Query with hybrid search or ask questions in natural language and get accurate, cited answers in milliseconds.
+Cortex gives AI agents a living, accountable knowledge graph inside a single embedded SQLite file (`< 60 MB` RAM, `< 300 ms` cold start, zero external databases, zero telemetry).
 
-## Key Features
+```bash
+npx @mocaos/cortex init
+npx @mocaos/cortex serve
+```
 
-- **GraphRAG** — Automatically extract entities and relationships from documents. Build queryable knowledge graphs without manual work.
-- **Hybrid Search** — Vector similarity, keyword matching, and graph traversal unified with cross-encoder re-ranking.
-- **RAG Q&A** — Natural language questions, accurate answers with source citations, streaming responses.
-- **Enterprise Security** — Prompt injection protection, API key authentication, granular permissions.
-- **Collections** — Organize knowledge by team, project, or use case with scoped access control.
-- **API-First** — 60+ REST endpoints with full OpenAPI documentation. Build anything on Cortex.
-- **Turbo Mode** — GPU-accelerated inference for production workloads.
-- **Team Collaboration** — Invite members, manage roles, audit logging.
+- **Signed Provenance:** Ed25519-signed immutable evidence keeping `recorded_by` distinct from `asserted_by`.
+- **Bi-temporal Beliefs:** Six belief standings — conflicting facts stay visible as `contested` with verbatim quotes instead of being silently overwritten.
+- **Crypto-shred `forget()`:** Barrier-first deletion with durable value-keyed tombstones across every derived belief, relation, summary, vector, and synced replica.
+- **Poisoning Defense & Honest Abstention:** External content stays quarantined at `untrusted_external` and Cortex returns `nothing_known` rather than guessing.
+- **Modular Tiers (A → D):** Start keyless and offline at Tier A (FTS5 + Auto-KG + built-in CPU reranker) and upgrade in place via environment variables to GPU reranking (Tier B), dense neural embeddings (Tier C), and parallel LLM graph enrichment (Tier D) over the same SQLite file with zero re-indexing.
+- **Open Ecosystem:** Native MCP server (`2026-07-28`), REST `/v1/*`, built-in `/ui` Graph Explorer & Curator Workbench, TypeScript & Python SDKs, 13 built-in connectors, GitHub/GitLab/Gitea sync, one-command wiring for Hermes, OpenClaw, Claude Code, OpenCode, and Pi, and skills at [cortexskills.org](https://cortexskills.org).
 
-## How It Works
-
-**1. Upload Documents**
-Drag and drop PDFs, Word docs, markdown, or text files. Cortex extracts text, chunks content, and generates embeddings automatically.
-
-**2. Build Knowledge Graph**
-GraphRAG extracts entities, relationships, and concepts. Your documents become a connected, traversable knowledge graph in Neo4j.
-
-**3. Query & Ask**
-Search with hybrid retrieval or ask questions in natural language. Get accurate answers with source citations in milliseconds.
-
-## Use Cases
-
-- **AI Agent Memory** — Persistent memory for chatbots, copilots, and autonomous agents
-- **Internal Knowledge Base** — Turn scattered docs into instant, searchable answers
-- **Customer Support** — Accurate, cited responses grounded in your documentation
-- **Sales Enablement** — Instant access to specs, battlecards, and case studies
-- **Research & Compliance** — Navigate thousands of pages, track obligations, ensure compliance
-- **Multi-Agent Orchestration** — Shared memory layer for agent swarms
-- **Virtual Curators** — AI personas with depth, personality, and domain expertise
-
-## Pricing
-
-| Plan | Price | Files | Queries | Collections |
-|------|-------|-------|---------|-------------|
-| Free | $0 | 50 | 1K | 1 |
-| Individual | $19/mo | 500 | 10K | 10 |
-| Enthusiast | $79/mo | 3,000 | 100K | 100 |
-| Business | $249/mo | 25,000 | Unlimited | Unlimited |
-
-Enterprise plans available for custom requirements, compliance needs, and high volume.
-
-### MOCA Flatrate
-
-Free **Enthusiast** for Community Members. Hold DeCC0 or stake $MOCA.
-
-- **Files**: 3,000
-- **Queries**: 100K
-- **Collections**: 100
+Core repository: [github.com/mocaOS/cortex-app](https://github.com/mocaOS/cortex-app) · Docs: [docs.cortex.eco](https://docs.cortex.eco) · Skills: [cortexskills.org](https://cortexskills.org)
 
 ---
 
 ## Development
 
-This is the marketing website for Cortex, built with Next.js.
-
 ### Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
-- **Styling**: Tailwind CSS v4
-- **Animation**: Framer Motion
-- **Icons**: Lucide React
-- **Fonts**: Inter, JetBrains Mono
+- **Framework:** Next.js 16 (App Router) + React 19
+- **Styling:** Tailwind CSS v4
+- **Animation:** Framer Motion
+- **Icons:** Lucide React
+- **Fonts:** Inter, JetBrains Mono
+
+### Environment Variables
+
+The marketing site builds and runs with zero secrets. To enable the live **Ask Cortex** chat (`/ask` and floating widget), configure a read-only Cortex instance + an OpenAI-compatible chat model (for example [Venice.ai](https://venice.ai) or a local OpenAI-compatible router):
+
+```bash
+# Cortex backend (read-only API key — never exposed to the browser)
+CORTEX_API_URL=https://cortex-v2.cortex.eco
+CORTEX_API_KEY=ctx_ro_...
+
+# Chat synthesis LLM (OpenAI-compatible /chat/completions)
+CORTEX_CHAT_LLM_BASE_URL=https://api.venice.ai/api/v1
+CORTEX_CHAT_LLM_API_KEY=...
+CORTEX_CHAT_LLM_MODEL=deepseek-v4-1-flash-1017-uncensored
+```
 
 ### Getting Started
 
@@ -80,53 +56,48 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+Open [http://localhost:3000](http://localhost:3000).
 
-### Production Build
+### Production Build & Lint
 
 ```bash
+npm run lint
 npm run build
 npm start
 ```
 
 ### Project Structure
 
-```
+```text
 src/
-├── app/                    # Next.js App Router pages
-│   ├── page.tsx           # Landing page
-│   ├── pricing/           # Pricing page
-│   ├── features/          # Features page
-│   ├── use-cases/         # Use cases page
+├── app/                         # Next.js App Router pages & API routes
+│   ├── page.tsx                 # Landing page
+│   ├── features/                # Capabilities & architecture
+│   ├── apps/                    # Companion apps & ecosystem
+│   ├── ask/                     # Ask Cortex live chat
+│   ├── about/                   # Mission, MOCA origin & history timeline
+│   ├── contact/                 # Community & contact
+│   ├── compare/                 # Comparisons (RAG, vector DBs, DIY)
 │   └── api/
-│       └── waitlist/      # Waitlist API endpoint
+│       ├── ask/stream/          # Server-side Cortex recall + SSE chat stream
+│       └── documents/[documentId]/content/  # Citation source viewer proxy
 ├── components/
-│   ├── ui/                # Design system primitives
-│   ├── layout/            # Navbar, Footer
-│   ├── sections/          # Page sections
-│   └── forms/             # Form components
-├── data/                  # Content data files
-├── lib/                   # Utilities
-└── styles/                # Global CSS
+│   ├── ui/                      # Design system primitives
+│   ├── layout/                  # Navbar, Footer
+│   ├── sections/                # Page sections
+│   ├── chat/                    # Floating chat widget & source modal
+│   └── seo/                     # JSON-LD structured data
+├── data/                        # Structured copy (features, apps, FAQs)
+└── lib/                         # Cortex client, chat streaming, SEO helpers
 ```
 
 ### Design System
 
-- **Colors**: Dark mode with orange (#FF9500) accent
-- **Typography**: Large, bold headlines with tight tracking
-- **Layout**: Sharp edges (0px radius), generous whitespace
-- **Animation**: Fast, decisive transitions (150-200ms)
-
-### Deployment
-
-Deploy to Vercel:
-
-```bash
-npx vercel
-```
-
-Or connect your GitHub repository for automatic deployments.
+- **Colors:** Dark mode (`#0a0a0a`) with orange (`#ff9500`) accent
+- **Typography:** Bold tight-tracked display headlines + monospace technical eyebrows
+- **Layout:** Sharp edges (`0px` radius), crisp 1px borders
+- **Animation:** Fast, decisive transitions (`150–200ms`)
 
 ## License
 
-MIT
+Apache-2.0
