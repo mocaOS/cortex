@@ -40,7 +40,7 @@ The marketing site builds and runs with zero secrets. To enable the live **Ask C
 
 ```bash
 # Cortex backend (read-only API key — never exposed to the browser)
-CORTEX_API_URL=https://cortex-v2.cortex.eco
+CORTEX_API_URL=https://support.cortex.eco
 CORTEX_API_KEY=ctx_ro_...
 
 # Chat synthesis LLM (OpenAI-compatible /chat/completions)
