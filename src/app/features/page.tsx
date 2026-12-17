@@ -112,17 +112,19 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      {/* TL;DR Summary */}
+      {/* Short version */}
       <section className="border-b border-border">
-        <div className="section-container py-10 md:py-14">
+        <div className="section-container py-12 md:py-16">
           <motion.div
-            className="border-l-2 border-accent pl-6 max-w-3xl"
+            className="max-w-4xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <p className="italic text-muted-foreground leading-relaxed">
-              <span className="font-semibold text-foreground not-italic">TL;DR:</span>{" "}
+            <span className="text-xs font-mono uppercase tracking-widest text-accent mb-4 block">
+              In short
+            </span>
+            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
               Cortex is the open-source institutional memory layer for AI agents.
               It combines Ed25519-signed evidence, bi-temporal beliefs with
               visible contested claims, barrier-first crypto-shred forgetting,
@@ -137,77 +139,85 @@ export default function FeaturesPage() {
         </div>
       </section>
 
+      {/* Section index */}
+      <section className="border-b border-border">
+        <div className="section-container py-10 md:py-12">
+          <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-5">
+            Explore the features
+          </p>
+          <nav
+            aria-label="Feature sections"
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-3"
+          >
+            {detailedFeatures.map((feature, index) => (
+              <a
+                key={feature.id}
+                href={`#${feature.id}`}
+                className="group flex items-baseline gap-3 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
+              >
+                <span className="text-[10px] font-mono text-accent shrink-0">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{feature.title}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
+
       {/* Feature Deep Dives */}
       {detailedFeatures.map((feature, index) => (
         <section
           key={feature.id}
           id={feature.id}
-          className={`border-b border-border ${
-            index % 2 === 1 ? "bg-muted" : ""
-          }`}
+          className="border-b border-border scroll-mt-24"
         >
-          <div className="section-container py-20 md:py-28">
+          <div className="section-container py-16 md:py-20">
             <motion.div
-              className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start"
+              className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] gap-10 lg:gap-16 items-start"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               variants={containerVariants}
             >
-              {/* Content */}
-              <motion.div variants={itemVariants}>
-                {/* Icon */}
-                <div className="mb-6">
+              {/* Heading */}
+              <motion.div
+                variants={itemVariants}
+                className="lg:sticky lg:top-28 self-start"
+              >
+                <div className="flex items-center gap-4 mb-6">
                   <feature.icon
                     className="h-8 w-8 md:h-10 md:w-10 text-accent"
                     strokeWidth={1.5}
                   />
+                  <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+                    {String(index + 1).padStart(2, "0")} /{" "}
+                    {String(detailedFeatures.length).padStart(2, "0")}
+                  </span>
                 </div>
-
-                {/* Title */}
-                <h2 className="text-display-sm text-foreground mb-2">
+                <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-foreground mb-3">
                   {feature.title}
                 </h2>
-                <p className="text-lg text-accent mb-6">{feature.subtitle}</p>
+                <p className="text-base md:text-lg text-accent leading-snug">
+                  {feature.subtitle}
+                </p>
+              </motion.div>
 
-                {/* Description */}
-                <p className="text-muted-foreground leading-relaxed mb-8">
+              {/* Details */}
+              <motion.div variants={itemVariants}>
+                <p className="text-muted-foreground text-lg leading-relaxed mb-8">
                   {feature.description}
                 </p>
-
-                {/* Capabilities */}
-                <ul className="space-y-3">
+                <ul className="space-y-4">
                   {feature.capabilities.map((capability, i) => (
-                    <li
-                      key={i}
-                      className="flex items-start gap-3 text-foreground"
-                    >
-                      <span className="w-1.5 h-1.5 bg-accent rounded-full mt-2 shrink-0" />
-                      <span>{capability}</span>
+                    <li key={i} className="flex items-start gap-4">
+                      <span className="w-3 h-px bg-accent mt-3 shrink-0" />
+                      <span className="text-foreground/90 leading-relaxed">
+                        {capability}
+                      </span>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
-
-              {/* Metrics */}
-              <motion.div variants={itemVariants}>
-                <div className="border border-border p-8 bg-background">
-                  <h3 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-8">
-                    Key Metrics
-                  </h3>
-                  <div className="space-y-8">
-                    {feature.metrics.map((metric, i) => (
-                      <div key={i}>
-                        <div className="text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-2">
-                          {metric.value}
-                        </div>
-                        <div className="text-sm text-muted-foreground">
-                          {metric.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </motion.div>
             </motion.div>
           </div>

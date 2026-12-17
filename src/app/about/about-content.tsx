@@ -11,17 +11,17 @@ const aboutFaqs = [
   {
     question: "Who built Cortex?",
     answer:
-      "Cortex is built by the Museum of Crypto Art (MOCA), which pioneered AI infrastructure through managing one of the world\u2019s largest digital art collections. The need to give AI agents genuine understanding of institutional knowledge led to Cortex.",
+      "Cortex is built by MOCA (Museum of Crypto Art), a Creative Lab building at the intersection of art and technology. We built it for our own archive and released it as open source so others can use it with theirs.",
   },
   {
-    question: "Is Cortex open source?",
+    question: "Why did MOCA need Cortex?",
     answer:
-      "Yes. Cortex is Apache-2.0 and self-hosted: one process over one SQLite file. There is no account, no invoices, and no telemetry. Two commands start it — npx @mocaos/cortex init and npx @mocaos/cortex serve — and Docker or Coolify work if you want containers.",
+      "Our archive grew across collections, exhibitions, essays, and research. Running The Library showed us the limits of conventional document search: answers did not always show their source, and context was easily lost when a conversation or model changed. We built Cortex to keep that history connected and checkable.",
   },
   {
-    question: "How does Cortex relate to MOCA?",
+    question: "How can I run my own copy?",
     answer:
-      "MOCA (Museum of Crypto Art) is the parent organization. Cortex emerged from MOCA\u2019s need to manage institutional knowledge across a complex digital art ecosystem. It is now an open-source memory layer any organization can run.",
+      "Cortex is Apache-2.0 and self-hosted: one process over one SQLite file. There is no account, no invoices, and no telemetry. Two commands start it — npx @mocaos/cortex init and npx @mocaos/cortex serve — and Docker or Coolify work if you want containers.",
   },
 ];
 
@@ -48,58 +48,60 @@ const itemVariants = {
 const values = [
   {
     icon: Brain,
-    title: "Memory is infrastructure",
+    title: "Knowledge should outlast the conversation",
     description:
-      "The gap between a useful agent and a dangerous one is not model size — it is what the agent knows about your world. We make institutional knowledge a first-class infrastructure layer, small enough to run anywhere.",
+      "Sessions end, models change, and tools come and go. The record of what a team learned should stay useful.",
   },
   {
     icon: ShieldCheck,
-    title: "Accountability by default",
+    title: "Always credit the source",
     description:
-      "Every claim carries a signature, an author, and a source. Conflicting claims stay visible instead of being silently overwritten, and forgetting reaches every derived artifact. Memory should survive an audit.",
+      "Every claim keeps its author and source attached, so anyone can follow an answer back to the passage it used and check it for themselves.",
   },
   {
     icon: Globe,
-    title: "Open ecosystem",
+    title: "Knowledge should belong to you",
     description:
-      "Cortex is Apache-2.0 and built on open standards. Any framework, any model, any harness. No vendor lock-in, no external database, no telemetry. Your knowledge graph is a file you own.",
+      "Cortex is Apache-2.0, built on open standards, and works with any model, framework, or harness. Your knowledge graph is one file you own, with no telemetry.",
   },
   {
     icon: Users,
-    title: "Built for teams",
+    title: "Leave room for different perspectives",
     description:
-      "Every department — engineering, sales, support, legal — has institutional knowledge that agents need. Cortex surfaces it all through one accountable graph, with scoped access and visible provenance.",
+      "When two sources disagree, both accounts stay visible. When something changes, record a correction and your agent can carry it forward next time.",
   },
 ];
 
 const historyMilestones = [
   {
-    date: "2025",
-    title: "MOCA launches The Library",
+    date: "April 2025",
+    title: "Release of The Library",
     description:
-      "The Museum of Crypto Art originally launched The Library in 2025 on R2R to make years of crypto art history, exhibitions, essays, and community archives searchable in one place.",
+      "We introduced The Library to help people explore years of writing and history around crypto art. Exhibitions, essays, and community archives came together in one searchable place, with sources shown alongside the story so anyone could check how it was told.",
     href: "https://museumofcrypto.substack.com/p/moca-proudly-introduces-the-library",
-    linkLabel: "Read the original Substack announcement",
+    linkLabel: "Read the original announcement",
   },
   {
     date: "Late 2025",
-    title: "Starting our own knowledge graph stack",
+    title: "Cortex is being born",
     description:
-      "Running The Library in production made the limits of conventional document search obvious. Later in 2025, MOCA began building Cortex — an open-source knowledge graph stack engineered specifically for structured institutional memory.",
+      "Running The Library in production showed us the limits of conventional document search. We began shaping Cortex as an open-source way to keep research connected, preserve corrections, and attach every source — and soon had a product of our own.",
+    href: "https://docs.cortex.eco/v1-vs-v2",
+    linkLabel: "Read the v1 \u2192 v2 history",
   },
   {
     date: "July 2026",
-    title: "Cortex launches",
+    title: "Launching the Cortex Cloud",
     description:
-      "MOCA publicly launched Cortex in July 2026, proving that builders and teams wanted an open, self-hosted knowledge graph they actually owned rather than another black-box retrieval service.",
+      "We launched Cortex Cloud alongside the public release of Cortex, giving builders and teams an open memory layer and a managed way to run it. Knowledge stayed portable in one file, so teams could host it themselves or start on Cloud without losing ownership.",
     href: "https://x.com/MuseumofCrypto/status/2077391777489641733",
     linkLabel: "View the July 2026 launch post",
   },
   {
     date: "December 2026",
-    title: "Cortex v2",
+    title: "Launch of Cortex V2",
     description:
-      "Rebuilt from the ground up into a single process over one embedded SQLite file (< 60 MB RAM, < 300 ms cold start). Cortex v2 introduced Ed25519 signed provenance, bi-temporal contested beliefs, crypto-shred forgetting, poisoning defense, honest abstention, keyless-to-full-stack modular Tiers A–D with automatic agent self-setup, native MCP and SDKs, and 13 zero-dependency connectors.",
+      "Suppose an exhibition catalogue and an artist\u2019s notes disagree on a date. Cortex v2 lets you compare both accounts, trace each date to its source, and carry a correction forward. The stack also became light and powerful enough that Cortex Cloud was unnecessary, making local-first the default.",
     href: "https://github.com/mocaOS/cortex-app",
     linkLabel: "Explore the repository on GitHub",
   },
@@ -133,44 +135,50 @@ export function AboutContent() {
           >
             <motion.div variants={itemVariants}>
               <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4 block">
-                Our Mission
+                Our Story
               </span>
               <h1 className="text-display-sm md:text-display text-foreground mb-6">
-                Institutional memory
+                Why a museum
                 <br />
-                <span className="text-accent">for the agentic era</span>
+                <span className="text-accent">built Cortex</span>
               </h1>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Cortex gives every AI agent in your organization a living,
-                accountable knowledge graph built from your own sources &mdash;
-                turning scattered institutional knowledge into an asset you can
-                query, cite, and audit.
+                We&rsquo;re the Museum of Crypto Art (MOCA). Over the years,
+                we&rsquo;ve grown into a Creative Lab building at the
+                intersection of art and technology.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Your AI agents know what the internet knows. They don&apos;t know
-                what your institution knows — your processes, your history, your
-                decisions, your people.
+                Where was a work first shown? How did the artist describe it at
+                the time? We started The Library to help people explore
+                questions like these across years of writing about crypto art.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                When we began researching our archive with AI agents, starting a
+                new conversation or switching models often meant piecing the same
+                story together again.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Cortex closes that gap. Connectors, repositories, and direct
-                writes feed one typed graph with signed provenance. FTS5, vector,
-                and structural retrieval run in the same process, and modular
-                tiers add capability without re-indexing. The whole thing is one
-                SQLite file any agent can read, write, and reason over.
+                We built Cortex so we could pick up where we left off, with the
+                sources still close at hand. Today it is open source, so anyone
+                can build that kind of memory for their own work.
               </p>
             </motion.div>
             <motion.div variants={itemVariants}>
               <div className="border border-border p-8 bg-muted">
                 <p className="text-lg text-foreground leading-relaxed mb-6">
-                  &ldquo;The difference between a useful agent and a dangerous
-                  one is not model size but what it knows about your
-                  world.&rdquo;
+                  &ldquo;We will ensure that sources of information are
+                  communicated as clearly as the information itself.&rdquo;
                 </p>
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-px bg-accent" />
-                  <span className="text-sm text-muted-foreground font-mono">
-                    Cortex founding principle
-                  </span>
+                  <a
+                    href="https://museumofcrypto.substack.com/p/moca-proudly-introduces-the-library"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground font-mono hover:text-accent transition-colors"
+                  >
+                    Maxwell Cohen &middot; Museum of Crypto Art &middot; April 2025
+                  </a>
                 </div>
               </div>
             </motion.div>
@@ -192,7 +200,7 @@ export function AboutContent() {
                 What We Believe
               </span>
               <h2 className="text-display-sm text-foreground">
-                Principles that guide every decision
+                Four ideas behind Cortex
               </h2>
             </motion.div>
             <div className="grid md:grid-cols-2 gap-8">
@@ -231,13 +239,13 @@ export function AboutContent() {
           >
             <motion.div variants={itemVariants}>
               <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4 block">
-                Our Origin
+                About MOCA
               </span>
               <h2 className="text-display-sm text-foreground mb-6">
-                Built by the Museum of Crypto Art
+                A Creative Lab at the intersection of art and technology
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Cortex is built by{" "}
+                We&rsquo;re{" "}
                 <a
                   href="https://museumofcryptoart.com"
                   target="_blank"
@@ -245,26 +253,35 @@ export function AboutContent() {
                   className="text-foreground hover:text-accent transition-colors"
                 >
                   MOCA
-                </a>
-                , the Museum of Crypto Art — an organization that has spent
-                years building infrastructure at the intersection of culture,
-                technology, and community.
+                </a>{" "}
+                (Museum of Crypto Art), a Creative Lab building at the
+                intersection of art and technology. Our work brings collections,
+                research, and new tools together, with{" "}
+                <a
+                  href="https://museumofcryptoart.com/library"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground hover:text-accent transition-colors"
+                >
+                  The Library
+                </a>{" "}
+                as one place to explore the history and ideas of crypto art.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                The challenge MOCA faced — preserving and surfacing decades of
-                institutional knowledge across a distributed team — is the
-                challenge every organization faces. Cortex is the solution we
-                built for ourselves, and now offer to the world.
+                Cortex began as the memory layer we needed for our own archive.
+                As we built it, we realized other people and organizations faced
+                the same problem, so we made it open source.
               </p>
             </motion.div>
             <motion.div variants={itemVariants} className="space-y-4">
               <div className="border border-border p-6 bg-muted">
                 <h3 className="text-sm font-mono uppercase tracking-wider text-muted-foreground mb-2">
-                  MOCA Ecosystem
+                  Explore MOCA
                 </h3>
                 <ul className="space-y-2">
                   {[
-                    { href: "https://museumofcryptoart.com", label: "The Museum" },
+                    { href: "https://museumofcryptoart.com", label: "MOCA" },
+                    { href: "https://museumofcryptoart.com/library", label: "The Library" },
                     { href: "https://codex.decc0s.com", label: "Art DeCC0s" },
                     { href: "https://vibe.museumofcryptoart.com", label: "Vibe Studio" },
                   ].map((link) => (
@@ -301,12 +318,12 @@ export function AboutContent() {
                 Our History
               </span>
               <h2 className="text-display-sm text-foreground mb-4">
-                From MOCA&apos;s Library to an open memory layer
+                From The Library to an open memory layer
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Cortex grew out of real production archives &mdash; evolving from
-                an R2R-powered museum library into a compact, accountable
-                knowledge graph built for the agentic era.
+                Cortex grew out of work we still do every day: caring for a
+                collection, keeping its history connected, and helping people
+                find the sources behind the story. Here is how it took shape.
               </p>
             </motion.div>
 
@@ -356,17 +373,18 @@ export function AboutContent() {
         faqs={aboutFaqs}
         sectionLabel="About FAQ"
         title="About Cortex"
-        subtitle="Background on the team and technology behind Cortex."
+        subtitle="Where Cortex came from, and why we made it open source."
       />
       {/* CTA */}
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
           <h2 className="text-display-sm text-background mb-6 max-w-2xl mx-auto">
-            Ready to give your agents real memory?
+            Give your agents somewhere to remember.
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Apache-2.0, self-hosted, zero telemetry. See what happens when agents
-            can cite your institution instead of guessing at it.
+            Cortex is open source under Apache-2.0. Run it yourself, with no
+            telemetry, and see what happens when every answer comes with a
+            source.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink

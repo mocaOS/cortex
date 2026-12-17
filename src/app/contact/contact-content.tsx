@@ -69,7 +69,7 @@ const socialLinks = [
   {
     icon: Github,
     label: "GitHub",
-    handle: "mocaOS",
+    handle: "Our Creative Lab",
     href: "https://github.com/mocaOS",
   },
 ];

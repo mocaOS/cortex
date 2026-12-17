@@ -5,29 +5,29 @@ import { motion } from "framer-motion";
 
 const flywheelSteps = [
   {
-    label: "More sources connected",
+    label: "Add a source",
     detail:
-      "Connectors, repositories, and direct writes feed one signed graph",
+      "Documents, repositories, notes, and conversations enter the same shared record.",
   },
   {
-    label: "Richer institutional memory",
+    label: "Connect the context",
     detail:
-      "Typed entities, relations, and verbatim-quoted beliefs accumulate with provenance",
+      "People, projects, and ideas gain relationships you can explore.",
   },
   {
-    label: "Agent answers you can defend",
+    label: "Answer with evidence",
     detail:
-      "Every answer resolves to signed evidence, so it can be audited, not just trusted",
+      "Your agent answers from that record and points back to the passages it used.",
   },
   {
-    label: "More teams adopt Cortex",
+    label: "Share what you learn",
     detail:
-      "Value spreads as each team sees agents that know the institution and show their sources",
+      "Colleagues and their agents draw on the same memory, with scoped access.",
   },
   {
-    label: "Memory compounds, tier by tier",
+    label: "Keep it current",
     detail:
-      "From CPU-only retrieval to a parallel LLM graph, capability grows over the same file",
+      "Corrections and additions improve future answers without losing the history.",
   },
 ];
 
@@ -60,27 +60,25 @@ export function Flywheel() {
           <div>
             <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
               <span className="w-8 h-px bg-accent" />
-              The Flywheel
+              How memory grows
             </span>
             <h2 className="text-display-sm md:text-display text-foreground mb-6">
-              Start to compound
+              Every contribution
               <br />
-              <span className="text-accent">your knowledge</span>
+              <span className="text-accent">adds context</span>
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">
-              Institutional knowledge accumulates value over time &mdash; typed
-              entities, verbatim-quoted beliefs, cross-document relations. The
-              longer you use Cortex, the more the{" "}
-              <span className="text-accent font-medium">graph</span> reflects your
-              institution, and the more of it an agent can cite.
+              Your documents, notes, and conversations build on one another. The
+              longer you use Cortex, the more{" "}
+              <span className="text-accent font-medium">context</span> your agents
+              have to draw on, and the more of each answer you can trace back to a
+              source.
             </p>
             <div className="p-6 border border-accent/30 bg-accent/5">
               <p className="text-foreground text-sm leading-relaxed">
-                <span className="text-accent font-semibold">First defensible answer</span>{" "}
-                &mdash; the moment the graph knows enough that an agent answers a
-                question and every claim resolves to a signed source, with
-                contested claims still visible. That is the point where memory
-                stops being a demo.
+                <span className="text-accent font-semibold">The first answer you can check</span>{" "}
+                &mdash; when every claim points to a source and competing accounts
+                remain visible. That is where memory starts to be useful.
               </p>
             </div>
           </div>
@@ -127,7 +125,7 @@ export function Flywheel() {
                 <div className="w-6 h-6 border border-accent bg-accent/10 rotate-45" />
               </div>
               <p className="text-sm font-mono uppercase tracking-wider text-accent">
-                Cycle repeats
+                Memory grows with use
               </p>
             </div>
           </motion.div>

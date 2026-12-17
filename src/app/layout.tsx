@@ -25,17 +25,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   authors: [{ name: "Cortex" }],
   creator: "Cortex",
-  publisher: "Museum of Crypto Art",
+  publisher: "Our Creative Lab",
   applicationName: "Cortex",
   category: "technology",
   ...pageMetadata({
     title: "Cortex — Institutional Memory for the Agentic Era",
     description:
-      "Cortex is the open-source institutional memory layer for AI agents — a living, accountable knowledge graph any agent, in any framework, can read, write, and reason over. One process, one SQLite file, two commands. Apache-2.0, zero telemetry.",
+      "Cortex is the open-source institutional memory layer for AI agents from Our Creative Lab, built at the intersection of art and technology. Connect your notes, documents, and conversations so agents can pick up where they left off and point you back to the source. Self-hosted, one SQLite file, no telemetry.",
     path: "/",
     image: "/background_01.jpg",
     imageAlt:
-      "Cortex — the open-source institutional memory layer for AI agents: one accountable knowledge graph in a single SQLite file",
+      "Cortex — open-source institutional memory for AI agents from Our Creative Lab, built at the intersection of art and technology",
     keywords: [
       "institutional memory",
       "organizational memory",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     ],
     ogTitle: "Cortex — Institutional Memory for the Agentic Era",
     ogDescription:
-      "The open-source institutional memory layer for AI agents. One process, one SQLite file, an accountable knowledge graph any agent can read, write, and reason over.",
+      "Cortex is the open-source institutional memory layer for AI agents from Our Creative Lab, built at the intersection of art and technology. Pick up where you left off, with answers traced back to the source.",
   }),
 };
 

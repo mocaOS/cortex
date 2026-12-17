@@ -7,21 +7,21 @@ import { RotateCcw, Eraser, Dices } from "lucide-react";
 const failureModes = [
   {
     icon: RotateCcw,
-    title: "Cold start, every time",
+    title: "Where did we leave off?",
     description:
-      "Every tool call begins from zero. Your agent re-derives the same context on each run because nothing it learned last time was written anywhere it can reach again.",
+      "A new conversation should not mean starting over. Your agent can pick up the notes, decisions, and open questions from last time.",
   },
   {
     icon: Eraser,
-    title: "No memory between sessions",
+    title: "Where did that detail come from?",
     description:
-      "Each conversation forgets the last. Decisions, preferences, and hard-won context evaporate the moment the window closes — so your agent never compounds what it knows.",
+      "Every answer can point back to the passage it used and the person who recorded it, so you can check it for yourself.",
   },
   {
     icon: Dices,
-    title: "Retrieval is a gamble",
+    title: "What changed since then?",
     description:
-      "Without a typed graph, every lookup is a coin flip on a vector index — close-enough chunks, no record of who asserted what, and no way to show why one claim beat another.",
+      "When two sources disagree, both accounts stay visible. Record a correction and your agent can use it next time.",
   },
 ];
 
@@ -50,23 +50,22 @@ export function WhyAgentStuck() {
     <section className="border-t border-border bg-muted">
       <div className="section-container py-20 md:py-28">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <div className="max-w-5xl mb-14 md:mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
-            Why your agent is stuck
+            Where memory matters
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            All the intelligence.
-            <br />
-            <span className="text-accent">None of your context.</span>
+            <span className="block text-balance">Your agent knows the world.</span>
+            <span className="block text-balance text-accent">
+              What does it know about your work?
+            </span>
           </h2>
-          <p className="text-muted-foreground text-lg leading-relaxed">
-            Every agent in your organization has the world&apos;s knowledge and{" "}
-            <span className="text-accent font-medium">none of yours</span>. The models are
-            brilliant &mdash; they just have no idea who your customers are, what your team
-            decided last quarter, or how your product actually works. Without{" "}
-            <span className="text-accent font-medium">accountable institutional memory</span>,
-            that gap shows up the same three ways, every single time.
+          <p className="max-w-3xl text-muted-foreground text-lg leading-relaxed">
+            Institutions forget in ordinary ways: people leave, projects end, tools
+            change. Agents can make that forgetting harder to notice, because they
+            answer fluently without the record. We built Cortex to keep the record
+            within reach.
           </p>
         </div>
 
@@ -104,9 +103,9 @@ export function WhyAgentStuck() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <p className="text-foreground text-sm leading-relaxed">
-            <span className="text-accent font-semibold">The fix isn&apos;t a smarter model &mdash; it&apos;s a memory layer.</span>{" "}
-            An accountable graph your agents read, write, and reason over, so
-            what is learned once stays learned &mdash; with the evidence attached.
+            <span className="text-accent font-semibold">Accountable memory means the source and author stay attached, and disagreement stays visible.</span>{" "}
+            Cortex gives your agents one place to read, write, and reason over
+            what your institution has learned.
           </p>
         </motion.div>
       </div>

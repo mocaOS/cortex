@@ -3,33 +3,30 @@ import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Apps & Connectors — Sources for the Accountable Graph - Cortex",
+  title: "Vibecode Connectors & Apps — Build Your Own with Cortex Skills",
   description:
-    "Thirteen built-in zero-dependency connectors ship inside Cortex — Paperless-ngx, Notion, Slack, Linear, S3/R2, WebDAV, Nextcloud, Dropbox, Google Drive, OneDrive, SharePoint, YouTube, and web crawl — plus incremental GitHub, GitLab, and Gitea sync, file parsers, and memory importers.",
+    "Use the vibecode skill at cortexskills.org to build your own zero-dependency Cortex connector with your coding agent. Describe an API, archive, or internal tool and wire it into the same accountable knowledge graph — with thirteen built-in connectors as working references.",
   path: "/apps",
   image: "/Background_04.jpg",
   imageAlt:
-    "Cortex apps and connectors — thirteen built-in sources feeding one accountable knowledge graph",
-  ogTitle: "Apps & Connectors - Cortex",
+    "Cortex apps and connectors — vibecode your own connector with the skills at cortexskills.org",
+  ogTitle: "Vibecode Connectors & Apps - Cortex",
   ogDescription:
-    "Thirteen built-in zero-dependency connectors, incremental Git sync, file parsers, and memory importers.",
+    "Use the vibecode skill at cortexskills.org to have your coding agent build a Cortex connector for your own source. Thirteen built-in connectors included as references.",
   keywords: [
+    "vibecode Cortex connector",
     "Cortex connectors",
+    "Cortex skills",
+    "cortexskills.org",
+    "build a knowledge graph connector",
     "knowledge graph ingestion",
+    "ConnectorPlugin",
     "Paperless-ngx",
     "Notion",
     "Slack",
     "Linear",
-    "S3 R2",
-    "WebDAV",
-    "Nextcloud",
-    "Dropbox",
-    "Google Drive",
-    "OneDrive",
-    "SharePoint",
-    "YouTube",
     "GitHub sync",
-    "Hermes Agent",
+    "MCP server",
   ],
 });
 

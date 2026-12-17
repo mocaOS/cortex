@@ -31,8 +31,8 @@ export function CTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Apache-2.0, self-hosted, zero telemetry. Initialize a file, serve
-            it, and connect the harness your team already runs.
+            Apache-2.0, self-hosted, no telemetry. Start with one file and
+            connect the tools you already use.
           </motion.p>
 
           {/* Get Cortex CTA */}

@@ -3,19 +3,20 @@ import { AboutContent } from "./about-content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About - Cortex",
+  title: "About Cortex — Built by MOCA",
   description:
-    "Cortex is the open-source institutional memory layer for AI agents — one accountable knowledge graph in a single SQLite file, built by the Museum of Crypto Art. Learn about the mission, values, and MOCA ecosystem behind it.",
+    "Cortex is the open-source institutional memory layer for AI agents — built by MOCA (Museum of Crypto Art), a Creative Lab at the intersection of art and technology. Learn how The Library led to an accountable knowledge graph in a single SQLite file.",
   path: "/about",
   image: "/Background_05.jpg",
   imageAlt:
-    "About Cortex — institutional memory for the agentic era, built by the Museum of Crypto Art",
+    "About Cortex — the open-source institutional memory layer for AI agents, built by MOCA (Museum of Crypto Art), a Creative Lab at the intersection of art and technology",
   ogDescription:
-    "Institutional memory for the agentic era. Learn how Cortex closes the gap between what AI knows and what your institution knows.",
+    "Cortex is the open-source institutional memory layer for AI agents, built by MOCA (Museum of Crypto Art), a Creative Lab at the intersection of art and technology. Learn how The Library led to an accountable knowledge graph in a single SQLite file.",
   keywords: [
     "about Cortex",
-    "Museum of Crypto Art",
+    "Creative Lab",
     "MOCA",
+    "Museum of Crypto Art",
     "open source agent memory",
     "institutional memory",
   ],

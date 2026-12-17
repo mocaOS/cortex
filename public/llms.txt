@@ -1,6 +1,6 @@
 # Cortex
 
-> Cortex is the open-source (Apache-2.0) institutional memory layer for AI agents: a living, accountable knowledge graph that any agent, in any framework, can read, write, and reason over. It runs as a single process over a single embedded SQLite file with no external database server and no telemetry.
+> Cortex is the open-source (Apache-2.0) institutional memory layer for AI agents from Our Creative Lab, built at the intersection of art and technology. It keeps documents, decisions, and conversations in a living, accountable knowledge graph that any agent, in any framework, can read, write, and reason over. It runs as a single process over a single embedded SQLite file with no external database server and no telemetry.
 
 Cortex replaces the usual pile of retrieval services with one file. FTS5 Porter BM25, a binary/int8/float32 vector index, a typed knowledge graph, and an Ed25519 provenance log live together, so lexical, semantic, and structural retrieval happen in the same process. The installed footprint is under 60 MB, a cold start is under 300 ms, and the quickstart is two commands: `npx @mocaos/cortex init` and `npx @mocaos/cortex serve`.
 
@@ -30,11 +30,11 @@ Cortex replaces the usual pile of retrieval services with one file. FTS5 Porter 
 
 ## Pages
 
-- Home — the open-source institutional memory layer for AI agents: https://cortex.eco
+- Home — open-source institutional memory for AI agents from Our Creative Lab, with skills setup, The Library example, and memory that grows with use: https://cortex.eco
 - Features — accountable memory, modular Tiers A to D, one SQLite file, MCP and SDKs, connectors, harnesses, inference: https://cortex.eco/features
 - Apps — thirteen built-in connectors, incremental Git sync, parsers, and importers: https://cortex.eco/apps
 - Ask Cortex — live chat against our own instance, with the handbook and docs ingested: https://cortex.eco/ask
-- About — mission and the Museum of Crypto Art ecosystem: https://cortex.eco/about
+- About — our story: why Our Creative Lab, working at the intersection of art and technology, built Cortex, and how The Library led to open-source memory: https://cortex.eco/about
 - Contact — enterprise support, product questions, and partnerships: https://cortex.eco/contact
 - Cortex vs RAG — accountable graph retrieval vs traditional RAG pipelines: https://cortex.eco/compare/rag
 - Cortex vs Vector Databases — vs Pinecone, Weaviate, Qdrant: https://cortex.eco/compare/vector-databases

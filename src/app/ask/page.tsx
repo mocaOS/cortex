@@ -3,13 +3,13 @@ import { AskContent } from "./ask-content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Ask Cortex - Chat with Our Knowledge Graph",
+  title: "Ask Cortex — Questions About Cortex",
   description:
-    "Ask Cortex whether it can solve your use case — live, against our own knowledge graph. Brainstorm workflows, validate ideas, and get answers sourced from the Cortex handbook and docs, citations included.",
+    "Ask us anything about Cortex. Start with Chat for a quick answer, or switch to Deep Research for questions that span several sources. Answers draw on our own documentation and handbook, with sources cited.",
   path: "/ask",
   image: "/Background_02.jpg",
   imageAlt:
-    "Ask Cortex — chat live with the Cortex knowledge graph to validate your use case and brainstorm workflows",
+    "Ask Cortex — ask questions about Cortex and get sourced answers from the handbook and documentation",
   keywords: [
     "ask Cortex",
     "Cortex chat",

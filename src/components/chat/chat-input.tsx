@@ -14,12 +14,15 @@ interface Props {
   /** Tighter spacing for the floating widget. */
   compact?: boolean;
   autoFocus?: boolean;
+  /** Order of the mode toggle buttons. Defaults to Deep Research first. */
+  modeOrder?: Mode[];
 }
 
-const MODES: { value: Mode; label: string }[] = [
-  { value: "deep-research", label: "Deep Research" },
-  { value: "chat", label: "Chat" },
-];
+const DEFAULT_MODE_ORDER: Mode[] = ["deep-research", "chat"];
+const MODE_LABELS: Record<Mode, string> = {
+  "deep-research": "Deep Research",
+  chat: "Chat",
+};
 
 export function ChatInput({
   onSend,
@@ -29,6 +32,7 @@ export function ChatInput({
   onModeChange,
   compact,
   autoFocus,
+  modeOrder = DEFAULT_MODE_ORDER,
 }: Props) {
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -99,18 +103,20 @@ export function ChatInput({
         {/* Mode toggle — sharp segmented control, mono eyebrow style */}
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center border border-border">
-            {MODES.map((m) => (
+            {modeOrder.map((value) => (
               <button
-                key={m.value}
-                onClick={() => onModeChange(m.value)}
+                key={value}
+                type="button"
+                aria-pressed={mode === value}
+                onClick={() => onModeChange(value)}
                 className={cn(
                   "px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors duration-150",
-                  mode === m.value
+                  mode === value
                     ? "bg-accent text-accent-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >
-                {m.label}
+                {MODE_LABELS[value]}
               </button>
             ))}
           </div>
@@ -118,7 +124,7 @@ export function ChatInput({
             <span className="hidden font-mono text-[10px] uppercase tracking-wider text-muted-foreground sm:block">
               {mode === "deep-research"
                 ? "Multi-step research across the knowledge graph"
-                : "Fast single-pass answers"}
+                : "Quick, single-pass answers"}
             </span>
           )}
         </div>
@@ -139,7 +145,7 @@ export function ChatInput({
             // long placeholder grows the empty composer to two rows.
             placeholder={
               mode === "deep-research"
-                ? "Describe your use case…"
+                ? "Ask a broader research question…"
                 : "Ask anything about Cortex…"
             }
             className={cn(

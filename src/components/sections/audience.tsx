@@ -7,31 +7,32 @@ import { motion } from "framer-motion";
 const audiences = [
   {
     icon: Building2,
-    label: "For Enterprise Teams",
-    title: "Make institutional memory survive beyond tenure",
+    label: "For Teams & Institutions",
+    title: "Memory that stays with the work",
     description:
-      "You want your teams faster, your customers better served, and your institutional knowledge to outlive the people who carry it — and to stay defensible when someone asks where a claim came from.",
+      "Museums, archives, research teams, and companies all carry knowledge that should outlive any one person. Cortex keeps that record usable, checkable, and ready for the agents your teams already run.",
     points: [
       "Self-hosted on your own infrastructure, in one SQLite file",
-      "Signed evidence with recorded_by and asserted_by kept distinct",
-      "Contested claims stay visible instead of being silently overwritten",
-      "Crypto-shred forgetting that reaches every derived artifact",
+      "Every contribution keeps its source and author",
+      "Conflicting accounts stay visible instead of being overwritten",
+      "Forgetting reaches every derived artifact",
+      "Scoped access for different teams and audiences",
       "Give employees accounts in the companion Cortex Chat app",
       "No telemetry, no external database server, no required container stack",
     ],
-    cta: "When regulations change, you update one source and every agent reflects it — and can show the evidence.",
+    cta: "When a policy changes, update the record once and every agent can answer from the same source.",
   },
   {
     icon: Users,
     label: "For Communities",
     title: "Turn a community's collective knowledge into shared memory",
     description:
-      "DAOs, open-source projects, and member organizations run on knowledge scattered across Discord, forums, docs, and people's heads. Cortex gives your community one accountable graph its members — and their agents — can draw on.",
+      "DAOs, open-source projects, and member organizations run on knowledge scattered across Discord, forums, docs, and people's heads. Cortex gives your community one shared memory its members — and their agents — can draw on.",
     points: [
-      "Curate contributions into one growing, citable graph",
+      "Curate contributions into one growing memory you can cite",
       "Give members their own accounts in the companion Cortex Chat app",
       "Connectors bring in chat, repositories, drives, and archives",
-      "Conflicting accounts stay visible as contested, with both authors",
+      "Conflicting accounts stay visible, with both authors named",
       "Runs on a laptop or a small server, with zero keys at Tier A",
     ],
     cta: "New members get up to speed from day one, and the knowledge outlasts any single contributor.",
@@ -82,17 +83,17 @@ export function Audience() {
         <div className="max-w-4xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
-            Who It&apos;s For
+            Who we built Cortex for
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-6">
-            One platform,
+            One shared memory,
             <br />
-            <span className="text-muted-foreground">every institution</span>
+            <span className="text-muted-foreground">different kinds of work</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">
-            Whether you&apos;re building agent infrastructure, running a company,
-            or curating a community&apos;s shared knowledge, Cortex meets you
-            where you are.
+            Whether you&apos;re caring for a collection, running a company, or
+            building tools for others, you bring knowledge worth keeping. Cortex
+            meets you where you are.
           </p>
         </div>
 

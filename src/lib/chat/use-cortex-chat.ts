@@ -48,10 +48,18 @@ function aggregateStatusCount(
  * the same "active chat" pointer, so going fullscreen from the widget lands
  * on the very conversation the visitor was having.
  */
-export function useCortexChat() {
+interface UseCortexChatOptions {
+  initialMode?: Mode;
+  resetModeOnNewChat?: boolean;
+}
+
+export function useCortexChat({
+  initialMode = "deep-research",
+  resetModeOnNewChat = false,
+}: UseCortexChatOptions = {}) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [mode, setMode] = useState<Mode>("deep-research");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -123,7 +131,10 @@ export function useCortexChat() {
     setMessages([]);
     memoryRef.current = undefined;
     setIsLoading(false);
-  }, []);
+    if (resetModeOnNewChat) {
+      setMode(initialMode);
+    }
+  }, [initialMode, resetModeOnNewChat]);
 
   const send = useCallback(
     async (question: string) => {

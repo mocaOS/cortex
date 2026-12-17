@@ -2,12 +2,12 @@ export const faqs = [
   {
     question: "What is Cortex?",
     answer:
-      "Cortex is the open-source institutional memory layer for AI agents: a living, accountable knowledge graph that any agent, in any framework, can read, write, and reason over. It runs as a single process over a single embedded SQLite file — full-text search, vector index, typed graph, and signed provenance together — with no external database server. Two commands start it: npx @mocaos/cortex init and npx @mocaos/cortex serve.",
+      "Cortex is an open-source institutional memory layer for AI agents. It keeps your documents, decisions, and conversations in one place, so an agent can answer from what your team has already learned and show you the source behind each answer. You run it yourself, and everything is stored in one SQLite file. Two commands start it: npx @mocaos/cortex init and npx @mocaos/cortex serve.",
   },
   {
     question: "How does Cortex keep memory accountable?",
     answer:
-      "Every claim is immutable Ed25519-signed evidence, and recorded_by stays distinct from asserted_by so the source and the claimant are never conflated. Beliefs are bi-temporal and carry one of six standings. When two sources disagree, both claims remain visible as contested, with both authors and verbatim quotes — Cortex does not silently overwrite one with the other. Forgetting is barrier-first and crypto-shredded: a durable value-keyed tombstone removes the belief from every derived relation, summary, vector, export, and synced replica, and re-feeding a deleted source is blocked.",
+      "Cortex keeps each source and author attached to what it records. Every claim traces to signed, immutable Ed25519 evidence, and a correction or deletion carries through the derived summaries, vectors, and synced copies. When two sources disagree, both claims stay visible as contested instead of one being silently overwritten. When Cortex has nothing to stand on, it says nothing_known rather than guessing.",
   },
   {
     question: "What are the modular Tiers A to D?",

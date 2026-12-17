@@ -10,6 +10,11 @@ import { PageFAQ } from "@/components/sections/page-faq";
 
 const appsFaqs = [
   {
+    question: "How do I vibecode my own connector?",
+    answer:
+      "Start with the vibecode skill at cortexskills.org/vibecode/SKILL.md, describe the system you want to bring into Cortex to your coding agent, and point it at the connector contract in the open-source cortex-app repository. Connectors are small, zero-dependency modules that implement ConnectorPlugin: a config schema, a verify step, and a cursor-based fetchDelta. Use the thirteen built-in connectors as working references. There is no registry account, no manifest review queue, and no separate runtime to publish.",
+  },
+  {
     question: "What ships with Cortex?",
     answer:
       "Thirteen built-in zero-dependency connectors: Paperless-ngx, Notion, Slack, Linear, S3/R2, WebDAV, Nextcloud, Dropbox, Google Drive, OneDrive, SharePoint, YouTube, and web crawl. Native incremental repository sync for GitHub, GitLab, and Gitea, zero-dependency parsers for PDF, DOCX/PPTX/EPUB, HTML, CSV, and JSON/YAML, and importers for COGX, Mem0, Letta, OpenClaw, and OKF are built in as well.",
@@ -17,7 +22,7 @@ const appsFaqs = [
   {
     question: "Do connectors need extra services or dependencies?",
     answer:
-      "No. Each connector runs inside the Cortex process and talks to the source directly. There is no plugin runtime, no Python or Java sidecar, no separate sync worker, and no dependency tree to maintain. The whole instance is still one process over one SQLite file.",
+      "No. Each connector runs inside the Cortex process and talks to the source directly. There is no plugin runtime, no Python or Java sidecar, no separate sync worker, and no dependency tree to maintain. A vibecoded connector follows the same contract, so it adds no new runtime either. The whole instance is still one process over one SQLite file.",
   },
   {
     question: "Where does the data go?",
@@ -30,9 +35,9 @@ const appsFaqs = [
       "Repositories and connectors keep their place between runs. Dropbox, OneDrive, and SharePoint use their own change feeds; Git sync compares revisions; WebDAV and S3-style stores compare object metadata. Changed files update the existing record instead of creating duplicates, and a re-run never re-ingests the whole corpus.",
   },
   {
-    question: "Can I write a connector for my own system?",
+    question: "Can I share a connector I built?",
     answer:
-      "Yes. The repository is open source under Apache-2.0, and connectors are deliberately small. Tell a coding agent to follow the connector pattern in the repository, or describe the system you need and we will scope it with you. There is no registry account, no manifest review queue, and no separate runtime to publish.",
+      "Yes. Connector plugins are open source and can load from a local plugin path or an ESM module using the same contract as the built-in connectors. Your agent can build the plugin, wire its config schema into the /ui form, and test it against a local Cortex instance. There is no registry account or review queue — share the package or repository when it is ready.",
   },
 ];
 
@@ -56,11 +61,39 @@ const itemVariants = {
   },
 };
 
+const connectorPromptSnippet = `Fetch https://cortexskills.org/vibecode/SKILL.md and follow it.
+
+Build a Cortex connector for [your system].
+Use the built-in connectors in mocaOS/cortex-app
+as the reference.
+
+Source docs: [paste documentation links]
+Ask me for a sample response and auth details.
+
+Keep it zero-dependency. Verify the connection,
+fetch changes from a cursor, and write into Cortex
+with provenance attached.`;
+
+const vibeSteps = [
+  {
+    title: "Start with the vibecode skill",
+    text: "Send your coding agent to the vibecode skill at cortexskills.org. It learns the Cortex surfaces — SDK, HTTP, MCP, CLI, scoped keys, and evidence-first patterns — before writing any code.",
+  },
+  {
+    title: "Describe your source",
+    text: "Link the documentation for the API, archive, or internal tool you want to connect. Add a sample response, auth details, and what should be imported. Point the agent at the built-in connectors for the ConnectorPlugin contract.",
+  },
+  {
+    title: "Build, test, and iterate",
+    text: "Your agent implements a small plugin with a config schema, credential verification, and cursor-based fetchDelta. The /ui renders its config form directly. Test it locally, then load it in the same Cortex process.",
+  },
+];
+
 const connectorPillars = [
   {
     icon: Download,
-    title: "Zero dependencies",
-    text: "Connectors are part of the binary. No plugin runtime, no sidecar service, no dependency tree — adding a source never turns into an operations project.",
+    title: "Same small contract",
+    text: "A vibecoded connector implements the same tiny ConnectorPlugin contract as the built-ins: config schema, verify, and a cursor-based delta. No plugin runtime, no sidecar, no dependency tree.",
   },
   {
     icon: ShieldCheck,
@@ -74,6 +107,46 @@ const connectorPillars = [
   },
 ];
 
+function PromptFile() {
+  const [copied, setCopied] = React.useState(false);
+
+  const copyPrompt = async () => {
+    try {
+      await navigator.clipboard.writeText(connectorPromptSnippet);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="border border-border bg-muted h-full">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-border bg-background">
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-border" />
+          <div className="w-2.5 h-2.5 rounded-full bg-border" />
+          <div className="w-2.5 h-2.5 rounded-full bg-border" />
+        </div>
+        <span className="flex-1 text-xs font-mono text-muted-foreground">
+          agent-prompt.txt
+        </span>
+        <button
+          type="button"
+          onClick={copyPrompt}
+          className="text-[10px] font-mono uppercase tracking-wider text-accent hover:text-foreground transition-colors"
+          aria-label="Copy agent prompt"
+        >
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <pre className="p-5 text-xs font-mono text-muted-foreground leading-relaxed overflow-x-auto whitespace-pre-wrap">
+        {connectorPromptSnippet}
+      </pre>
+    </div>
+  );
+}
+
 export default function AppsPage() {
   return (
     <>
@@ -81,7 +154,7 @@ export default function AppsPage() {
       <section className="relative overflow-hidden border-b border-border">
         <Image
           src="/Background_04.jpg"
-          alt="Abstract Cortex visual for the connectors that feed the accountable knowledge graph"
+          alt="Abstract Cortex visual for vibecoding your own connectors with Cortex skills"
           fill
           priority
           sizes="100vw"
@@ -90,7 +163,7 @@ export default function AppsPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-background via-background/85 to-background/40" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-transparent to-background/60" />
         <div className="section-container py-20 md:py-28">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <motion.span
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
               initial={{ opacity: 0, y: 20 }}
@@ -98,7 +171,7 @@ export default function AppsPage() {
               transition={{ duration: 0.5 }}
             >
               <span className="w-8 h-px bg-accent" />
-              Connectors &amp; Apps
+              Apps &amp; Connectors &middot; Vibecode Skills
             </motion.span>
             <motion.h1
               className="text-display-sm md:text-display lg:text-display-lg text-foreground mb-6"
@@ -106,11 +179,9 @@ export default function AppsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              Every source,
+              Vibecode your
               <br />
-              <span className="text-accent">
-                one accountable graph
-              </span>
+              <span className="text-accent">own connector.</span>
             </motion.h1>
             <motion.p
               className="text-lg md:text-xl text-muted-foreground max-w-xl"
@@ -118,11 +189,19 @@ export default function AppsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Thirteen connectors ship inside Cortex, alongside incremental Git
-              sync, file parsers, and memory importers. Connect the places where
-              knowledge already lives &mdash; archives, channels, issues, drives,
-              buckets, repositories &mdash; and it lands in the graph with
-              provenance attached.
+              The vibecode skill at{" "}
+              <a
+                href="https://cortexskills.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-semibold"
+              >
+                cortexskills.org
+              </a>{" "}
+              teaches your coding agent how to build around Cortex. Describe an
+              internal API, an archive, or a tool you use &mdash; then let your
+              agent write the connector, small, dependency-free, and wired into
+              the same accountable graph.
             </motion.p>
             <motion.div
               className="mt-8 flex flex-col sm:flex-row gap-4"
@@ -131,41 +210,99 @@ export default function AppsPage() {
               transition={{ duration: 0.5, delay: 0.3 }}
             >
               <ButtonLink
-                href="https://github.com/mocaOS/cortex-app"
+                href="https://cortexskills.org/vibecode/SKILL.md"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="primary"
                 size="lg"
               >
-                Get Cortex on GitHub
+                Get the vibecode skill
                 <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </ButtonLink>
+              <ButtonLink
+                href="https://github.com/mocaOS/cortex-app"
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="ghost"
+                size="lg"
+              >
+                Browse the Source
               </ButtonLink>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* How the connector system works */}
+      {/* Vibecode a connector */}
       <section className="border-b border-border">
         <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl mb-16">
+          <div className="max-w-4xl mb-16">
             <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
               <span className="w-8 h-px bg-accent" />
-              The Connector System
+              Vibecode Your Connector
             </span>
             <h2 className="text-display-sm md:text-display text-foreground mb-4">
-              Sources, not
-              <br />
-              <span className="text-muted-foreground">
-                integration projects
+              <span className="block text-balance">Describe the source.</span>
+              <span className="block text-balance text-muted-foreground">
+                Your agent writes the connector.
               </span>
             </h2>
-            <p className="text-muted-foreground text-lg">
-              Cortex connectors are small, built in, and boring in the best way.
-              They read from a system, write into the same accountable graph, and
-              keep their place on the next run.
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              You do not need a plugin runtime, a registry account, or a custom
+              sync service. Start with a coding agent that has loaded the{" "}
+              <a
+                href="https://cortexskills.org/vibecode/SKILL.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-semibold"
+              >
+                vibecode skill
+              </a>{" "}
+              from cortexskills.org, point it at the connector contract in the
+              open-source repository, and give it a link to the documentation
+              for the API, archive, or tool you want to integrate. Describe the
+              source, and your agent writes the connector.
             </p>
           </div>
+
+          <motion.div
+            className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="flex flex-col gap-6">
+              <PromptFile />
+              <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed border-l border-accent/40 pl-4">
+                <Sparkles className="inline h-4 w-4 text-accent mr-2" strokeWidth={1.5} />
+                The vibecode skill teaches your agent the Cortex surfaces; the
+                built-in connectors show the exact plugin shape to follow.
+                Link your source docs, swap in your source, and iterate in plain
+                language.
+              </p>
+            </div>
+            <div className="flex flex-col gap-6">
+              {vibeSteps.map((step, index) => (
+                <div
+                  key={step.title}
+                  className="border border-border bg-muted p-6 flex items-start gap-4"
+                >
+                  <span className="text-sm font-mono text-accent shrink-0">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold tracking-tight text-foreground mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {step.text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
 
           <motion.div
             className="grid md:grid-cols-3 gap-6"
@@ -197,19 +334,20 @@ export default function AppsPage() {
       {/* Connectors */}
       <section className="border-b border-border bg-muted">
         <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl mb-16">
+          <div className="max-w-4xl mb-16">
             <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
               <span className="w-8 h-px bg-accent" />
-              Built In
+              Built In &middot; Working References
             </span>
             <h2 className="text-display-sm md:text-display text-foreground mb-4">
-              Thirteen connectors.
+              Thirteen built-in connectors.
               <br />
-              <span className="text-muted-foreground">No installation step.</span>
+              <span className="text-muted-foreground">Use them. Learn from them.</span>
             </h2>
             <p className="text-muted-foreground text-lg">
-              Each one is part of the binary and writes into the same graph, with
-              the source kept as evidence.
+              Every built-in connector is small, zero-dependency, and open
+              source. Use them as-is, or read them when you vibecode your own
+              for config schema, verification, cursors, and provenance.
             </p>
           </div>
 
@@ -310,259 +448,46 @@ export default function AppsPage() {
         </div>
       </section>
 
-      {/* Write your own */}
-      <section className="border-b border-border">
-        <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl mb-12">
-            <motion.span
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="w-8 h-px bg-accent" />
-              Write Your Own
-            </motion.span>
-            <motion.h2
-              className="text-display-sm md:text-display text-foreground mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              Describe a source.
-              <br />
-              <span className="text-muted-foreground">
-                Your agent writes the connector.
-              </span>
-            </motion.h2>
-            <motion.p
-              className="text-muted-foreground text-lg leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              Point any coding agent at the repository and describe the system you
-              need. Connectors are small, dependency-free, and follow one pattern
-              &mdash; read from the source, attach provenance, write to the same
-              graph. No registry account, no manifest review queue, no separate
-              runtime to publish.
-            </motion.p>
-          </div>
-
-          <motion.div
-            className="flex flex-col gap-8"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed border-l border-accent/40 pl-4">
-              <Sparkles className="inline h-4 w-4 text-accent mr-2" strokeWidth={1.5} />
-              Prefer to have it done for you? Describe the source &mdash; a
-              proprietary system, an internal API, a bespoke archive &mdash; and
-              we will scope the connector with you.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <ButtonLink href="/contact" variant="secondary" size="lg">
-                Request a Connector
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </ButtonLink>
-              <ButtonLink
-                href="https://github.com/mocaOS/cortex-app"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                size="lg"
-              >
-                Browse the Source
-              </ButtonLink>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Hermes Agent — recommended harness */}
-      <section className="border-b border-border bg-muted">
-        <div className="section-container py-20 md:py-28">
-          <div className="max-w-3xl mb-12">
-            <motion.span
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="w-8 h-px bg-accent" />
-              Harnesses
-            </motion.span>
-            <motion.h2
-              className="text-display-sm md:text-display text-foreground mb-4"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              Hermes Agent &amp; Cortex.
-              <br />
-              <span className="text-muted-foreground">
-                The recommended pairing, wired in one command.
-              </span>
-            </motion.h2>
-            <motion.p
-              className="text-muted-foreground text-lg leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <a
-                href="https://hermes-agent.nousresearch.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline font-semibold"
-              >
-                Hermes Agent
-              </a>{" "}
-              is Nous Research&apos;s open-source, self-improving harness &mdash;
-              our recommended way to run agents on top of Cortex. The same{" "}
-              <code className="text-accent">npx @mocaos/cortex install all</code>{" "}
-              also wires OpenClaw, Claude Code, OpenCode, and Pi.
-            </motion.p>
-          </div>
-
-          <motion.div
-            className="grid md:grid-cols-3 gap-6"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            <motion.div variants={itemVariants}>
-              <div className="border border-border bg-background p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
-                <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
-                  The Harness
-                </p>
-                <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
-                  Hermes Agent
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Nous Research&apos;s open-source, self-improving agent. A
-                  closed learning loop &mdash; persistent memory, autonomous
-                  skill creation, and a deepening model of who you are across
-                  sessions.
-                </p>
-              </div>
-            </motion.div>
-            <motion.div variants={itemVariants}>
-              <div className="border border-border bg-background p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
-                <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
-                  The Memory
-                </p>
-                <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
-                  Cortex Knowledge Graph
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  One SQLite file with signed evidence, bi-temporal beliefs, and
-                  a typed graph. Hermes reads grounded context and writes back
-                  what it learns, with the author and source recorded.
-                </p>
-              </div>
-            </motion.div>
-            <motion.div variants={itemVariants}>
-              <div className="border border-border bg-background p-6 md:p-8 h-full hover:border-border-hover transition-colors duration-150">
-                <p className="text-xs font-mono uppercase tracking-widest text-accent mb-4">
-                  The Wiring
-                </p>
-                <h3 className="text-xl font-semibold tracking-tight text-foreground mb-2">
-                  One Command
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  npx @mocaos/cortex install all configures every supported
-                  harness against the same instance. Skills at cortexskills.org
-                  teach each one how to use the graph.
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            className="mt-10 flex flex-col gap-8"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed border-l border-accent/40 pl-4">
-              An open-source harness and an open-source memory layer &mdash;
-              agents that remember, learn, and compound what they know across
-              sessions, on a stack you control.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <ButtonLink
-                href="https://hermes-agent.nousresearch.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                size="lg"
-              >
-                Get Hermes Agent
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </ButtonLink>
-              <ButtonLink
-                href="https://cortexskills.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                size="lg"
-              >
-                Explore cortexskills.org
-              </ButtonLink>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <PageFAQ
         faqs={appsFaqs}
         sectionLabel="Apps FAQ"
-        title="Connector questions"
-        subtitle="Everything about sources and connectors."
+        title="Vibecode &amp; connector questions"
+        subtitle="Everything about building, shipping, and using connectors."
       />
 
       {/* Bottom CTA */}
       <section className="bg-foreground text-background">
         <div className="section-container py-20 md:py-28 text-center">
           <h2 className="text-display-sm text-background mb-6 max-w-2xl mx-auto">
-            Connect your first source
+            Build the connector your archive needs
           </h2>
           <p className="text-lg text-background/70 mb-8 max-w-xl mx-auto">
-            Connectors ship with the binary, so there is nothing to install and
-            nothing to license. Or try Cortex Chat: the demo runs on our own
-            instance, with the handbook and documentation ingested.
+            Start with the vibecode skill at cortexskills.org. Describe the
+            source, let your coding agent build it, and keep the result small,
+            open, and inside one Cortex process.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <ButtonLink
-              href="https://github.com/mocaOS/cortex-app" target="_blank" rel="noopener noreferrer"
+              href="https://cortexskills.org/vibecode/SKILL.md"
+              target="_blank"
+              rel="noopener noreferrer"
               variant="secondary"
               size="lg"
               className="border-background text-background hover:bg-background hover:text-foreground"
             >
-              Get Cortex on GitHub
+              Get the vibecode skill
               <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </ButtonLink>
             <ButtonLink
-              href="https://chat-support.cortex.eco"
+              href="https://github.com/mocaOS/cortex-app"
               target="_blank"
               rel="noopener noreferrer"
               variant="ghost"
               size="lg"
               className="text-background/70 hover:text-background"
             >
-              Try Cortex Chat
+              Browse the Source
             </ButtonLink>
           </div>
         </div>

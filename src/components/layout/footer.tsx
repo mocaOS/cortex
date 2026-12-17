@@ -33,8 +33,8 @@ const footerLinks: Record<
   ],
 };
 
-const mocaEcosystem = [
-  { href: "https://museumofcryptoart.com", label: "The Museum" },
+const creativeLabLinks = [
+  { href: "https://museumofcryptoart.com", label: "Our Creative Lab" },
   { href: "https://codex.decc0s.com", label: "Art DeCC0s" },
   { href: "https://vibe.museumofcryptoart.com", label: "Vibe Studio" },
 ];
@@ -69,7 +69,7 @@ export function Footer() {
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-xs leading-relaxed">
               The open-source institutional memory layer for AI agents. One
-              process, one SQLite file, an accountable knowledge graph any
+              process, one SQLite file, and an accountable knowledge graph any
               agent can read, write, and reason over.
             </p>
             {/* Social Links */}
@@ -131,10 +131,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Company Column */}
+          {/* Creative Lab Column */}
           <div>
             <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-4">
-              Company
+              Our Creative Lab
             </h3>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
@@ -174,28 +174,28 @@ export function Footer() {
           </div>
         </div>
 
-        {/* About MOCA Section */}
+        {/* About Our Creative Lab Section */}
         <div className="mt-16 pt-8 border-t border-border">
           <div className="flex flex-col md:flex-row justify-between items-start gap-8">
             <div className="max-w-md">
               <h3 className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-3">
-                Part of the MOCA Ecosystem
+                Built by MOCA
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Cortex is built by the{" "}
                 <a
-                  href="https://twitter.com/museumofcrypto"
+                  href="https://museumofcryptoart.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-foreground hover:text-accent transition-colors duration-150"
                 >
-                  Museum of Crypto Art
-                </a>
-                , pioneering AI infrastructure for cultural institutions and creative communities.
+                  MOCA
+                </a>{" "}
+                is creating at the intersection of art and technology. We built Cortex
+                for our archive and made it open source so you can use it with yours.
               </p>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {mocaEcosystem.map((link) => (
+              {creativeLabLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}

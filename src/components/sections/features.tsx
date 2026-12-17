@@ -37,12 +37,12 @@ export function Features() {
             Features
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Everything an institution needs <br /><span className="text-muted-foreground">to be remembered</span>
+            What Cortex can do
           </h2>
           <p className="text-muted-foreground text-lg">
-            From signed evidence and modular tiers to connectors, MCP, SDKs, and
-            the workbench, Cortex covers the memory layer end to end &mdash; in
-            one process.
+            Start with the essentials, then add more capability when you need it.
+            Your knowledge stays in one place, ready for the agents and tools you
+            already use.
           </p>
         </div>
 

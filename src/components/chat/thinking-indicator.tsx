@@ -54,7 +54,7 @@ export function ThinkingIndicator({ message }: { message: ChatMessage }) {
       </div>
       {elapsed >= 12 && (
         <span className="pl-[18px] text-[11.5px] text-muted-foreground/60">
-          Deep Research takes a little longer &mdash; still working.
+          Taking a little longer than usual &mdash; still working.
         </span>
       )}
     </div>

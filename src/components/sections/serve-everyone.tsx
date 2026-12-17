@@ -16,14 +16,14 @@ const surfaces = [
   {
     icon: Bot,
     label: "Personal agents",
-    title: "Enrich the agents they already run",
+    title: "Bring the agents people already run",
     description:
       "Wire Cortex into Hermes, OpenClaw, Claude Code, OpenCode, or Pi with one command. The native MCP server exposes eight composable tools, and the skill at cortexskills.org teaches any harness how to read, write, and reason over the graph. Every agent draws on the same memory.",
     footnote: "Every connected agent reads and writes the same file.",
   },
   {
     icon: Blocks,
-    label: "Customer-facing",
+    label: "In your product",
     title: "Embed it in the product you ship",
     description:
       "Put grounded, cited answers inside your own application through the REST API under /v1/* or the official TypeScript and Python SDKs. Scoped keys keep each audience to exactly the knowledge it should see, and the graph stays on your infrastructure.",
@@ -59,19 +59,18 @@ export function ServeEveryone() {
         <div className="max-w-4xl mb-16">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
             <span className="w-8 h-px bg-accent" />
-            One File &middot; Institutional Scale
+            One memory &middot; Many ways to use it
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-6">
-            Set it up once.
+            One memory.
             <br />
-            <span className="text-accent">Serve everyone.</span>
+            <span className="text-accent">Many ways to use it.</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">
-            A single Cortex instance is shared infrastructure for as many people
-            as you need. Inspect it in the bundled workbench, plug it into the
-            agents everyone already runs over MCP and REST, or embed it in the
-            products you ship to customers &mdash; all reading and writing one
-            SQLite file that stays on your infrastructure.
+            A single Cortex instance can serve your whole team. Open the
+            workbench to inspect and curate the graph, connect the agents people
+            already use, or add cited answers to a product you ship &mdash; all
+            reading and writing the same record on your infrastructure.
           </p>
         </div>
 
@@ -132,8 +131,8 @@ export function ServeEveryone() {
             <span className="text-accent font-semibold">
               One graph underneath all three.
             </span>{" "}
-            Whether someone opens the workbench, fires up their own agent, or is a
-            customer inside your product, they are drawing on the same accountable
+            Whether someone opens the workbench, connects their own agent, or uses
+            a product you put it behind, they are drawing on the same accountable
             graph &mdash; and scoped keys keep every audience to
             exactly what it should see.
           </p>

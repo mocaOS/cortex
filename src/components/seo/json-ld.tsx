@@ -4,12 +4,20 @@ const ORGANIZATION = {
   name: "Cortex",
   url: SITE_URL,
   description:
-    "Cortex is the open-source institutional memory layer for AI agents — a living, accountable knowledge graph that any agent, in any framework, can read, write, and reason over, served from a single process over a single SQLite file.",
+    "Cortex is the open-source institutional memory layer for AI agents from Our Creative Lab, built at the intersection of art and technology. It keeps documents, decisions, and conversations in a living, accountable knowledge graph served from one process over one SQLite file.",
   sameAs: [
     "https://twitter.com/museumofcrypto",
     "https://github.com/mocaOS",
     "https://museumofcrypto.substack.com/",
   ],
+};
+
+const CREATIVE_LAB_ORGANIZATION = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#creative-lab`,
+  name: "Our Creative Lab",
+  description:
+    "Our Creative Lab builds at the intersection of art and technology.",
 };
 
 function JsonLdScript({ data }: { data: Record<string, unknown> }) {
@@ -48,11 +56,6 @@ export function OrganizationJsonLd() {
       url: `${SITE_URL}/logo.png`,
       width: 512,
       height: 512,
-    },
-    parentOrganization: {
-      "@type": "Organization",
-      name: "Museum of Crypto Art",
-      url: "https://museumofcryptoart.com",
     },
     contactPoint: {
       "@type": "ContactPoint",
@@ -102,6 +105,7 @@ export function SoftwareApplicationJsonLd() {
       description:
         "Open source under Apache-2.0. Self-hosted, no account, no invoices.",
     },
+    creator: CREATIVE_LAB_ORGANIZATION,
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },

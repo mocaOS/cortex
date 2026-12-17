@@ -10,14 +10,17 @@ import { SourceModal } from "@/components/chat/source-modal";
 import { cn } from "@/lib/utils";
 
 const SUGGESTIONS = [
-  "Can Cortex give our support team a shared memory?",
-  "How do modular Tiers A to D work?",
-  "Can I use Cortex with Hermes Agent or OpenClaw?",
-  "Help me brainstorm how Cortex could power my AI agents",
+  "How can Cortex help a small team share what it knows?",
+  "How do the modular Tiers A to D work?",
+  "How do AI agents connect to Cortex?",
+  "How does Cortex keep answers accountable?",
 ];
 
 export function AskContent() {
-  const chat = useCortexChat();
+  const chat = useCortexChat({
+    initialMode: "chat",
+    resetModeOnNewChat: true,
+  });
   const [selectedSource, setSelectedSource] = useState<Source | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
 
@@ -154,14 +157,13 @@ export function AskContent() {
                     Ask Cortex
                   </p>
                   <h1 className="text-display-sm mb-4 max-w-3xl">
-                    Can Cortex solve your use&nbsp;case?
+                    What would you like to know?
                   </h1>
                   <p className="mb-6 max-w-xl text-sm leading-normal text-muted-foreground sm:mb-10 sm:text-base">
-                    Ask the question directly &mdash; this chat runs on our own
-                    Cortex, with the handbook and docs ingested. Validate your
-                    idea, brainstorm workflows, and get every answer with
-                    sources cited. Deep Research digs through the whole graph;
-                    Chat answers fast.
+                    Ask us anything about Cortex. This conversation draws on
+                    our own documentation and handbook, with sources you can
+                    explore. Start with Chat for a quick answer. Switch to Deep
+                    Research for questions that span several sources.
                   </p>
                   <div className="grid w-full gap-2.5 sm:grid-cols-2 sm:gap-3">
                     {SUGGESTIONS.map((q) => (
@@ -187,6 +189,7 @@ export function AskContent() {
             isLoading={chat.isLoading}
             mode={chat.mode}
             onModeChange={chat.setMode}
+            modeOrder={["chat", "deep-research"]}
             autoFocus
           />
         </div>

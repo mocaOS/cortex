@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { ArrowLeftRight, Download, Upload } from "lucide-react";
+import { FileText, Upload } from "lucide-react";
 
 const harnesses = [
   { name: "Hermes", status: "supported" },
@@ -13,8 +13,7 @@ const harnesses = [
   { name: "Any MCP client", status: "supported" },
 ];
 
-// Direction 1 — drop the Cortex skill into any agent
-const outboundSnippet = `---
+const cortexSkillSnippet = `---
 name: cortex
 description: >
   Read, write, and reason over the institution's
@@ -42,27 +41,7 @@ graph, and Ed25519-signed provenance.
 - Keep recorded_by and asserted_by distinct
 - Surface contested beliefs instead of picking one`;
 
-// Direction 2 — install a skill into Cortex to teach it new capabilities
-const inboundSnippet = `---
-name: legal-review
-description: >
-  Review documents for compliance risks,
-  flag regulatory concerns, and suggest
-  remediation steps.
----
-
-# Legal Review Skill
-
-## When to use this skill
-- Contract review and risk assessment
-- Regulatory compliance checks
-- Policy document auditing
-
-## Capabilities
-- Flag non-standard clauses
-- Check against regulatory frameworks`;
-
-// Direction 3 — every harness can wire itself in one command
+// Every harness can wire itself in one command.
 const installSnippet = `$ npx @mocaos/cortex install all
 
   hermes        wired
@@ -140,23 +119,29 @@ export function SkillIntegration() {
             Skill System
           </span>
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
-            Skills flow
+            Teach your agent
             <br />
-            <span className="text-accent">both ways</span>
+            <span className="text-accent">how to use Cortex.</span>
           </h2>
           <p className="text-muted-foreground text-lg leading-relaxed">
-            Cortex is built on the open{" "}
-            <span className="text-accent font-medium">skill</span> standard &mdash; plain-text
-            instruction files, no glue code, no runtime dependency. That makes the system{" "}
-            <span className="text-accent font-medium">bi-directional</span>: pull other skills{" "}
-            <em>into</em> Cortex to extend what it can do, or drop the Cortex skill{" "}
-            <em>into</em> any other agent so it gains your institution&apos;s memory.
+            Cortex skills are plain-text instruction files published at{" "}
+            <a
+              href="https://cortexskills.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline font-semibold"
+            >
+              cortexskills.org
+            </a>
+            . An agent fetches the skill it needs and follows the recipe &mdash;
+            installing Cortex, wiring its harness, recalling with citations,
+            recording evidence, or building an app on the API. Skills are
+            fetched when needed, with no extra runtime inside the engine.
           </p>
         </div>
 
-        {/* Two directions */}
+        {/* Skills and installation */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-16">
-          {/* Direction 1 — Cortex out to any agent */}
           <motion.div
             className="flex flex-col gap-6"
             initial="hidden"
@@ -167,31 +152,40 @@ export function SkillIntegration() {
             <div className="flex items-center gap-3">
               <Upload className="h-5 w-5 text-accent" strokeWidth={1.5} />
               <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                Take Cortex into any agent
+                Start with the Cortex skill
               </h3>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Drop the Cortex skill file into any compatible agent and it knows how to
-              read, write, and reason over the graph &mdash; no bespoke integration, no
-              runtime dependency. The same graph is reachable through the native MCP
-              server with eight composable tools over Streamable HTTP and stdio, or the
-              REST API under /v1/*. Prefer one command?{" "}
-              <code className="text-accent">npx @mocaos/cortex install all</code> wires
-              Hermes, OpenClaw, Claude Code, OpenCode, and Pi, with skills published at{" "}
-              <a
-                href="https://cortexskills.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline font-semibold"
-              >
-                cortexskills.org
-              </a>
-              . Building your own product? The TypeScript SDK (@mocaos/cortex-client) and
-              the zero-dependency Python SDK (pip install mocaos-cortex) wrap the API.
+              Give any compatible agent the root skill. It knows how to read,
+              write, and reason over your graph through the native MCP server
+              with eight composable tools, or the REST API under /v1/*. Focused
+              skills cover setup, search, the graph, collections, auth, memory
+              hygiene, harness wiring, and building around Cortex.
             </p>
-            <SkillFile path="cortex/SKILL.md" snippet={outboundSnippet} />
+            <SkillFile path="cortex/SKILL.md" snippet={cortexSkillSnippet} />
+          </motion.div>
 
-            {/* Supported harnesses */}
+          <motion.div
+            className="flex flex-col gap-6"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={itemVariants}
+          >
+            <div className="flex items-center gap-3">
+              <FileText className="h-5 w-5 text-accent" strokeWidth={1.5} />
+              <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                Wire a harness in one command
+              </h3>
+            </div>
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              Prefer a direct setup?{" "}
+              <code className="text-accent">npx @mocaos/cortex install all</code>{" "}
+              wires Hermes, OpenClaw, Claude Code, OpenCode, and Pi in one
+              command. Building your own product? The TypeScript SDK
+              (@mocaos/cortex-client) and the zero-dependency Python SDK (pip
+              install mocaos-cortex) wrap the API.
+            </p>
             <div className="mt-2">
               <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
                 Works with
@@ -213,37 +207,6 @@ export function SkillIntegration() {
             </div>
             <SkillFile path="npx @mocaos/cortex install all" snippet={installSnippet} />
           </motion.div>
-
-          {/* Direction 2 — skills into Cortex */}
-          <motion.div
-            className="flex flex-col gap-6"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={itemVariants}
-          >
-            <div className="flex items-center gap-3">
-              <Download className="h-5 w-5 text-accent" strokeWidth={1.5} />
-              <h3 className="text-lg font-semibold tracking-tight text-foreground">
-                Bring any skill into Cortex
-              </h3>
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Each skill teaches Cortex a new capability &mdash; legal review, compliance
-              checks, data analysis. Browse the skills published at{" "}
-              <a
-                href="https://cortexskills.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline font-semibold"
-              >
-                cortexskills.org
-              </a>{" "}
-              &mdash; the open hub built on agentskills.io &mdash; or author your own in
-              minutes. Skills load on demand, so there is no bloat.
-            </p>
-            <SkillFile path="skills/legal-review/SKILL.md" snippet={inboundSnippet} />
-          </motion.div>
         </div>
 
         {/* Bottom callout */}
@@ -255,15 +218,25 @@ export function SkillIntegration() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <p className="text-foreground text-sm leading-relaxed flex items-start gap-3">
-            <ArrowLeftRight
+            <FileText
               className="h-5 w-5 text-accent shrink-0 mt-0.5"
               strokeWidth={1.5}
             />
             <span>
-              <span className="text-accent font-semibold">One open format, both directions.</span>{" "}
-              Skills are portable, version-controlled, and auditable &mdash; plain text with no
-              runtime dependency. Extend Cortex with the wider skill ecosystem, and extend any
-              agent with Cortex. Zero lock-in, either way.
+              <span className="text-accent font-semibold">
+                One open format, fetched when needed.
+              </span>{" "}
+              Skills are portable Markdown, version-controlled and auditable,
+              with no runtime dependency. Browse the catalogue at{" "}
+              <a
+                href="https://cortexskills.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline font-semibold"
+              >
+                cortexskills.org
+              </a>{" "}
+              or follow a focused skill straight from its URL.
             </span>
           </p>
         </motion.div>

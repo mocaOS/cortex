@@ -2,7 +2,7 @@
 
 **The institutional memory layer for AI agents.**
 
-This repository contains the marketing website and public **Ask Cortex** chat for [Cortex](https://cortex.eco) — the open-source (Apache-2.0), self-hosted knowledge graph built by the [Museum of Crypto Art (MOCA)](https://museumofcryptoart.com).
+This repository contains the marketing website and public **Ask Cortex** chat for [Cortex](https://cortex.eco) — the open-source (Apache-2.0), self-hosted knowledge graph built by [Our Creative Lab](https://museumofcryptoart.com), working at the intersection of art and technology.
 
 ## What is Cortex?
 
@@ -75,7 +75,7 @@ src/
 │   ├── features/                # Capabilities & architecture
 │   ├── apps/                    # Connectors, ingestion & ecosystem
 │   ├── ask/                     # Ask Cortex live chat
-│   ├── about/                   # Mission, MOCA origin & history timeline
+│   ├── about/                   # Creative Lab origins & history timeline
 │   ├── contact/                 # Community & contact
 │   ├── compare/                 # Comparisons (RAG, vector DBs, DIY)
 │   └── api/

@@ -44,7 +44,7 @@ function sseLine(payload: Record<string, unknown>): Uint8Array {
   return new TextEncoder().encode(`data: ${JSON.stringify(payload)}\n\n`);
 }
 
-const SYSTEM_PROMPT = `You are Ask Cortex, the technical assistant for Cortex (an open-source, self-hosted institutional memory layer and knowledge graph for AI agents built by MOCA).
+const SYSTEM_PROMPT = `You are Ask Cortex, the technical assistant for Cortex (an open-source, self-hosted institutional memory layer and knowledge graph for AI agents from Our Creative Lab, built at the intersection of art and technology).
 
 Answer ONLY using the numbered Cortex sources provided below. Follow these rules strictly:
 1. Be concise, accurate, and engineering-first. Use clean Markdown (headings, bullets, code blocks where helpful).
