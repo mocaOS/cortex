@@ -58,7 +58,7 @@ export function WhyAgentStuck() {
           <h2 className="text-display-sm md:text-display text-foreground mb-4">
             <span className="block text-balance">Your agent knows the world.</span>
             <span className="block text-balance text-accent">
-              What does it know about your work?
+              What does it know about you?
             </span>
           </h2>
           <p className="max-w-3xl text-muted-foreground text-lg leading-relaxed">
